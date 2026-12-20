@@ -1,0 +1,135 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Componentwise composition and exponentiation in \texorpdfstring{$\Data$}{Data}}
+  \label{sec.componentwise}
+
+We defined composition of bimodules and 2-cells in \cref{bimodulecomposition,2cellcomp}
+and exponentiation of bimodules in \cref{Dataisclosed}. In \cref{componentwisebimodule} we saw
+that bimodules can be equivalently defined in several components, separating the entity and type
+sides of the structure. It is natural to ask what composition and exponentiation (and as special
+cases, the data migration functors) look like in this decomposed view.
+
+In fact, when first working out the ideas presented in this paper, we used componentwise
+formulas to understand all the constructions. In writing it up, we decided that the coend formulas
+were more succinct and often easier to work with; however, the machinery below still turns out to be
+useful in certain cases, so we present it without proof for the interested reader.
+
+Recall the left tensor $\otimes$ defined in \cref{def:otimes}, which `preserves algebraicity' of
+profunctors on the right.
+
+\begin{proposition}
+    \label{decomposed_bimod_comp}
+  The composition $\bimod{M}\odot\bimod{N}$ of two bimodules $\schema{R} \xtickar{\bimod{M}}
+  \schema{S} \xtickar{\bimod{N}} \schema{T}$ in $\Data$ \cref{bimodulecomposition} is equivalently
+  given in components as follows: $\bnodes{(M\odot N)} = \bnodes{M}\odot\bnodes{N}$ in $\dProf$, and
+  the rest of the components are given using a pushout, as in the following diagram in the category
+  $\Fun{\op{\snodes{R}},\TypeAlg}$:
+  \begin{equation*}
+    \begin{tikzcd}[labels={inner sep=.2ex}
+                  ,column sep={between origins,4em}
+                  ,row sep={between origins,4em}
+                  ,bend angle=30]
+      \satts{R} \ar[dr,"\bret{M}"] \ar[ddrr,bend right=40,"\bret{(M\odot N)}"']
+      && \bnodes{M}\otimes\satts{S}
+        \ar[dl,"\batts{M}"']
+        \ar[dr,"\bnodes{M}\otimes\bret{N}"']
+        \ar[dd,phantom,sloped,"\displaystyle\ulcorner"{pos=.9,rotate=45}]
+      && \bnodes{M}\otimes\bnodes{N}\otimes\satts{T} \ar[dl,"\bnodes{M}\otimes\batts{N}"']
+      \ar[ddll,bend left=40,"\batts{(M\odot N)}"] \\
+      & \bterms{M} \ar[dr]
+      && \bnodes{M}\otimes\bterms{N} \ar[dl] & \\
+      && \bterms{(M\odot N)}
+    \end{tikzcd}
+  \end{equation*}
+\end{proposition}
+
+This follows from the following lemma, which can be proven using \cref{prop:inverse_equiv}:
+
+\begin{lemma}
+    \label{cor:Res_of_odot}
+  Let $L\colon A_0\tickar A_1$, $M\colon B_0\tickar B_1$, and $N\colon C_0\tickar C_1$ be proarrows
+  in an equipment $\dcat{D}$ with extensive collages and local finite colimits. Let
+  $X\in\Simp{L}{M}$ and $Y\in\Simp{M}{N}$ be simplices, and let $P\colon\scol{L}\tickar\scol{M}$ and
+  $Q\colon\scol{M}\tickar\scol{N}$ be proarrows such that $X\iso\res{L}{M}(P)$ and
+  $Y\iso\res{M}{N}(Q)$ (see \cref{res_functor}). Then the components of $\res{L}{N}(P\odot Q)$ can
+  be computed by pushout:
+  \begin{equation} \label{eq:simplex_composition}
+    \begin{tikzcd}
+      X_{i,0}\odot M\odot Y_{1,j} \ar[r] \ar[d] \ar[dr,phantom,"\ulcorner" pos=.9]
+      & X_{i,0}\odot Y_{0,j} \ar[d] \\
+      X_{i,1}\odot Y_{1,j} \ar[r]
+      & \comp{i}_{A_i}\odot(P\odot Q)\odot\conj{i}_{C_j}
+    \end{tikzcd}
+  \end{equation}
+  Moreover, the 2-cells of $\res{L}{N}(P\odot Q)$ are found using these pushouts in an evident way.
+\end{lemma}
+%\begin{proof}
+%  Simply compose the pushout square \cref{eq:collage_pushout} for the proarrow $M$ with
+%  $\comp{i}_{A_i}P$ on the left and $Q\conj{i}_{C_J}$ on the right.
+%\end{proof}
+
+\begin{proposition}
+    \label{decomposed_2cell_comp}
+  The horizontal composition of 2-cells in $\Data$
+  \[
+    \begin{tikzcd}
+      \schema{R} \ar[r,tick,"\bimod{M}" domA] \ar[d,"\map{F}"']
+      & \schema{S} \ar[r,tick,"\bimod{N}" domB] \ar[d,"\map{G}"]
+      & \schema{T} \ar[d,"\map{H}"] \\
+      \schema{R}' \ar[r,tick,"\bimod{M}'"' codA]
+      & \schema{S}' \ar[r,tick,"\bimod{N}'"' codB]
+      & \schema{T}'
+      \twocellA{\twoCell{\theta}}
+      \twocellB{\twoCell{\phi}}
+    \end{tikzcd}
+  \]
+  is given (\cref{decomposed_2cell}) by $\twonodes{(\theta\odot\phi)}=
+  \twonodes{\theta}\odot\twonodes{\phi}$, while $\twoterms{(\theta\odot\phi)}$ is induced by the
+  diagram
+  \[
+    \begin{tikzcd}[column sep=4.2em]
+      \bterms{M} \ar[d,"\twoterms{\theta}"']
+      & \bnodes{M}\otimes\satts{S} \ar[d,"\twonodes{\theta}\otimes\matts{G}"]
+      \ar[l,"\batts{M}"'] \ar[r,"\bnodes{M}\otimes\bret{N}"]
+      & \bnodes{M}\otimes\bterms{N} \ar[d,"\twonodes{\theta}\otimes\twoterms{\phi}"] \\
+      \comp{\mnodes{F}}\otimes\bterms{M}'
+      & \comp{\mnodes{F}}\otimes\bnodes{M}'\otimes\satts{S}'
+      \ar[l,"\id\otimes\batts{M}'"] \ar[r,"\id\otimes\bnodes{M}'\otimes\bret{N}'"']
+      & \comp{\mnodes{F}}\otimes\bnodes{M}'\otimes\bterms{N}'
+    \end{tikzcd}
+  \]
+  where $\bterms{(M\odot N)}$ and $\bterms{(M'\odot N')}$ are the pushouts of the top and bottom
+  rows respectively, by \cref{decomposed_bimod_comp}.
+\end{proposition}
+
+\begin{proposition}
+    \label{decomposed_exponent}
+  Let $\bimod{N}\colon\schema{S}\tickar\schema{T}$ and $\bimod{P}\colon\schema{R}\tickar\schema{T}$
+  be bimodules. The bimodule $\bimod{N}\rhd\bimod{P}\colon\schema{R}\tickar\schema{S}$ is given as
+  follows: the entity component $\bnodes{(N\rhd P)}$ is computed by a pointwise pullback, for any
+  objects $s\in\snodes{S}$, $r\in\snodes{R}$,
+  \[
+    \begin{tikzcd}
+      \bnodes{(N\rhd P)}(r,s) \ar[r] \ar[dd] \ar[ddr,phantom,"\lrcorner" very near start]
+      & \Set^{\snodes{T}}\bigl(\bnodes{N}(s,\textrm{--}),\bnodes{P}(r,\textrm{--})\bigr)
+        \ar[d,"\batts{P}"] \\
+      & \Set^{\snodes{T}}\Bigl(\bnodes{N}(s,\textrm{--}),
+          \TypeAlg\bigl(\satts{T}(\textrm{--}),\bterms{P}(r)\bigr)\Bigr)
+      \ar[d,"\iso"] \\
+      \TypeAlg\bigl(\bterms{N}(s),\bterms{P}(r)\bigr) \ar[r,"\batts{N}"]
+      & \TypeAlg\bigl((\bnodes{N}\otimes\satts{T})(s),\bterms{P}(r)\bigr).
+    \end{tikzcd}
+  \]
+  Equivalently, $\bnodes{(N\rhd P)}(r,s)=\sinst{T}\bigl(N(s),P(r)\bigr)$. The other components are
+  $\bterms{(N\rhd P)}=\bterms{P}$, $\bret{(N\rhd P)}=\bret{P}$, and $\batts{(N\rhd P)}$ is the
+  composition
+  \[
+    \bnodes{(N\rhd P)}\otimes\satts{S} \to
+    \TypeAlg\bigl(\bterms{N}(\textrm{--}),\bterms{P}(\textrm{--})\bigr)\otimes\bterms{N}
+    \to \bterms{P}.
+  \]
+\end{proposition}
+
+\end{document}

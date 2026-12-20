@@ -1,0 +1,220 @@
+diff --git a/paper/2-equipments.tex b/paper/2-equipments.tex
+index 0d298e0..18b19fc 100644
+--- a/paper/2-equipments.tex
++++ b/paper/2-equipments.tex
+@@ -75,9 +75,9 @@ The construction of $\Lambda_M'$ is very similar.
+ One can also think of a profunctor as a sort of graded bimodule: for each pair of objects
+ $c\in\cat{C}$ and $d\in\cat{D}$ there is a set $M(c,d)$ of elements in the bimodule, and given an
+ element $m\in M(c,d)$ and morphisms $f\colon c'\to c$ in $\cat{C}$ and $g\colon d\to d'$ in
+-$\cat{D}$, there are elements $g\cdot m\in M(c,d')$ and $m\cdot f\in M(c',d)$, such that the
+-equations $(g\cdot m)\cdot f=g\cdot(m\cdot f)$, $g'\cdot(g\cdot m)=(g'\circ g)\cdot m$, and $(m\cdot
+-f)\cdot f'=m\cdot(f\circ f')$ hold whenever they make sense.
++$\cat{D}$, there are elements $m\cdot g\in M(c,d')$ and $f\cdot m\in M(c',d)$, such that the
++equations $f\cdot(m\cdot g)=(f\cdot m)\cdot g$, $(m\cdot g)\cdot g'=m\cdot(g'\circ g)$, and $f'\cdot(f\cdot
++m)=(f\circ f')\cdot m$ hold whenever they make sense.
+ 
+ \subsection{Representable profunctors}
+   \label{sec:representable_profunctors}
+@@ -226,8 +226,8 @@ of proarrows $M\colon A\tickar B$ and $N\colon B\tickar C$, is $M\odot N\colon A
+     \label{closedequipment}
+   A double category $\dcat{D}$ is \emph{right closed} [resp.\ \emph{left closed}] when its
+   horizontal bicategory is, i.e.\ when composing a proarrow $N$ [resp.\ $M$] with an arbitrary
+-  proarrow, $(-\odot N)$, [resp.\ $(M\odot -)$] has a left adjoint. Following \cite{Shulman:2008a},
+-  we denote this left adjoint by $(N\rhd -)$ [resp.\ by $(-\lhd M)$]; hence there are bijections
++  proarrow, $(-\odot N)$, [resp.\ $(M\odot -)$] has a right adjoint. Following \cite{Shulman:2008a},
++  we denote this right adjoint by $(N\rhd -)$ [resp.\ by $(-\lhd M)$]; hence there are bijections
+   \begin{align*}
+     \HHor(\dcat{D})(X\odot N,P) &\cong \HHor(\dcat{D})(X,N\rhd P) \\
+     \HHor(\dcat{D})(M\odot X,P) &\cong \HHor(\dcat{D})(X,P\lhd M)
+@@ -269,7 +269,7 @@ Recall from
+ Any vertical morphism in an equipment $\dcat{D}$ induces an adjunction $\comp{f}\dashv\conj{f}$ in
+ the horizontal bicategory $\HHor(\dcat{D})$, with unit denoted $\eta_f$ and counit denoted
+ $\epsilon_f$. Moreover, the following bijective correspondences hold for any vertical morphisms
+-$f\colon A\to B$, $g\colon C\to D$, and proarrows $M\colon A\tickar B$, $N\colon C\tickar D$:
++$f\colon A\to C$, $g\colon B\to D$, and proarrows $M\colon A\tickar B$, $N\colon C\tickar D$:
+ \begin{equation}
+     \label{bijcorrs}
+   \begin{aligned}
+diff --git a/paper/4-presentations.tex b/paper/4-presentations.tex
+index 76ac28e..c3c4154 100644
+--- a/paper/4-presentations.tex
++++ b/paper/4-presentations.tex
+@@ -222,10 +222,10 @@ consideration of equations.
+                     ref=\labelcref{equations_substitution}\alph*,
+                     labelindent=\parindent,
+                     leftmargin=*]
+-    \item if $(\Theta,\Psi)\vdash (t\approx_E t'):s'$, then $(\Theta,x:s,\Psi)\vdash (t\approx_E
+-      t'):s'$ for any sort $s'$,
+-    \item if $(\Theta,x:s,\Psi)\vdash (t\approx_E t'):s'$, and $\Gamma\vdash u:s$ is a term, then we
+-      have $(\Theta,\Gamma,\Psi)\vdash \big(t[x\coloneqq u]\approx_E t'[x\coloneqq u]\big):s'$.
++    \item if $(\Theta,\Psi)\vdash (t\approx_E t'):s'$, then $(\Theta,\Delta,\Psi)\vdash (t\approx_E
++      t'):s'$ for any context $\Delta$,
++    \item if $(\Theta,x:s,\Psi)\vdash (t\approx_E t'):s'$, and $(\Theta,\Psi)\vdash u:s$ is a term, then we
++      have $(\Theta,\Psi)\vdash \big(t[x\coloneqq u]\approx_E t'[x\coloneqq u]\big):s'$.
+   \end{enumerate}
+ \end{remark}
+ 
+@@ -247,7 +247,7 @@ We now conclude our running example of monoid actions.
+ \begin{example}
+   In \cref{ex:monoid_action_sig}, we gave the signature for monoid actions on sets, with sorts $m,s$
+   and function symbols $\eta,\mu,\alpha$. To present the algebraic theory of monoid actions on sets,
+-  we add the following four equations:
++  we add the following five equations:
+   \begin{align*}
+     x:m&\vdash \mu(x,\eta)=x
+     &
+@@ -256,6 +256,9 @@ We now conclude our running example of monoid actions.
+     x:m&\vdash\mu(\eta,x)=x
+     &
+     x:m,\,y:m,\,p:s&\vdash\alpha\big(x,\alpha(y,p)\big)=\alpha\big(\mu(x,y),p\big)
++    \\
++    &&
++    p:s&\vdash\alpha(\eta,p)=p
+   \end{align*}
+ \end{example}
+ 
+@@ -395,7 +398,7 @@ We will use the following algebraic theory throughout the paper in our database
+         $x,y:\Int$ & $(x\leq y)\vee(y\leq x)=\top$ \\
+         $x,y,z,w:\Int$ & $\neg((x\leq y)\wedge(z\leq w))\vee(x+z\leq y+w)=\top$ \\
+         $x,y,z:\Int$ & $\neg((x\leq y)\wedge(0\leq z))\vee(x\times z\leq y\times z)=\top$ \\
+-        $x,y,z:\Int$ & $\neg((x\times z\leq y\times z)\wedge(0\leq z))\vee(x\leq y)=\top$ \\
++        $x,y,z:\Int$ & $\neg((x\times z\leq y\times z)\wedge(0\leq z)\wedge\neg(z\leq0))\vee(x\leq y)=\top$ \\
+         $\emptyContext$ & $(1\leq0)=\neg\top$
+       \end{tabular} \\
+       & \textit{\hspace{-.5em}monoid:} \\
+diff --git a/paper/6-instances.tex b/paper/6-instances.tex
+index 006001c..645a45c 100644
+--- a/paper/6-instances.tex
++++ b/paper/6-instances.tex
+@@ -95,7 +95,8 @@ functor (copresheaf) of a certain form. Morphisms between instances are often ca
+ \begin{example}
+     \label{J'instance}
+   Let $\schema{S}$ be as in \cref{Sschema}. Consider another $\schema{S}$-instance $\bar{\inst{J}}$,
+-  which is the same as $\inst{J}$ except that $\textit{e7}$ is removed from $\bar{J}(\EntOb{Emp})$
++  which is the same as $\inst{J}$ except that $\textit{e7}$ is removed from $\bar{J}(\EntOb{Emp})$,
++  the manager of $\textit{e6}$ is $\textit{e4}$ instead of $\textit{e7}$,
+   and the restriction $\bar{\iterms{J}}=\bar{J}\circ\inctypes$ to $\Type$ is just $\kappa$, the
+   algebra of constants as in \cref{ex:representable_algebras}. We will have use for both $\inst{J}$
+   and $\bar{\inst{J}}$ later.
+@@ -223,7 +224,10 @@ completion of its collage $\scol{S}$ (\cref{prop:collage_free_product_completion
+   Similar to \cref{rmk:canonical_presentation_alg}, any given instance $\inst{I}$ has a canonical
+   presentation, where for each $s\in\scol{S}$ and $x\in I(s)$ there is a generator $x:s$, and for
+   each arrow $f\colon s\to s'$ in $\scol{S}$ with $y=I(f)(x)$, there is an equation $x:s\vdash
+-  x.f=y$. In this way, the presentation essentially records every entry of every column in every
++  x.f=y$. Moreover, as in \cref{rmk:canonical_presentation_alg}, for each arrow
++  $f\colon s_1\times\cdots\times s_n\to s'$ in $\Type$ and elements $x_i\in I(s_i)$ with
++  $y=I(f)(x_1,\dots,x_n)$, there is an equation $x_1:s_1,\dots,x_n:s_n\vdash f(x_1,\dots,x_n)=y$.
++  In this way, the presentation essentially records every entry of every column in every
+   table.
+ 
+   For example, the canonical presentation of $\inst{J}$ from \cref{Sinstance} has context and
+@@ -350,11 +354,11 @@ completion of its collage $\scol{S}$ (\cref{prop:collage_free_product_completion
+       \end{aligned}
+   \end{align*}
+   As in \cref{def:presented_algebra}, to give an instance transform
+-  $\beta\colon\inst{I'}\Rightarrow\inst{I}$, it is equivalent to give a context morphism
+-  $\Gamma_I\to\Gamma_{I'}$ (see
++  $\beta\colon\inst{I}\Rightarrow\inst{I'}$, it is equivalent to give a context morphism
++  $\Gamma_{I'}\to\Gamma_I$ (see
+   \cref{def:context_morphism}) in the opposite direction which respects the equations. In this case,
+-  there are only two which satisfy the equations: $[e'\coloneq e]$ and $[e'\coloneq
+-  e.\Mor{wrk.sec}]$.
++  there are only two which satisfy the equations: $[e\coloneq e',d\coloneq e'.\Mor{wrk}]$ and
++  $[e\coloneq e'.\Mor{wrk.sec},d\coloneq e'.\Mor{wrk}]$.
+ \end{example}
+ 
+ \subsection{Decomposing instances}
+diff --git a/paper/7-migration.tex b/paper/7-migration.tex
+index ea4ab77..9cc762a 100644
+--- a/paper/7-migration.tex
++++ b/paper/7-migration.tex
+@@ -287,7 +287,7 @@ We now define the \emph{left pushforward functor}, denoted $\Sigma_F$.
+     \labelold{fig:Sigmaexample}
+   \end{figure}
+   where $\mathit{t1,t2,t3,t4}$ are freely generated terms. The $\Type$-algebra of this instance
+-  is larger than that of $\inst{I}$; it includes, for example, new terms
++  is larger than that of $\inst{J}$; it includes, for example, new terms
+   $\mathit{t1}\Mor{.col},\ldots,\mathit{t4}\Mor{.col}:\Str$.
+ 
+   To calculate the set of rows in the \EntOb{Team} table, following \cref{def:instance_presentation}
+diff --git a/paper/8-double_cat.tex b/paper/8-double_cat.tex
+index 6df78dc..808e140 100644
+--- a/paper/8-double_cat.tex
++++ b/paper/8-double_cat.tex
+@@ -741,7 +741,7 @@ $\schema{S}$-instance $\inst{J}$, considered as a $(\schema{U},\schema{S})$-bimo
+ \end{equation}
+ Similarly, for any $\schema{T}$-instance $I$,
+ \begin{equation*}
+-  \Gamma_N(\inst{I}) \iso \inst{J}\rhd\bimod{N}.
++  \Gamma_N(\inst{I}) \iso \bimod{N}\rhd\inst{I}.
+ \end{equation*}
+ 
+ \subsection{Data migration functors in terms of bimodules}\label{datamigrationinData}
+@@ -982,22 +982,24 @@ and dually for the right adjoint $\Gamma_M$.
+ Suppose that $\schema{R}$ and $\schema{S}$ be schemas. Let $\cat{L}\subseteq\LAdj_{\Type}(\sinst{R},\sinst{S})$ \emph{[resp.}
+ let $\cat{R}\subseteq\RAdj_{\Type}(\sinst{S},\sinst{R})$\emph{]} denote the
+ full subcategory spanned by functors of the form $\Delta_G\circ\Sigma_F$ \emph{[resp.} of the form
+-$\Pi_G\circ\Delta_F$\emph{]}. This inclusion is an equivalence of categories.
++$\Delta_G\circ\Pi_F$\emph{]}. This inclusion is an equivalence of categories.
+ \end{corollary}
+ \begin{proof}
+ The inclusion functor is fully faithful by definition and essentially surjective by \cref{Gamma=DeltaPie,thm:bimod_equivalence}.
+ \end{proof}
+ 
+ \begin{remark}
+-  \Cref{cor:another_equivalence} says that every right adjoint between instance categories is
+-  naturally isomorphic to a right pushforward followed by a pullback, $\Delta\circ\Pi$. While we do
++  \Cref{cor:another_equivalence} says that every right adjoint between instance categories in
++  $\CCat/\TypeAlg$, i.e.\ every object of $\RAdj_{\Type}(\sinst{S},\sinst{R})$, is naturally isomorphic to a right pushforward followed by a pullback, $\Delta\circ\Pi$. While we do
+   not discuss the details here, there is a similar characterization of \emph{parametric right
+   adjoints} (a.k.a.\ \emph{local right adjoints}) between instance categories.
+ 
+   Recall that a functor $F\colon\cat{C}\to\cat{D}$ is a parametric right adjoint if, for each object
+   $c\in\cat{C}$, the slice $F/c\colon\cat{C}/c\to\cat{D}/(Fc)$ is a right adjoint, see e.g.\
+   \cite{Weber:2007a}. In our setting, one can show that every parametric right adjoint between
+-  instance categories is naturally isomorphic to a functor of the form
++  instance categories that is a morphism in $\CCat/\TypeAlg$ (i.e.\ commutes with the functors
++  $\sinst{R}\to\TypeAlg$ and $\sinst{S}\to\TypeAlg$, as in \cref{cor:another_equivalence}) is
++  naturally isomorphic to a functor of the form
+   $\Sigma_{\tn{dopf}}\circ\Delta\circ\Pi$, where the left pushfoward is along a discrete
+   op-fibration, as discussed in \cref{sec:pointwise_sigma}. This generalizes the analogous fact for
+   parametric right adjoints between presheaf categories, as shown in \cite[Remark
+diff --git a/paper/9-queries.tex b/paper/9-queries.tex
+index 46b1b52..901a5a0 100644
+--- a/paper/9-queries.tex
++++ b/paper/9-queries.tex
+@@ -173,7 +173,7 @@ column for each variable in $\qatts{Q}$.
+   $\FrInst{\qfor{Q}}\to\inst{J}$ given by $[e\coloneq\mathit{e2},d\coloneq\mathit{d1}]$. Composing
+   this with $\qret{Q}$ gives $[\Mor{emp\_last}\coloneq\mathit{e2}.\Mor{last},
+   \Mor{dept\_name}\coloneq\mathit{d1}.\Mor{name},
+-  \Mor{diff}\coloneq\mathit{d1}.\Mor{sec.sal}-\mathit{e1}.\Mor{sal}]$, which simplifies to the first
++  \Mor{diff}\coloneq\mathit{d1}.\Mor{sec.sal}-\mathit{e2}.\Mor{sal}]$, which simplifies to the first
+   row of the table above.
+ \end{example}
+ 
+@@ -256,14 +256,14 @@ accordingly extended to be of the form For-Where-Keys-Return.
+     \end{tikzpicture}
+   \end{displaymath}
+   we will need two instances $\inst{I}\coloneqq N(\EntOb{A})$ and $\inst{I'}\coloneqq
+-  N(\EntOb{A}')$, and a transform $N(f)\colon\inst{I'}\to\inst{I}$ between them, as well as three terms
++  N(\EntOb{A}')$, and a transform $N(f)\colon\inst{I}\to\inst{I'}$ between them, as well as three terms
+   $\Mor{diff}, \Mor{name}, \Mor{last}$ of the specified types in $\inst{I}$ and $\inst{I'}$. Indeed,
+   this gives a functor $\op{\scol{L}}\to\sinst{S}$ (where objects $\Int$, $\Str$, and $\Bool$ in
+   the type side are sent to the corresponding representable instances, as usual;
+   \cref{def:bimodule}).
+ 
+   In \cref{ex:presented_transform}, we constructed two $\schema{S}$-instances
+-  and a transform $\inst{I'}\to\inst{I}$ between them . We will rewrite them, together with the three terms, in
++  and a transform $\inst{I}\to\inst{I'}$ between them . We will rewrite them, together with the three terms, in
+   For-Where-Keys-Return syntax below.
+   \begin{align*}
+     \EntOb{A}'= && \EntOb{A}= & \\[1ex]
+@@ -275,7 +275,7 @@ accordingly extended to be of the form For-Where-Keys-Return.
+     && e\Mor{.sal}\leq d\Mor{.sec.sal} \\
+     \textsf{KEYS: } & \Mor{f}\coloneqq\EntOb{Emp}[e\coloneqq e', d\coloneqq e'\Mor{.wrk}] && \\
+     \textsf{RETURN: } & \Mor{last}\coloneqq e'\Mor{.last}
+-    & \textsf{RETURN: } & \Mor{dept\_name}\coloneqq e\Mor{.wrk.name} \\
++    & \textsf{RETURN: } & \Mor{dept\_name}\coloneqq d\Mor{.name} \\
+     &&& \Mor{diff}\coloneqq d\Mor{.sec.sal}-e\Mor{.sal}
+   \end{align*}
+ 

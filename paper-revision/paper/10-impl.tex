@@ -1,0 +1,173 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Implementation}\label{Impl}
+
+The mathematics developed in this paper has been implemented in a language we call CQL, which can be downloaded from \url{http://categoricaldata.net}.  In this section we briefly discuss implementation issues that arise, namely in negotiating between syntactic presentations (e.g.\ those discussed in \cref{sec:presentations_syntax}) and the objects they denote.  An in-depth discussion is available in~\cite{Schultz_Wisnesky_2017}.
+
+Most constructions involving finitely-presented categories, including query evaluation and collage
+construction, depend crucially on solving word problems in categories, and these problems are not in
+general decidable. In \cref{solving_word_problems} we describe our approach to solving word
+problems, and in \cref{saturation_and_qeval} we describe how we use word problems to compute
+collages and evaluate queries.
+
+\subsection{Solving Word Problems}
+  \label{solving_word_problems}
+
+Given a category presentation $(G,E)$ as described in \cref{ssec:category_presentations}, the word
+problem is to decide if two terms (words) in $G$ are equivalent under $E$.  The word problem is
+obviously semi-decidable: to prove if two terms $p$ and $q$ in $G$ are equal under $E$, we can
+systematically enumerate all of the (usually infinite) consequences of $E$ until we find $p = q$.
+However, if $p$ and $q$ are not equal, then this enumeration will never stop. In practice, not only
+is enumeration computationally infeasible, but for query evaluation and collage construction, we
+require a true decision procedure: an algorithm which, when given $p$ and $q$ as input, will always
+terminate with ``equal'' or ``not equal''. Hence, we must look to efficient, but incomplete,
+automated theorem proving techniques to decide word problems.
+
+The \FPQL\ tool allows any theorem prover to be used to decide word problems. In addition, the
+\FPQL\ tool also provides a default, built-in theorem prover based on Knuth-Bendix completion
+\cite{Knuth:1970a}: from $(\Sigma,E)$, it attempts to construct a system of re-write rules (oriented
+equations), $R$, such that $p$ and $q$ are equal under $E$ if and only if $p$ and $q$ re-write to
+syntactically equal terms (so-called \emph{normal forms}) under $R$.  We demonstrate this with an
+example.  Consider a presentation of the algebraic theory of groups, on the left, below.
+Knuth-Bendix completion yields the re-write system on the right, below: \footnote{Because there is
+only one sort, say $S_\Sigma=\{G\}$, we drop the contexts in the Axiom side. For example, the second
+equation \dash \emph{axiom} \dash should be $x:G\vdash (x^{-1} \ast x = 1):G$, according to
+\cref{sec:presentations_syntax}.}
+\begin{center}
+  \begin{tabular}{@{}r@{\hspace{3em}}l@{}}
+    Axioms & Re-write rules \\
+    $1 \ast x = x$ & $1 \ast x \rightsquigarrow x$ \\
+    $x^{-1} \ast x = 1$ & $x^{-1} \ast x \rightsquigarrow 1$ \\
+    $(x \ast y) \ast z = x \ast (y \ast z)$ & $(x \ast y) \ast z \rightsquigarrow x \ast (y \ast z)$ \\
+    & $x^{-1} \ast (x \ast y) \rightsquigarrow y$ \\
+    & $1^{-1} \rightsquigarrow 1$ \\
+    & $x \ast 1 \rightsquigarrow x$ \\
+    & $(x^{-1})^{-1} \rightsquigarrow x$ \\
+    & $x \ast x^{-1} \rightsquigarrow 1$ \\
+    & $x \ast (x^{-1} \ast y) \rightsquigarrow y$ \\
+    & $(x \ast y)^{-1} \rightsquigarrow y^{-1} \ast x^{-1}$
+  \end{tabular}
+\end{center}
+
+To see how these re-write rules are used to decide the word problem, consider the two terms $(a^{-1}
+\ast a) \ast (b \ast b^{-1})$ and $b \ast ((a \ast b)^{-1} \ast a)$.  Both of these terms re-write
+to $1$ under the above re-write rules; hence, we conclude that they are equal. In contrast, the two
+terms $1 \ast (a \ast b)$ and $b \ast (1 \ast a)$ re-write to $a \ast b$ and $b \ast a$,
+respectively, which are not syntactically the same; hence, we conclude that they are not equal.
+
+The details of how the Knuth-Bendix algorithm works are beyond the scope of this paper.  However, we
+make two remarks.  First, Knuth and Bendix's original algorithm (\cite{Knuth:1970a}) can fail even
+when a re-write system to decide a word problem exists; for this reason, we use the more modern,
+``unfailing'' variant of Knuth-Bendix completion \cite{Bachmair:1989a}.  Second, we remark that
+Buchberger's algorithm for computing Gr\"obner bases is a very similar algorithm used in many computer
+algebra systems, and it may be seen as the instantiation of the Knuth-Bendix algorithm in the theory
+of polynomial rings \cite{Marche:1996a}.
+
+\subsection{Saturation and Query Evaluation}
+  \label{saturation_and_qeval}
+
+Given a category presentation $(G,E)$, a decision procedure for the word problem allows us to (semi)
+compute the category $\cat{C}$ that $(G,E)$ presents.  To do this, we construct $\cat{C}$ in stages:
+first, we find all non-equal terms of size $0$ in $G$; \footnote{By the \emph{size} of a term, we
+  mean the height of the associated syntax tree. For example
+$\Mor{max}(x\Mor{.sal},x\Mor{.mgr.sal})$ has size of three.} call this $\cat{C}^0$. Then, we add to
+$\cat{C}^0$ all non-equal terms of size $1$ that are not equal to a term in $\cat{C}^0$; call this
+$\cat{C}^1$.  We iterate this procedure, obtaining a sequence $\cat{C}^0, \cat{C}^1, \ldots$.  If
+$\cat{C}$ is indeed finite, then there will exist some $n$ such that $\cat{C}^n = \cat{C}^{n+1} =
+\cat{C}$ and we can stop. Otherwise, our attempt to construct $\cat{C}$ will run forever: it is not
+decidable whether a given presentation $(G,E)$ generates a finite category. The category $\cat{C}$
+will be isomorphic to the category $\Fr(G)/E$ obtained by quotienting the free category on $G$ by
+the equations in $E$ (\cref{def:category_presentation}); essentially, $\cat{C}$ represents
+equivalence classes of terms by a smallest possible representative, as explained in detail in
+\cref{sec:presentations_syntax}. 
+(Note that the normal forms chosen by the internal Knuth-Bendix theorem prover 
+for the purposes of deciding the word problem need not in general
+be the same as the chosen representatives of equivalences classes in $\cat{C}$ described above.) 
+
+Most uses of the \FPQL\ tool involve \emph{saturating} instance presentations into collages so that
+they may be examined as tables (e.g.\ \cref{frozeninstance}). This just means replacing part of the
+presentation with a canonical presentation (see
+\cref{rmk:canonical_presentation,rmk:canonical_presentation_alg,rmk:canonical_presentation_inst}\footnote{For explanatory reasons these particular examples saturate a frozen instance associated 
+with a query, but the implementation does not need to saturate frozen instances to evaluate queries.})
+The saturation process is very similar to the process described in the preceding paragraph, with one
+small difference.  In general, the `type side' of the collage (see \cref{collageschema}) will denote
+an infinite category.  For example, if $\Type$ is the free group on one generator $\{a\}$, it will
+contain $a$, $a \ast a$, $a \ast a \ast a$, and so on. Hence, it is usually not possible to saturate
+the type side of an instance. So, the \FPQL\ tool saturates only the entity side of an instance,
+which will often be finite in practice.  From the saturated entity side presentation and a set of
+re-write rules for the collage, it is possible to construct a set of tables that faithfully
+represent the instance.  The tables for the entity side of the instance are simply a tabular
+rendering of the finite category corresponding to the saturated entity side of the instance's
+collage ($\cat{C}$ in the preceding paragraph).  The tables for the attributes of the instance must
+also contain representatives of equivalence classes of terms, but unlike the entity side case, where
+representatives are chosen based on size, it is less clear which representative to choose. For
+example, there is an implicit preference to display 1,024 instead of $2^{10}$, even though the
+size (as defined in the previous footnote) of the former is greater than the size of the latter.
+The \FPQL\ tool allows these representatives to be computed by
+external programs, thereby providing a ``hook'' for the tool to interface with other programming languages and systems.
+For example, users can provide a Java implementation of natural numbers for the commutative ring type side
+used in this paper, and the java compiler will normalize terms like $2^{10}$ into $1024$.  By default, the
+\FPQL\ tool will display the normal forms computed by the internal Knuth-Bendix theorem prover in the attribute tables.
+
+\begin{figure}
+  \includegraphics[width=6in]{opl1.png}
+  \caption{CQL displaying the instance from \cref{Sinstance}}
+  \label{fig:OPL_pic}
+\end{figure}
+%P I put the figure here to keep it from showing up on the following page in the appendix.
+
+To evaluate a query $\query{Q}$ such as that in \cref{queryviaGamma} on a presented
+instance $\inst{I}$, we first saturate the entity side of $\inst{I}$ as described in the preceding
+paragraph. Evaluation of the query, $\Gamma_Q(\inst{I})$ as in \cref{sec:query_bimodules},
+proceeds similarly to evaluation of
+`For-Where-Return' queries in traditional SQL systems \cite{Abiteboul:1995a}: first, we compute a
+(typically large) set of tuples corresponding to the FOR clause by repeatedly looping through
+$\inst{I}$. Then, we filter this set of tuples by the WHERE clause; here we must be sure to decide
+equality of tuples under the equational theory for $\inst{I}$, using Knuth-Bendix as described
+above.  Finally, we project out certain components of these tuples, according to the RETURN clause.
+The result of the query will be a saturated instance, which has a canonical presentation as in
+\cref{rmk:canonical_presentation_inst}.
+
+The \FPQL\ tool's tabular rendering of the instance from \cref{Sinstance} is shown in
+\cref{fig:OPL_pic}.  Because a unary representation of the integers is computationally inefficient, for expediency
+the employee salaries in the \FPQL\ program have been reduced compared to \cref{Sinstance}.  
+A more efficient axiomatization of the integers, such as using binary, can also be used.
+
+%\todoRyan[inline]{It sounds a little disheartening if numbers like "400" are too big for efficient
+%computation! Presumably this is due to an internal representation of integers
+%that is essentially unary, and could be optimized in the future to use binary?}
+% sorry - i deleted the previous notes rather than commented them out
+
+%To obtain acceptable performance \dash even on toy examples \dash the \FPQL\ system employs traditional
+%SQL-style optimizations, including choosing an appropriate order to loop through $I$ and filtering
+%the tuples that correspond to the FOR clause as early as possible.
+
+%these comments are recorded here for posterity.  feel free to remove them
+%\cref{rmk:canonical_presentation,rmk:canonical_presentation_alg,rmk:canonical_presentation_inst}).\todoRyan[inline]{Why is Example
+%6.16 one that you
+%would want to
+%saturate? I would
+%have thought it
+%would be the "data"
+%instances, rather
+%than the "frozen"
+%ones of queries,
+%that one would want
+%to saturate.}
+
+%\todoRyan[inline]{You haven't
+%mentioned yet
+%in this section
+%that "OPL" is your
+%software package,
+%so this could be
+%confusing. Also,
+%what does "OPL"
+%stand for?}
+
+
+\end{document}
+
+

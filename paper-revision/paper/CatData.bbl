@@ -1,0 +1,214 @@
+\begin{thebibliography}{10}
+
+\bibitem{Abiteboul:1995a}
+{\sc Abiteboul, S., Hull, R., and Vianu, V.}
+\newblock {\em Foundations of Databases}.
+\newblock Addison-Wesley, 1995.
+
+\bibitem{Adamek.Rosicky:1994a}
+{\sc Ad{\'a}mek, J., and Rosick{\'y}, J.}
+\newblock {\em Locally presentable and accessible categories}.
+\newblock No.~189 in London Mathematical Society Lecture Note Series. Cambridge University Press, 1994.
+
+\bibitem{Adamek.Rosicky.Vitale:2011a}
+{\sc Ad{\'a}mek, J., Rosick{\'y}, J., and Vitale, E.~M.}
+\newblock {\em Algebraic theories}.
+\newblock No.~184 in Cambridge Tracts in Mathematics. Cambridge University Press, 2011.
+
+\bibitem{Bachmair:1989a}
+{\sc Bachmair, L., Dershowitz, N., and Plaisted, D.}
+\newblock Completion without failure.
+\newblock {\em Resolution of Equations in Algebraic Structures - Rewriting Techniques 2\/} (1989), 1--30.
+
+\bibitem{Barr.Wells:1985a}
+{\sc Barr, M., and Wells, C.}
+\newblock {\em Toposes, Triples and Theories}.
+\newblock No.~278 in A Series of Comprehensive Studies in Mathematics. Springer-Verlag, 1985.
+
+\bibitem{Benabou:2000a}
+{\sc B\'{e}nabou, J.}
+\newblock Distributors at work.
+\newblock {\em Lecture notes written by Thomas Streicher\/} (2000).
+\newblock \url{http://www.mathematik.tu-darmstadt.de/~streicher/FIBR/DiWo.pdf}.
+
+\bibitem{Borceux:1994a-1}
+{\sc Borceux, F.}
+\newblock {\em Basic category theory}, vol.~1 of {\em Handbook of categorical algebra}.
+\newblock Cambridge University Press, 1994.
+
+\bibitem{Borceux:1994a-2}
+{\sc Borceux, F.}
+\newblock {\em Categories and structures}, vol.~2 of {\em Handbook of categorical algebra}.
+\newblock Cambridge University Press, 1994.
+
+\bibitem{Doan:2012a}
+{\sc Doan, A., Halevy, A., and Ives, Z.}
+\newblock {\em Principles of Data Integration}, 1st~ed.
+\newblock Morgan Kaufmann Publishers Inc., San Francisco, CA, USA, 2012.
+
+\bibitem{Fleming.Gunther.Rosebrugh:2003a}
+{\sc Fleming, M., Gunther, R., and Rosebrugh, R.}
+\newblock A database of categories.
+\newblock {\em Journal of Symbolic Computation 35}, 2 (2003-02), 127--135.
+
+\bibitem{Garner.Shulman:2013a}
+{\sc Garner, R., and Shulman, M.}
+\newblock Enriched categories as a free cocompletion, 2015-11.
+\newblock \url{http://arxiv.org/abs/1301.3191}.
+
+\bibitem{gorenroig2024presentingprofunctors}
+{\sc Goren-Roig, G., Meyers, J., and Minichiello, E.}
+\newblock Presenting profunctors.
+\newblock {\em Applied Category Theory (ACT)\/} (2024).
+\newblock \url{http://arxiv.org/abs/2404.01406}.
+
+\bibitem{Grandis.Pare:2004a}
+{\sc Grandis, M., and Par{\'e}, R.}
+\newblock Adjoint for double categories.
+\newblock {\em Cahiers de Topologie et G{\'e}om{\'e}trie Diff{\'e}rentielle Cat{\'e}goriques 45}, 3 (2004), 193--240.
+
+\bibitem{Huntington:1904a}
+{\sc Huntington, E.~V.}
+\newblock Sets of independent postulates for the algebra of logic.
+\newblock {\em Transactions of the American Mathematical Society 5}, 3 (1904), 288--309.
+
+\bibitem{Jacobs:1999a}
+{\sc Jacobs, B.}
+\newblock {\em Categorical logic and type theory}, vol.~141 of {\em Studies in Logic and the Foundations of Mathematics}.
+\newblock North-Holland Publishing Co., Amsterdam, 1999.
+
+\bibitem{Johnson.Rosebrugh:2002a}
+{\sc Johnson, M., and Rosebrugh, R.}
+\newblock Sketch data models, relational schema and data specifications.
+\newblock {\em Electronic Notes in Theoretical Computer Science 61\/} (2002), 51 -- 63.
+\newblock CATS'02, Computing: the Australasian Theory Symposium.
+
+\bibitem{Kelly:1989a}
+{\sc Kelly, G.}
+\newblock Elementary observations on 2-categorical limits.
+\newblock {\em Bulletin of the Australian Mathematical Society 39}, 02 (1989-04), 301--317.
+
+\bibitem{Kelly:1982a}
+{\sc Kelly, G.~M.}
+\newblock Basic concepts of enriched category theory.
+\newblock {\em Reprints in Theory and Applications of Categories}, 10 (1982).
+\newblock \url{http://www.tac.mta.ca/tac/reprints/articles/10/tr10abs.html}.
+
+\bibitem{Knuth:1970a}
+{\sc Knuth, D., and Bendix, P.}
+\newblock Simple word problems in universal algebra.
+\newblock In {\em Computational Problems in Abstract Algebra\/} (1970), J.~Leech, Ed., Pergamon Press, pp.~263--297.
+
+\bibitem{Leinster:2004a}
+{\sc Leinster, T.}
+\newblock {\em Higher operads, higher categories}.
+\newblock No.~298 in London Mathematical Society Lecture Note Series. Cambridge University Press, Cambridge, 2004.
+
+\bibitem{MacLane:1998a}
+{\sc Mac~Lane, S.}
+\newblock {\em Categories for the working mathematician}, 2~ed.
+\newblock No.~5 in Graduate Texts in Mathematics. Springer-Verlag, 1998.
+
+\bibitem{Marche:1996a}
+{\sc March{\'e}, C.}
+\newblock Normalized rewriting: An alternative to rewriting modulo a set of equations.
+\newblock {\em Journal of Symbolic Computation 21}, 3 (1996-03), 253--288.
+
+\bibitem{Matsumura:1989a}
+{\sc Matsumura, H.}
+\newblock {\em Commutative ring theory}, 2~ed.
+\newblock No.~8 in Cambridge Studies in Advanced Mathematics. Cambridge University Press, 1989.
+
+\bibitem{Mitchell:1996a}
+{\sc Mitchell, J.~C.}
+\newblock {\em Foundations of Programming Languages}.
+\newblock MIT Press, 1996.
+
+\bibitem{Munn:2008a}
+{\sc Munn, K., and Smith, B.}
+\newblock {\em Applied ontology: an introduction}, vol.~9.
+\newblock Walter de Gruyter, 2008.
+
+\bibitem{Nlab:nerve-and-realization}
+{\sc nLab}.
+\newblock Nerve and realization.
+\newblock \url{http://ncatlab.org/nlab/show/nerve+and+realization}.
+
+\bibitem{nlab:principle_of_equivalence}
+{\sc nLab}.
+\newblock Principle of equivalence, Dec. 2024.
+\newblock \url{https://ncatlab.org/nlab/show/principle+of+equivalence}.
+
+\bibitem{err3}
+{\sc Roig, G.~G., Meyers, J., Minichiello, E., and Wisnesky, R.}
+\newblock Generalised unions of conjunctive queries in the algebraic data model.
+\newblock \url{http://iiia.csic.es/tacl2024/abstracts/conference/book_abstracts_TACL24.pdf}.
+
+\bibitem{err1}
+{\sc Roig, G.~G., Meyers, J., Minichiello, E., and Wisnesky, R.}
+\newblock Proqueries and praqueries.
+\newblock \url{http://oxford24.github.io/assets/act-papers/42_proqueries_and_praqueries.pdf}.
+
+\bibitem{err2}
+{\sc Roig, G.~G., Meyers, J., Minichiello, E., and Wisnesky, R.}
+\newblock Proqueries and praqueries.
+\newblock \url{http://oxford24.github.io/assets/slides/ACT%20Pres%20Proqueries%20and%20Praqueries%20(5).pdf}.
+
+\bibitem{Rosebrugh.Wood:1992a}
+{\sc Rosebrugh, R., and Wood, R.~J.}
+\newblock Relational databases and indexed categories.
+\newblock In {\em Canadian Mathematical Society Conference Procedings\/} (1992), R.~A.~G. Seely, Ed., vol.~13, American Mathematical Society, pp.~391--407.
+
+\bibitem{Schultz:2015a}
+{\sc Schultz, P.}
+\newblock Regular and exact (virtual) double categories, 2015.
+\newblock \url{http://arxiv.org/abs/1505.00712}.
+
+\bibitem{Schultz_Wisnesky_2017}
+{\sc Schultz, P., and Wisnesky, R.}
+\newblock Algebraic data integration.
+\newblock {\em Journal of Functional Programming 27\/} (2017), e24.
+
+\bibitem{Shulman:2008a}
+{\sc Shulman, M.}
+\newblock Framed bicategories and monoidal fibrations.
+\newblock {\em Theory and Applications of Categories 20}, 18 (2008), 650--738.
+\newblock \url{http://arxiv.org/abs/0706.1286}.
+
+\bibitem{Shulman:2010a}
+{\sc Shulman, M.}
+\newblock Constructing symmetric monoidal bicategories, 2010.
+\newblock \url{http://arxiv.org/abs/1004.0993}.
+
+\bibitem{Spivak:2013a}
+{\sc Spivak, D.~I.}
+\newblock Functorial data migration.
+\newblock {\em Information and Computation 127\/} (2012-08), 31--51.
+\newblock \url{http://arxiv.org/abs/1009.1166v4}.
+
+\bibitem{Spivak:2015a}
+{\sc Spivak, D.~I., and Wisnesky, R.}
+\newblock Relational foundations for functorial data migration.
+\newblock In {\em Proceedings of the 15th Symposium on Database Programming Languages\/} (2015), DBPL 2015, ACM, pp.~21--28.
+
+\bibitem{Weber:2007a}
+{\sc Weber, M.}
+\newblock Familial 2-functors and parametric right adjoints.
+\newblock {\em Theory and Applications of Categories 18}, 22 (2007), 665--732.
+
+\bibitem{Spivak:2015b}
+{\sc Wisnesky, R., Spivak, D.~I., Schultz, P., and Subrahmanian, E.}
+\newblock Functorial data migration: From theory to practice, 2015.
+\newblock \url{http://arxiv.org/abs/1502.05947v2}.
+
+\bibitem{Wood:1982a}
+{\sc Wood, R.~J.}
+\newblock Abstract pro arrows i.
+\newblock {\em Cahiers de Topologie et G\'{e}om\'{e}trie Diff\'{e}rentielle Cat\'{e}goriques 23}, 3 (1982), 279--290.
+
+\bibitem{Wood:1985a}
+{\sc Wood, R.~J.}
+\newblock Proarrows ii.
+\newblock {\em Cahiers de Topologie et G{\'e}om{\'e}trie Diff{\'e}rentielle Cat{\'e}goriques 26}, 2 (1985), 135--168.
+
+\end{thebibliography}

@@ -1,0 +1,188 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Algebraic theories}
+    \label{sec:algebraic_theories}
+
+In this section, we recall some basic aspects of the well-known work on algebraic theories and their
+algebras \cite{Adamek.Rosicky.Vitale:2011a} relevant to our purposes.
+In particular, algebraic theories are often used to define data types within various
+programming languages \cite{Mitchell:1996a}, and as stated in the introduction, our main goal is to 
+connect databases and programming languages.
+
+\begin{definition}
+    \label{def:alg_theory}
+  A (\emph{multisorted}) \emph{algebraic theory} is a cartesian strict monoidal category $\T[1]$
+  together with a set $S_{\T}$, elements of which are called \emph{base sorts}, such that the monoid
+  of objects of $\T[1]$ is free on $S_{\T}$. The terminal object in $\T[1]$ is denoted $\One$.
+
+  The category $\ATh$ has algebraic theories as objects, and morphisms $\T\to\T[0]'$ are product
+  preserving functors $F$ which send base sorts to base sorts: for any $s\in S_{\T}$, $F(s)\in
+  S_{\T[0]'}$.
+\end{definition}
+
+%\begin{remark}\label{rem:multicategory}
+%  The condition that morphisms of algebraic theories should send base sorts to base sorts is not
+%  always part of the definition. Although we do not emphasize this point, our use of algebraic
+%  theories and their algebras is perhaps most naturally formalized using \emph{cartesian
+%  multicategories}; see \cite{Leinster:2004a}.\todoPossiblyRyan[inline]{Does that reference really define *cartesian*
+%multicategories? If so, maybe point to where.}
+%\end{remark}
+
+\begin{remark}
+  Throughout this paper we will discuss algebraic theories---categories with finite products and
+  functors that preserve them---which are closely related to the notion of finite product
+  sketches; see \cite{Barr.Wells:1985a}. However, aside from issues of syntax and computation,
+  everything we say in this paper would also hold if algebraic theories were replaced by
+  \emph{essentially algebraic theories}---categories with finite limits and functors that
+  preserve them---which are analogous to finite limit sketches.
+\end{remark}
+
+\begin{definition}
+    \label{def:algebra}
+  Let $\T[1]$ be an algebraic theory. An \emph{algebra} (sometimes called a \emph{model}) of $\T[1]$
+  is a finite product-preserving functor $\T\to\Set$. The category $\T\alg$ of $\T$-algebras is the
+  full subcategory of $\Fun{\T,\Set}$ spanned by the finite product-preserving functors.
+\end{definition}
+
+\begin{example}
+    \label{ex:representable_algebras}
+  If $\T[1]$ is an algebraic theory, and $t\in\T[1]$ is an object, then the representable
+  functor $\T[2](t,-)$ preserves finite products. Thus the Yoneda embedding
+  $\yoneda\colon\op{\T[0]} \to\Fun{\T,\Set}$ factors through $\T\alg$.
+
+  In particular, $\yoneda(\One)=\T[2](\One,-)$ is the initial $\T$-algebra for any algebraic theory,
+  called the \emph{algebra of constants} and denoted by $\kappa\coloneqq\yoneda(\One)$.
+\end{example}
+
+We state the following theorem for future reference; proofs can be found in
+\cite{Adamek.Rosicky:1994a}.
+
+\begin{theorem}
+    \label{thm:colimits_alg_theory}
+  Let $\T$ be any algebraic theory.
+  \begin{itemize}
+    \item The Yoneda embedding $\yoneda\colon\op{\T[0]}\to\T\alg$ is dense. (By definition, $\T\alg$
+      is a full subcategory of $\Fun{\T,\Set}$.)
+    \item $\T\alg$ is closed in $\Fun{\T,\Set}$ under sifted colimits.
+      (\cite[Prop.~2.5]{Adamek.Rosicky:1994a}.)
+    \item $\T\alg$ has all colimits. (\cite[Thm.~4.5]{Adamek.Rosicky:1994a}.)
+  \end{itemize}
+\end{theorem}
+
+\begin{warning}
+    \label{wrn:TAlg_colims}
+  Note that the forgetful functor $\T\alg\to\Fun{\T,\Set}$ in general does \emph{not} preserve
+  colimits; i.e.\ colimits in $\T\alg$ are not taken pointwise. However, see
+  \cref{rmk:SInst_colims}.
+\end{warning}
+
+\begin{remark}
+    \label{rmk:density}
+  For convenience, we will recall the notion of a dense functor, though we only use it in the case
+  of the inclusion of a full subcategory.  A functor $F\colon\cat{A}\to\cat{C}$ is \emph{dense}
+  if one of the following equivalent conditions holds:
+  \begin{itemize}[nosep]
+    \item for any object $C\in\cat{C}$, the canonical cocone from the canonical diagram
+      $(F\downarrow C)\to\cat{C}$ to $C$ is a colimit cocone,
+    \item the identity functor $\id_{\cat{C}}$ is the pointwise left Kan extension of $F$ along itself,
+    \item the representable functor $\cat{C}(F,-)\colon\cat{C}\to[\op{\cat{A}},\Set]$ is fully faithful,
+    \item (assuming $\cat{C}$ is cocomplete) for any object $C\in\cat{C}$, the canonical morphism
+      $\int^{A\in\cat{A}}\cat{C}(F(A),C)\cdot F(A) \to C$ is an isomorphism.
+  \end{itemize}
+\end{remark}
+
+\subsection{Algebraic profunctors}
+In the previous section, we recalled the basic elements of the theory of profunctors
+(see
+\cref{ssec:profunctors,ssec:profunctor_matrix,ssec:profunctor_bimodule,sec:representable_profunctors,ssec:profunctor_tensor,prof_morphisms}).
+At this point, we wish to characterize
+those profunctors between a category and
+an algebraic theory $M\colon\cat{C}\tickar\T$,
+which interact nicely with the products in $\T$.
+
+The following equivalences are easy to establish, by
+translating a product-preserving condition for
+$M\colon\op{\cat{C}}\times\T\to\Set$ under
+$\left(-\times\cat{A}\right)\dashv(-)^\cat{A}$, and by \cref{eq:prof_collage}
+for the collage construction in $\dProf$.
+
+\begin{lemma}
+    \label{lem:profunctor_products}
+  Let $\cat{C}$ be a category and $\T$ an algebraic theory.
+  For any profunctor $M\colon\cat{C}\tickar\T$, the following are equivalent:
+  \begin{itemize}
+  \item for each $c\in\cat{C}$, the functor $M(c,\text{--})\colon\T\to\Set$ preserves finite
+  products,
+  \item $M\colon \T\to\Set^{\op{\cat{C}}}$ preserves finite products,
+  \item $M\colon \op{\cat{C}}\to\Set^{\T}$ factors through the full subcategory $\T\alg$,
+  \item the inclusion $i_{\T}\colon\T\to\scol{M}$ into the collage of $M$ preserves finite
+  products.
+  \end{itemize}
+\end{lemma}
+
+\begin{definition}
+    \label{def:profunctor_products}
+  We refer to a profunctor $M$ satisfying any of the equivalent conditions of
+  \cref{lem:profunctor_products} as an \emph{algebraic profunctor}, or we say that it
+  \emph{preserves products on the right}. We denote a profunctor $M\colon\cat{C}\tickar\T$
+  which is algebraic, using a differently-decorated arrow
+  \[M\colon\cat{C}\tickxar\T.\]
+  We define the category $\ProfTimes$ to be the full subcategory of the pullback
+  \[
+    \begin{tikzcd}
+      \ProfTimes\ar[r,hook]&\cdot \ar[r] \ar[d] \ar[dr,phantom,"\lrcorner" pos=.1]
+      & \dProf_1 \ar[d,"{(\lframe,\rframe)}"] \\
+      &\Cat\times\ATh \ar[r]
+      & \Cat\times\Cat
+    \end{tikzcd}
+  \]
+  spanned by the algebraic profunctors. Here, $\lframe$ and $\rframe$ are the frame functors (\cref{def:double_cat}).
+\end{definition}
+
+Suppose given a pair of composable profunctors $\cat{C}\xtickar{M}\cat{D}\xtickxar{N}\T$ in which
+the latter is algebraic. We want to compose them in such a way that the composition is also algebraic. It
+is not hard to see that ordinary profunctor composition $M\odot N$ does not generally satisfy this property;
+however, we can define a composition which does. In \cref{def:otimes} we will formalize
+this as a left action $\otimes$ of $\dProf$ on $\ProfTimes$:
+\begin{equation}\label{eqn:ProfAction}
+  \begin{tikzcd}
+    \Cat
+    & \ProfTimes \ar[l,"\lframe"'] \ar[r,"\rframe"]
+    & \ATh \\
+    \dProf_1 \ar[u,"\rframe"] \ar[d,"\lframe"']
+    & \cdot \ar[dr,dashed,"\otimes "] \ar[l] \ar[u] \ar[ul,phantom,"\ulcorner" pos=.1] & \\
+    \Cat
+    && \ProfTimes \ar[ll,"\lframe"] \ar[uu,"\rframe"']
+  \end{tikzcd}
+\end{equation}
+We thus aim to define a functor $\otimes$ (dotted line) from the category
+of composable profunctor pairs where the second is algebraic, such that
+the above diagram commutes.
+
+Let $\cat{D}$ be a category, $\T$ an algebraic theory, and
+$N\colon\cat{D}\tickxar\T$ an algebraic profunctor. By
+\cref{lem:profunctor_products}, we can consider $N$ to be a functor
+$N\colon\op{\cat{D}}\to\T\alg$. Define the functor
+$\LambdaTimes_N\colon\Set^{\cat{D}}\to\T\alg$ by the coend formula
+\[
+\LambdaTimes_N(J) =\int^{d\in\cat{D}}J(d)\cdot N(d)
+\]
+taken in the category $\T\alg$. This
+coend exists because $\T\alg$ is cocomplete, and the formula coincides with
+\cref{eqn:LambdaNonPointwise}, except there the coend is taken in $\Set^{\T}$, thus is pointwise.
+
+\begin{definition}
+    \label{def:otimes}
+  Let $M\in\dProf_1(\cat{C},\cat{D})$ be a profunctor, and let $N\in\ProfTimes(\cat{D},\T)$ be
+  an algebraic profunctor. The \emph{left tensor of $M$ on $N$}, denoted
+  $M\otimes N\in\ProfTimes(\cat{C},\T)$ is defined by the composition $\LambdaTimes_N\circ
+  M\colon\op{\cat{C}}\to\T\alg$.
+\end{definition}
+
+This left tensor can evidently be extended to a functor $\otimes $ as in \cref{eqn:ProfAction}. It
+is also simple to check that it defines a left action of $\dProf$ on $\ProfTimes$, in the sense
+that $\otimes$ respects units and composition in $\dProf$.
+
+\end{document}

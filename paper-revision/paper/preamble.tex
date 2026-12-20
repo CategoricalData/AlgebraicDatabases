@@ -1,0 +1,397 @@
+%auto-ignore
+\usepackage{subfiles}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{inputenc}
+\usepackage{microtype}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pbox}
+\usepackage{tikz}
+\usepackage[textsize=footnotesize]{todonotes}
+%\usepackage{biblatex}
+\usepackage{caption}
+\usepackage{multirow,comment}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor={blue!50!black},citecolor={red!40!black},urlcolor={blue!75!black}}
+\usepackage{amssymb}
+\usepackage[theoremfont]{newpxtext}
+\usepackage[varg,bigdelims,nosymbolsc,noamssymbols]{newpxmath}
+% \usepackage[cal=euler,scr=rsfso]{mathalfa}
+\usepackage[cal=euler]{mathalfa}
+\newcommand\hmmax{0}
+\newcommand\bmmax{1} % these make bm use up fewer math alphabet slots
+\usepackage{bm}
+\usepackage[capitalize]{cleveref}
+
+\crefname{equation}{}{}
+\crefname{condition}{condition}{conditions}
+\crefname{item}{}{}
+\crefname{warning}{Warning}{Warnings}
+
+\usetikzlibrary{decorations.markings,arrows.meta,calc,fit,quotes,cd,math}
+\hypersetup{final}
+
+\setlist{nosep,leftmargin=*,labelsep=.5em}
+\setlist[1]{labelindent=\parindent}
+
+\newtheorem{theoremold}{Theorem}
+\newtheorem{propositionold}{Proposition}
+\newtheorem{corollaryold}{Corollary}
+\newtheorem{lemmaold}{Lemma}
+
+\newtheoremrm{definitionold}{Definition}
+\newtheoremrm{remarkold}{Remark}
+\newtheoremrm{exampleold}{Example}
+\newtheoremrm{warningold}{Warning}
+
+\renewenvironment{theorem}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[theorem]{##1}}%
+  \begin{theoremold}%
+}{\end{theoremold}}
+\renewenvironment{proposition}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[proposition]{##1}}%
+  \begin{propositionold}%
+}{\end{propositionold}}
+\renewenvironment{corollary}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[corollary]{##1}}%
+  \begin{corollaryold}%
+}{\end{corollaryold}}
+\renewenvironment{lemma}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[lemma]{##1}}%
+  \begin{lemmaold}%
+}{\end{lemmaold}}
+\renewenvironment{definition}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[definition]{##1}}%
+  \begin{definitionold}%
+}{\end{definitionold}}
+\renewenvironment{remark}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[remark]{##1}}%
+  \begin{remarkold}%
+}{\end{remarkold}}
+\renewenvironment{example}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[example]{##1}}%
+  \begin{exampleold}%
+}{\end{exampleold}}
+\newenvironment{warning}{%
+  \let\labelold\label%
+  \def\label##1{\labelold[warning]{##1}}%
+  \begin{warningold}%
+}{\end{warningold}}
+
+%X
+% \counterwithin{table}{chapter}
+% \letcountercounter{table}{theorem}
+\tikzset{
+  entity/.style = {
+    circle,
+    draw,
+    minimum size=7mm,
+    fill=black!20,
+    inner sep=0pt,
+    font={\scriptsize\ttfamily}
+  },
+  type/.style = {
+    circle,
+    draw,
+    minimum size=7mm,
+    inner sep=0pt,
+    font={\scriptsize\sffamily}
+  },
+  schema/.style = {
+    x=2cm, y=2cm,
+    node distance=1 and 1,
+    on grid,
+    shorten >=1pt,
+    bend angle=25,
+    every edge quotes/.style = {auto, font={\tiny\ttfamily}},
+    every edge/.style = {draw, ->},
+    every fit/.style = {draw, semithick, inner sep=9pt},
+    baseline=(current bounding box.center)
+  },
+  schema eqs/.style = {font={\tiny},align=left,inner sep=0pt},
+  schema name/.style = {node distance=9pt and 9pt}
+}
+\newcommand{\simrightarrow}{\xrightarrow{\raisebox{-4pt}[0pt][0pt]{\ensuremath{\sim}}}}
+
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\dvert}{Vert}
+\DeclareMathOperator{\Lax}{Lax}
+\DeclareMathOperator{\Hom}{Hom}
+%\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\MOb}{\lvert\mspace{2mu}\cdot\mspace{2mu}\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+
+\newcommand{\prodb}{\mathbin{\Pi}}
+\newcommand{\iso}{\cong}
+\renewcommand{\equiv}{\simeq}
+
+\newcommand{\Ran}{\mathrm{Ran}}
+\newcommand{\Lan}{\mathrm{Lan}}
+\newcommand{\Fun}[1]{[#1]}
+\newcommand{\BigFun}[1]{\left[#1\right]}
+\newcommand{\subsub}[3]{{}_{#2}#1_{#3}}
+
+\mathchardef\mhyphen="2D % declare a "math hyphen"
+\def\dash{\unskip\kern.16667em---\penalty\exhyphenpenalty\hskip.16667em\relax}
+
+\newcommand{\cat}[1]{\mathscr{#1}} %category variable
+\newcommand{\ncat}[1]{\mathbf{#1}} %named category
+\newcommand{\ccat}[1]{\bm{\mathcal{#1}}} % 2-category variable
+%\newcommand{\dcat}[1]{\pmb{\mathbb{#1}}} %double category variable
+\newcommand{\dcat}[1]{\vmathbb{#1}} %double category variable
+\newcommand{\fun}[1]{#1}               %functor variable
+\newcommand{\nfun}[1]{\mathbf{#1}}  %named functor
+\newcommand{\nncat}[2]{\ccat{#1}\ncat{#2}} %named 2-category
+\newcommand{\ndcat}[2]{\dcat{#1}\ncat{#2}}
+
+\newcommand{\Type}{\ncat{Type}}
+\newcommand{\schema}[1]{\mathbf{#1}} % generic database schema
+\newcommand{\snodes}[1]{#1_{\tn{e}}} % category of entities
+\newcommand{\satts}[1]{#1_{\tn{o}}} % observables profunctor
+\newcommand{\scol}[1]{\widetilde{#1}} % collage category
+\newcommand{\incnodes}[1]{i_{#1}}% inclusion of entity category into the collage
+\newcommand{\inctypes}{i_{\ncat{T}}}% inclusion of Type into the collage
+\newcommand{\TypeAlg}{\Type\alg}
+
+\newcommand{\map}[1]{\bm{\mathrm{#1}}} % generic schema mapping
+\newcommand{\mnodes}[1]{#1_{\tn{e}}} % mapping on entities
+\newcommand{\matts}[1]{#1_{\tn{o}}} % mapping on observables
+\newcommand{\mcol}[1]{\widetilde{#1}} % mapping on collages
+
+\newcommand{\inst}[1]{\mathbf{#1}} % generic instance
+\newcommand{\inodes}[1]{#1_{\tn{e}}} % instance on entities
+\newcommand{\iterms}[1]{#1_{\tn{t}}} % instance terms/nulls
+\newcommand{\iatts}[1]{#1_{\tn{o}}} % instance on observables
+%\newcommand{\icol}[1]{\widetilde{#1}} % instance on collage
+
+\newcommand{\trans}[1]{\bm{\mathrm{#1}}} % generic transform
+\newcommand{\tnodes}[1]{#1_{\tn{e}}} % transform on entities
+\newcommand{\tterms}[1]{#1_{\tn{t}}} % transform on terms
+%\newcommand{\tcol}[1]{\widetilde{#1}} % transform on collages
+
+\newcommand{\bimod}[1]{\mathbf{#1}} % generic bimodule
+\newcommand{\bnodes}[1]{#1_{\tn{e}}}
+\newcommand{\bterms}[1]{#1_{\tn{t}}}
+\newcommand{\batts}[1]{#1_{\tn{o}}}
+\newcommand{\bret}[1]{#1_{\tn{r}}}
+\newcommand{\bcol}[1]{\widetilde{#1}} % bimodule between collages
+\newcommand{\bint}[1]{#1_{\tn{o}}} % intermediately decomposed bimodule
+
+\newcommand{\twoCell}[1]{\bm{#1}} % generic bimodule morphism
+\newcommand{\twonodes}[1]{#1_{\tn{e}}} %2cell entities
+\newcommand{\twoterms}[1]{#1_{\tn{t}}} %2cell terms
+\newcommand{\twocol}[1]{\widetilde{#1}} %2cell between collages
+
+\newcommand{\eqnodes}[1]{#1_{\tn{e}}} %entity equations
+\newcommand{\eqatts}[1]{#1_{\tn{o}}} %observable equations
+
+\newcommand{\query}[1]{#1}
+\newcommand{\qfor}[1]{#1_{f}}
+\newcommand{\qwhere}[1]{#1_{w}}
+\newcommand{\qatts}[1]{#1_{a}}
+\newcommand{\qret}[1]{#1_{r}}
+
+\newcommand{\sinst}[1]{\schema{#1}\ncat{\mhyphen\mkern-.7muInst}} % category of instances
+\newcommand{\Inst}{\ncat{Inst}}
+\newcommand{\Schema}{\ncat{Schema}}
+\newcommand{\Data}{\ndcat{D}{ata}}
+\newcommand{\sunit}{\schema{1}}
+\newcommand{\ATh}{\ncat{ATh}}
+\newcommand{\ASig}{\ncat{ASig}}
+\newcommand{\SSig}{\ncat{SSig}}
+\newcommand{\Cxt}[1]{\ncat{Cxt}_{#1}}
+\newcommand{\piCxt}[1]{\overline{\Cxt{#1}}}
+\newcommand{\APr}{\ncat{APr}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Graph}{\ncat{Graph}}
+\newcommand{\ProfTimes}{\ncat{Prof}^{\times}}
+\newcommand{\LambdaTimes}{\Lambda^{\times}}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\conj}[1]{\widecheck{#1}}
+
+\newcommand{\One}{\mathsf{1}}
+\newcommand{\emptyContext}{\varnothing}
+
+\newcommand{\Ents}{\textsf{Entities}}
+\newcommand{\Edges}{\textsf{Edges}}
+\newcommand{\PathEqs}{\textsf{Path Eqs}}
+\newcommand{\Atts}{\textsf{Attributes}}
+\newcommand{\ObsEqs}{\textsf{Obs. Eqs}}
+
+\newcommand{\Set}{\ncat{Set}} % 1-cat Set
+\newcommand{\Cat}{\ncat{Cat}} % 1-cat Cat
+\newcommand{\CCat}{\nncat{C}{at}} % F-cat Cat
+\newcommand{\Prof}{\nncat{P}{rof}} % bicat Prof(unctors)
+\newcommand{\dProf}{\ndcat{P}{rof}} % double cat Prof(unctors)
+
+
+\newcommand{\EntOb}[1]{\ensuremath{\mathtt{#1}}}%Object on entity side
+\newcommand{\Mor}[1]{\ensuremath{\mathtt{#1}}}%all morphisms of collage
+\newcommand{\edg}{\scriptscriptsize}
+\newcommand{\sm}{\scriptscriptstyle}
+
+\newcommand{\TypeOb}[1]{\mathsf{#1}}
+\newcommand{\Int}{\TypeOb{Int}}
+\newcommand{\Str}{\TypeOb{Str}}
+\newcommand{\Bool}{\TypeOb{Bool}}
+
+
+\newcommand{\unit}{\mathsf{U}}
+\newcommand{\lframe}{\mathsf{L}}
+\newcommand{\rframe}{\mathsf{R}}
+
+\newcommand{\List}{\nfun{List}}
+\newcommand{\Ver}{\ncat{Vert}} % vertical 1-cat
+\newcommand{\VVer}{\bm{\ccat{V}}\ncat{ert}} % vertical 2-cat
+\newcommand{\HHor}{\bm{\ccat{H}}} % horizontal bicat
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Col}[1]{\mathbf{Col}(\mathbf{#1})}
+\newcommand{\col}[1]{\mathrm{Col}(#1)}
+\newcommand{\Colnodes}[1]{\snodes{\col{#1}}}
+\newcommand{\Colatts}[1]{\satts{\col{#1}}}
+
+\newcommand{\op}[1]{#1^{\mathrm{op}}}
+
+\newcommand{\Alg}{\ncat{Alg}}
+\newcommand{\alg}{\ncat{\mhyphen\mkern-1.5muAlg}}
+\newcommand{\T}[1][3]{\cat{T}\mkern-#1mu}
+\newcommand{\Bimod}[2]{{}_{#1}\mathrm{Bimod}_{#2}}
+\newcommand{\Mat}[2]{{}_{#1}\ncat{Mat}_{#2}}
+\newcommand{\yoneda}{\mathbf{y}}
+\newcommand{\LAdj}{\nncat{L}{Adj}}
+\newcommand{\RAdj}{\nncat{R}{Adj}}
+\newcommand{\Simp}[2]{{}_{#1}\ncat{Simp}_{#2}}
+\newcommand{\Cocone}[2]{{}_{#1}\ncat{Cocone}_{#2}}
+\newcommand{\Cone}[2]{{}_{#1}\ncat{Cone}_{#2}}
+\newcommand{\res}[2]{{}_{#1}\mathrm{Res}_{#2}}
+\newcommand{\FrAlg}[2][\kappa]{#1[#2]}
+\newcommand{\FrCpsh}[1]{\langle#1\rangle}
+\newcommand{\FrInst}[1]{\langle#1\rangle}
+
+\newcommand{\RR}{\mathbb{R}}
+
+\newcommand*{\cocolon}{% colon with spacing for backwards arrows
+  \nobreak
+  \mskip6mu plus1mu
+  \mathpunct{}%
+  \nonscript
+  \mkern-\thinmuskip
+  {:}%
+  \mskip2mu
+  \relax
+}
+
+%\NewBibliographyString{fromjapanese}
+%\DefineBibliographyStrings{english}{
+%  fromjapanese = {from Japanese},
+%}
+
+\newcommand{\tn}[1]{\mathrm{#1}}
+\newcommand{\singleton}[1][\ast]{\{#1\}}
+\newcommand{\To}[1]{\xrightarrow{#1}}
+\newcommand{\too}{\longrightarrow}
+\newcommand{\Too}[1]{\To{\ \ #1\ \ }}
+\newcommand{\from}{\leftarrow}
+\newcommand{\From}[1]{\xleftarrow{#1}}
+\newcommand{\tto}{\rightrightarrows}
+\newcommand{\inj}{\hookrightarrow}
+
+\newcommand{\tickar}{\begin{tikzcd}[baseline=-0.5ex,cramped,sep=small,ampersand replacement=\&]{}\ar[r,tick]\&{}\end{tikzcd}}
+\newcommand{\xtickar}[1]{\stackrel{#1}{\tickar}}
+\newcommand{\tickarlong}{\begin{tikzcd}[baseline=-0.5ex,cramped,sep=.5in,ampersand replacement=\&]{}\ar[r,tick]\&{}\end{tikzcd}}
+\newcommand{\tickxar}{\begin{tikzcd}[baseline=-0.5ex,cramped,sep=small,ampersand replacement=\&]{}\ar[r,tickx]\&{}\end{tikzcd}}
+\newcommand{\xtickxar}[1]{\stackrel{#1}{\tickxar}}
+
+
+\newcommand{\twocell}[3][]{\arrow[draw=none,to path={(dom#2.center)--(cod#2.center)\tikztonodes}]{}[anchor=center,#1]{\Downarrow #3}}
+\newcommand{\twocellalt}[3][]{\arrow[draw=none,to path={(dom#2.center)--(cod#2.center)\tikztonodes}]{}[anchor=center,#1]{#3}}
+\newcommand{\twocellA}[2][]{\twocell[#1]{A}{#2}}
+\newcommand{\twocellB}[2][]{\twocell[#1]{B}{#2}}
+\newcommand{\twocellC}[2][]{\twocell[#1]{C}{#2}}
+\newcommand{\twocellD}[2][]{\twocell[#1]{D}{#2}}
+\newcommand{\twocellE}[2][]{\twocell[#1]{E}{#2}}
+\newcommand{\twocellF}[2][]{\twocell[#1]{F}{#2}}
+
+\newcommand{\FPQL}{CQL}
+
+\tikzcdset{
+   arrow style=tikz,
+   diagrams={>={Classical TikZ Rightarrow[angle=63:4pt, line width=.6pt]}},
+   arrows={semithick}
+}
+
+\tikzset{
+  tick/.style={postaction={
+    decorate,
+    decoration={markings, mark=at position 0.5 with {\draw[-] (0,.4ex) -- (0,-.4ex);}}}
+  },
+  tickx/.style={
+    postaction={ decorate,
+      decoration={markings,
+        mark=at position 0.5 with {
+          \fill circle [radius=.28ex];
+%         \draw[-] (-.35ex,-.35ex) -- (.35ex,.35ex);
+%         \draw[-] (-.35ex,.35ex) -- (.35ex,-.35ex);
+        }
+      }
+    }
+  }
+}
+\tikzset{
+   dom/.style={append after command={coordinate[alias=dom#1]}},
+   domA/.style={dom=A}, domB/.style={dom=B},
+   domC/.style={dom=C}, domD/.style={dom=D},
+   domE/.style={dom=E}, domF/.style={dom=F},
+   cod/.style={append after command={coordinate[alias=cod#1]}},
+   codA/.style={cod=A}, codB/.style={cod=B},
+   codC/.style={cod=C}, codD/.style={cod=D},
+   codE/.style={cod=E}, codF/.style={cod=F}
+}
+
+%X wanted to use widecheck like widehat.
+%% code from mathabx.sty and mathabx.dcl
+\DeclareFontFamily{U}{mathx}{\hyphenchar\font45}
+\DeclareFontShape{U}{mathx}{m}{n}{
+      <5> <6> <7> <8> <9> <10>
+      <10.95> <12> <14.4> <17.28> <20.74> <24.88>
+      mathx10
+      }{}
+%\DeclareSymbolFont{mathx}{U}{mathx}{m}{n}
+%\DeclareFontSubstitution{U}{mathx}{m}{n}
+%\DeclareMathAccent{\widecheck}{0}{mathx}{"71}
+
+%P alternate code to provide widecheck, which I think doesn't use up a math font
+% slot
+ \makeatletter
+ \DeclareRobustCommand\widecheck[1]{{\mathpalette\@widecheck{#1}}}
+ \def\@widecheck#1#2{%
+     \setbox\z@\hbox{\m@th$#1#2$}%
+     \setbox\tw@\hbox{\m@th$#1%
+        \widehat{%
+           \vrule\@width\z@\@height\ht\z@
+           \vrule\@height\z@\@width\wd\z@}$}%
+     \dp\tw@-\ht\z@
+     \@tempdima\ht\z@ \advance\@tempdima2\ht\tw@ \divide\@tempdima\thr@@
+     \setbox\tw@\hbox{%
+        \raise\@tempdima\hbox{\scalebox{1}[-1]{\lower\@tempdima\box
+ \tw@}}}%
+     {\ooalign{\box\tw@ \cr \box\z@}}}
+ \makeatother
+ 
+\newcommand{\todoPossiblyRyan}[2][]{\todo[#1, color=green!50!orange]{#2}}
+\newcommand{\todoRyan}[2][]{\todo[#1, color=green!80!black]{#2}}  

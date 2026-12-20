@@ -1,0 +1,374 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Algebraic database schemas}\label{sec:schemas}
+
+In this section we move beyond background and into our construction of databases. What we call
+(algebraic) databases straddle what are traditionally known as relational databases and the more modern
+graph databases. Importantly, algebraic databases also integrate a programming language $\Type$,
+by which to operate on attribute values. 
+
+We take our terminology from the relational database world. That is, a database consists of a conceptual 
+layout, called a \emph{schema}, as well as some conforming data, called an \emph{instance} 
+(because it represents our knowledge in the current instant of time). In this section we discuss the category of
+schemas; in \cref{sec:instances} we discuss instances on them.
+
+\subsection{Schemas}
+For the rest of the paper, $\Type$ will be an arbitrary multi-sorted finitely presented algebraic theory,
+as defined in \cref{def:alg_theory_presentation}. However, in all examples, we will fix $\Type$ to be
+the algebraic theory described in \cref{Typedef}. Recall from \cref{def:profunctor_products} the notion of algebraic
+profunctors $M\in\ProfTimes(\cat{C},\Type)$, denoted $M\colon\cat{C}\tickxar\Type$.
+
+\begin{definition}
+    \label{def:schema}
+  A \emph{database schema} $\schema{S}$ over $\Type$ is a pair $(\snodes{S},\satts{S})$, where
+  \begin{itemize}
+  \item $\snodes{S}$ is a category, and
+  \item $\satts{S}\colon\snodes{S}\tickxar\Type$ is an algebraic profunctor;
+  i.e.\ $\satts{S}\in\ProfTimes(\snodes{S},\Type)$.
+  \end{itemize}
+  We refer to $\snodes{S}$ as the \emph{entity category} of $\schema{S}$ and to $\satts{S}$ as the
+  \emph{observables} profunctor. We will also write
+  $\satts{S}\colon\op{\snodes{S}}\to\TypeAlg$ for the exponential transpose of
+  $\satts{S}\colon\op{\snodes{S}}\times\Type\to\Set$; see \cref{lem:profunctor_products}.
+\end{definition}
+
+\begin{remark}
+    \label{collageschema}
+  It is often convenient to work with schemas in terms of their collages. If $\schema{S}$ is the
+  schema $\satts{S}\colon\snodes{S}\tickxar\Type$, we write $\scol{S}$ for the collage of the
+  profunctor $\satts{S}$; see \cref{ex:prof_collages}. By \cref{equiv_prof_cat2}, it comes equipped
+  with a map $\scol{S}\to\ncat{2}$ and we refer to the two pullbacks below respectively as the
+  \emph{entity side} and the \emph{type side} of the collage:
+  \begin{equation*}
+    \begin{tikzcd}
+      \snodes{S} \ar[r,"\incnodes{S}"] \ar[d,"!"'] \ar[dr,phantom,very near start, "\lrcorner"]
+      & \scol{S} \ar[d]
+      & \Type \ar[l,"\inctypes"'] \ar[d,"!"] \ar[dl,phantom,very near start, "\llcorner"] \\
+      \{*\} \ar[r,"0"']
+      & \ncat{2}
+      & \{*\} \ar[l,"1"]
+    \end{tikzcd}
+  \end{equation*}
+\end{remark}
+
+\begin{example}
+    \label{ex:schema_constants}
+  Any $\Type$-algebra $X\colon\Type\to\Set$ can be regarded as a schema $(\singleton,X)$,
+  where the entity category is terminal.
+  In particular, the initial $\Type$-algebra $\kappa$, described in \cref{ex:representable_algebras}, can be viewed as a
+  schema $\schema{U}=(\singleton,\kappa)$ called the \emph{unit schema}.%
+  \footnote{$\schema{U}$ is the unit of a certain symmetric monoidal structure on $\Schema$
+  (\cref{Schema}), whose restriction to entities is the cartesian monoidal structure on $\Cat$;
+  however, we do not pursue that here.}
+\end{example}
+
+\subsection{Presentations of schemas}
+  \label{Schemapresentation}
+
+A presentation for a schema $\satts{S}\colon\snodes{S}\tickxar\Type$ is simply a presentation for the
+category $\snodes{S}$ (see \cref{def:category_presentation}) together with a presentation for the
+algebraic profunctor $\satts{S}$ (see \cref{def:presented_alg_prof}). We spell this out in
+\cref{def:schema_presentation}.
+
+\begin{definition}
+    \label{def:schema_presentation}
+  A \emph{schema signature} $\Xi=(G_{\Xi},\Upsilon_{\Xi})$ consists of a graph $G_{\Xi}$
+  together with a profunctor signature $\Upsilon_{\Xi}$ from
+  $G_{\Xi}$ to the signature of $\Type$.
+
+  A \emph{schema presentation} $(\Xi,E_\Xi)$ consists of a schema signature $\Xi$, together with equations
+  $E_\Xi=(\eqnodes{E},\eqatts{E})$, where $\eqnodes{E}$ is a set of unary equations over $G_{\Xi}$, and
+  $\eqatts{E}$ is a set of profunctor equations over
+  $\Upsilon_{\Xi}$. Note that $(G_{\Xi},\eqnodes{E})$ is a presentation for a category, which will be the
+  entity category $\snodes{S}$, and $(\Upsilon_{\Xi},\eqatts{E})$ is a presentation for an algebraic profunctor
+  $\snodes{S}\tickxar\Type$. We denote the presented schema by $\Fr(\Xi)/E_{\Xi}$.
+
+  We will write $\scol{\Xi}$ to mean the associated algebraic signature $\scol{\Upsilon}_{\Xi}$ as in
+  \cref{def:profunctor_presentation}, with sorts $(G_{\Xi})_0\sqcup S_{\Sigma}$ and
+  function symbols $(G_{\Xi})_1\sqcup\Upsilon_{\Xi}\sqcup\Phi_{\Sigma}$,
+  where $\Type\cong\Cxt{\Sigma}/E_{\Sigma}$.
+\end{definition}
+
+In what follows, we refer to function symbols in $\Upsilon_{\Xi}$ as \emph{attributes}, and refer to
+a general term $(x:A)\vdash t:\tau$, where $A\in(G_{\Xi})_0$ and $\tau\in\Type$, as an \emph{observable
+on $A$ of type $\tau$}. In other words, for a schema $\satts{S}\colon\snodes{S}\tickxar\Type$ and
+objects $A\in \snodes{S}$ and $\tau\in\Type$, an observable on $A$ of type $\tau$ is an element
+$t\in\satts{S}(A,\tau)$.
+
+\begin{example}
+The unit $\schema{U}=(\singleton,\kappa)$ of \cref{ex:schema_constants} is presented by the graph
+with one vertex and no edges, the empty profunctor signature, and no equations.
+That is, $\schema{U}$ has no attributes, so each of its
+observables is a ground term $\emptyContext\vdash c:\tau$, i.e.\ a constant $c\in\kappa(\tau)=\Type(\One,\tau)$.
+\end{example}
+
+\begin{example}
+    \label{Sschema}
+  Let $\Type$ be as in \cref{Typedef}. Consider the presentation $(\Xi,\eqnodes{E},\eqatts{E})$ for
+  a schema $\schema{S}$ as displayed in \cref{Spresentation}, which will serve as a motivating
+  example throughout the paper. In this presentation, we use the labels "$\Ents$" for $(G_{\Xi})_0$,
+  "$\Edges$" for $(G_{\Xi})_1$, "$\Atts$" for $\Upsilon_{\Xi}$, "$\PathEqs$" for $\eqnodes{E}$, and
+  "$\ObsEqs$" for $\eqatts{E}$.
+  \begin{figure}
+    \centering
+    \small
+    \begin{tabular}{@{}l@{\hspace{1.5em}}r@{}} \toprule
+      \begin{tabular}[t]{@{}ll@{}}
+        \Ents:
+        & $\EntOb{Emp}$,\ $\EntOb{Dept}$ \\
+        \Edges:
+        & \begin{tabular}[t]{@{}l@{${}:{}$}l@{${}\to{}$}l@{}}
+            $\Mor{mgr}$ & $\EntOb{Emp}$&$\EntOb{Emp}$ \\
+            $\Mor{wrk}$ & $\EntOb{Emp}$&$\EntOb{Dept}$ \\
+            $\Mor{sec}$ & $\EntOb{Dept}$&$\EntOb{Emp}$ \\
+          \end{tabular} \\
+        \PathEqs:
+        & \begin{tabular}[t]{@{}l@{${}={}$}l@{}}
+            $e:\EntOb{Emp}\phantom{u}\vdash e\Mor{.mgr.mgr}$ & $e\Mor{.mgr}$ \\
+            $e:\EntOb{Emp}\phantom{u}\vdash e\Mor{.mgr.wrk}$ & $e\Mor{.wrk}$ \\
+            $d:\EntOb{Dept}\vdash d\Mor{.sec.wrk}$ & $d$ \\
+          \end{tabular} \\
+      \end{tabular}
+      &
+      \begin{tabular}[t]{@{}ll@{}}
+        \Atts:
+        &
+          \begin{tabular}[t]{@{}l@{${}:{}$}l@{${}\to{}$}l@{}}
+            $\Mor{last}$ & $\EntOb{Emp}$&$\Str$ \\
+            $\Mor{name}$ & $\EntOb{Dept}$&$\Str$ \\
+            $\Mor{sal}$ & $\EntOb{Emp}$&$\Int$ \\
+          \end{tabular} \\
+        \ObsEqs:
+        & \begin{tabular}[t]{@{}l@{${}={}$}l@{}}
+            \multicolumn{2}{@{}l@{}}{$e:\EntOb{Emp}\vdash$} \\
+            $\quad(e.\Mor{sal}\leq e.\Mor{mgr.sal})$ & $\top$ \\
+          \end{tabular} \\
+      \end{tabular} \\ \bottomrule
+    \end{tabular}
+    \caption{Presentation of $\schema{S}$, our running example of a schema.}
+    \labelold{Spresentation}
+  \end{figure}
+
+  Below \cref{Spicture} is a graphical display of this presentation; its two grey dots are the entities,
+  its six arrows are the edges and attributes, and its four equations are the path and observable equations.
+  \begin{equation}
+      \label{Spicture}
+    \begin{tikzpicture}[schema]
+      \node[entity]                            (Dept) {Dept};
+      \node[entity,above=of Dept]              (Emp)  {Emp};
+      \node[type,right=1.2 of Emp]             (Int)  {Int};
+      \node[type,below=of Int]                 (Str)  {Str};
+      \node[type,below right=.5 and .5 of Int] (Bool) {Bool};
+      \path (Emp)  edge["wrk"'name=wrk,bend right] (Dept)
+                   edge["mgr"name=mgr,loop above]  (Emp)
+                   edge["sal"]                     (Int)
+                   edge["last",inner sep=2pt]      (Str)
+            (Dept) edge["sec"',bend right,
+                         inner sep=3pt,pos=.4]     (Emp)
+                   edge["name"']                   (Str);
+      \path (Bool.east |- Str.south) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs) {
+        $\Mor{mgr.mgr} = \Mor{mgr}$ \\
+        $\Mor{mgr.wrk} = \Mor{wrk}$ \\
+        $\Mor{sec.wrk} = \id$       \\[1ex]
+        $(\Mor{sal}\leq\Mor{mgr}.\Mor{sal}) = \top$
+      };
+      \node[draw,fit=(Eqs) (wrk) (mgr)] (Sbox) {};
+      \node[schema name,below left=of Sbox.north east] {$\schema{S}$};
+    \end{tikzpicture}
+  \end{equation}
+
+  The presented schema $\schema{S}$ is built according to \cref{def:category_presentation,def:presented_alg_prof},
+  as we now describe explicitly. The entity category $\snodes{S}$ is the free
+  category on the subgraph of grey objects and arrows between them, modulo the top three equations.
+  An example (context) morphism $\EntOb{Emp}\to\EntOb{Dept}$ in $\snodes{S}$ is given by the path
+  $\Mor{mgr.wrk.sec.mgr.wrk}$. From the equations, we can show that it is equivalent to $\Mor{wrk}$,
+  \begin{displaymath}
+    e:\EntOb{Emp}\vdash\left(e\Mor{.mgr.wrk.sec.mgr.wrk}\approx e\Mor{.wrk}\right):\EntOb{Dept}
+  \end{displaymath}
+  In other words, these two terms name the same morphism in $\snodes{S}$.
+
+  The observables profunctor $\satts{S}\colon\snodes{S}\tickxar\Type$ is freely generated by the three arrows from an
+  $\snodes{S}$-object \tikz{\node[circle, draw, fill=black!20, inner sep=1mm] {};} to a
+  $\Type$-object \tikz{\node[circle, draw, inner sep=1mm] {};}, modulo the fourth equation. An
+  example observable $\EntOb{Dept}\to\Bool$, i.e.\ an element of
+  $\satts{S}(\EntOb{Dept},\Bool)$, is "whether a department $d$ is named Admin", given by the term
+  $(d:\EntOb{Dept})\vdash\mathrm{eq}(d\Mor{.name},\mathrm{Admin})$. By the fourth equation, we can
+  show it is equivalent to a more complex observable,
+  \[
+    d:\EntOb{Dept}\vdash
+    \left((d\Mor{.sec.sal}\leq d\Mor{.sec.mgr.sal})\wedge
+    \mathrm{eq}(d\Mor{.name},\mathrm{Admin})\right):\Bool.
+  \]
+
+  The schema $\schema{S}$ can accommodate database instances in some company setting, as we will see
+  in \cref{Sinstance}. In such, there exist tables of employees and departments. In each there are
+  columns (sometimes called \emph{foreign keys}) that reference other tables in order to state where
+  an employee works, who is the departmental secretary, etc. There are also columns that state the
+  last name and salary of each employee, etc. The equations express integrity constraints, e.g.\ the
+  fact that the secretary of a department works therein, or that every employee is paid less than
+  his or her manager.
+\end{example}
+
+\subsection{Schema mappings} We now discuss morphisms of schemas, also known as schema mappings \cite{Doan:2012a}.
+These will eventually be the vertical morphisms in a proarrow equipment. Recall by \cref{def:profunctor_products}
+that a morphism between two algebraic profunctors is just a 2-cell between profunctors as in \cref{eqn:Prof2cells}.
+
+\begin{definition}
+    \label{sch_mapping}
+  A \emph{schema mapping} $\map{F}\colon\schema{S}\to\schema{T}$ is a pair $(\mnodes{F},\matts{F})$, where
+  \begin{itemize}
+  \item $\mnodes{F}\colon\snodes{S}\to\snodes{T}$ is a functor, and
+  \item $\matts{F}$ is a 2-cell in $\dProf$
+    \begin{equation*}
+      \begin{tikzcd}
+        \snodes{S} \ar[r,tickx,"\satts{S}" domA] \ar[d,"\mnodes{F}"']
+        & \Type \ar[d,equal] \\
+        \snodes{T} \ar[r,tickx,"\satts{T}"' codA]
+        & \Type
+        \twocellA{\matts{F}}
+      \end{tikzcd}
+    \end{equation*}
+  \end{itemize}
+  We will also write $\matts{F}$ for the corresponding natural transformation
+  $\matts{F}\colon\satts{S}\Rightarrow\satts{T}\circ\op{\mnodes{F}}$ of functors $\op{\snodes{S}}\to\Type\alg$.
+  \end{definition}
+  \begin{definition}\label{Schema}
+    Define the \emph{category of schemas}, denoted $\Schema$, to have database schemas as objects
+    and schema mappings as morphisms.
+\end{definition}
+
+\begin{remark}
+    \label{collagefunctor}
+  From the universal property of collages (\cref{def:collage}) in $\dProf$, it follows easily that a schema mapping
+  $\map{F}\colon\schema{S}\to\schema{T}$ is equivalently a functor $\mcol{F}$ over $\ncat{2}$ between their collages,
+  as in the left-hand diagram
+  \begin{equation}\label{eq:mcol_diagrams}
+  \begin{tikzcd}[column sep=small, row sep=3.5ex]
+      \scol{S} \ar[rr,"\mcol{F}"]\ar[dr,"p"']
+    && \scol{T}\ar[dl,"p'"] \\
+    & \ncat{2} &
+  \end{tikzcd}
+  \qquad\qquad
+  \begin{tikzcd}[row sep=4.5ex]
+    \snodes{S} \ar[r,"\mnodes{F}"] \ar[d,"\incnodes{S}"']
+    & \snodes{T} \ar[d,"\incnodes{T}"] \\
+    \scol{S} \ar[r,"\mcol{F}"']
+    & \scol{T}
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}[row sep=4.5ex]
+    \Type \ar[d,"\inctypes"']\ar[r,equal]& \Type \ar[d,"\inctypes"] \\
+    \scol{S} \ar[r,"\mcol{F}"']
+    & \scol{T}
+  \end{tikzcd}
+  \end{equation}
+  such that the middle and right-hand diagrams are the pullbacks of the left-hand diagram along the two maps
+  $\ncat{1}\to\ncat{2}$; see \cref{equiv_prof_cat2} and \cref{collageschema}. By definition, a schema mapping acts as identity on the $\Type$-side of the collages.
+\end{remark}
+
+\begin{example}
+    \label{sch_map_G}
+  Consider the schema presentation given by the following graph, attributes, and equations:
+  \begin{equation}\label{Tpicture}
+  \begin{tikzpicture}[schema]
+    \node[entity]                              (Dept) {Dept};
+    \node[entity,above left=.5 and .8 of Dept] (QR)   {QR};
+    \node[entity,above=of Dept]                (Emp)  {Emp};
+    \node[type,right=1.2 of Emp]               (Int)  {Int};
+    \node[type,below=of Int]                   (Str)  {Str};
+    \node[type,below right=.5 and .5 of Int]   (Bool) {Bool};
+    \path (QR)   edge["f",inner sep=3pt]        (Emp)
+                 edge["g"',inner sep=3pt]       (Dept)
+          (Emp)  edge["wrk"',bend right]        (Dept)
+                 edge["mgr"name=mgr,loop above] ()
+                 edge["sal"]                    (Int)
+                 edge["last",
+                      inner sep=2pt]            (Str)
+          (Dept) edge["sec"',bend right,
+                      inner sep=3pt,
+                      pos=.4]                   (Emp)
+                 edge["name"']                  (Str);
+    \path (Bool.east |- Str.south) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs) {
+      $\Mor{mgr.mgr} = \Mor{mgr}$                 \\
+      $\Mor{mgr.wrk} = \Mor{wrk}$                 \\
+      $\Mor{sec.wrk} = \id$                       \\[1ex]
+      $(\Mor{sal} \leq \Mor{mgr.sal}) = \top$     \\
+      $(\Mor{f.sal} \leq \Mor{g.sec.sal}) = \top$ \\
+      $\Mor{f.wrk.name} = \mathrm{Admin}$
+    };
+    \node[draw,fit=(Eqs) (QR) (mgr)] (Tbox) {};
+    \node[schema name,below left=of Tbox.north east] {$\schema{T}$};
+  \end{tikzpicture}
+  \end{equation}
+  The schema $\schema{T}$ which it presents, includes $\schema{S}$ of \cref{Sschema}.
+  In addition it has a new entity
+  \EntOb{QR} \dash named for its eventual role as a query result table in \cref{Queries} \dash as well as
+  two new edges $\Mor{f},\Mor{g}$, and two new observable equations
+  \begin{equation}\label{eqs_for_S}
+  q:\EntOb{QR}\vdash(q\Mor{.f.sal}\leq q\Mor{.g.sec.sal})=\top,\quad
+  q:\EntOb{QR}\vdash q\Mor{.f.wrk.name}=\mathrm{Admin}.
+  \end{equation}
+  Thus we have a schema inclusion
+  $\map{G}\colon\schema{S}\to\schema{T}$, which of course restricts to identity on the $\Type$-side by definition.
+\end{example}
+
+\begin{example}
+    \label{sch_map_F}
+  We will now describe another schema mapping, with codomain the above schema
+  $\schema{T}$. We will again do so in terms of presentations:
+  \begin{displaymath}
+  \begin{tikzpicture}[schema]
+    \node[entity]                            (A)    {A};
+    \node[type,above right=.5 and .8 of A]   (Int)  {Int};
+    \node[type,below=of Int]                 (Str)  {Str};
+    \node[type,below right=.5 and .5 of Int] (Bool) {Bool};
+    \path (A) edge["diff",inner sep=3pt]     (Int)
+              edge["emp\_last",bend left,
+                   inner sep=2pt]            (Str)
+              edge["dept\_name"',bend right,
+                   inner sep=2pt]            (Str);
+    \node[entity,right=1.8 of Bool] (QR)    {QR};
+    \node[entity,below right=.5 and .8 of QR]  (Dept)  {Dept};
+    \node[entity,above=of Dept]                (Emp)   {Emp};
+    \node[type,right=1.2 of Emp]               (Int')  {Int};
+    \node[type,below=of Int']                  (Str')  {Str};
+    \node[type,below right=.5 and .5 of Int']  (Bool') {Bool};
+    \path (QR)   edge["f",inner sep=3pt]  (Emp)
+                 edge["g"',inner sep=3pt] (Dept)
+          (Emp)  edge["wrk"',bend right]  (Dept)
+                 edge["mgr"name=mgr,loop above] ()
+                 edge["sal"]              (Int')
+                 edge["last",
+                      inner sep=2pt]      (Str')
+          (Dept) edge["name"']            (Str')
+                 edge["sec"',bend right,
+                      inner sep=3pt,
+                      pos=.4]             (Emp);
+    \path (Str'.south east) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs) {
+        plus eqs\\from \cref{Tpicture}
+    };
+    \node[fit=(QR) (mgr) (Bool') (Dept)]             (Tbox) {};
+    \node[schema name,below left=of Tbox.north east] {$\schema{T}$};
+    \node[fit=(A) (Str) (Bool) (mgr.north -| Int)] (Rbox) {};
+    \node[schema name,below left=of Rbox.north east] {$\schema{R}$};
+    \draw[->,very thick] (Rbox.east) to node[above] {$\map{F}$} (Rbox.east -| Tbox.north west);
+  \end{tikzpicture}
+  \end{displaymath}
+  The schema $\schema{R}$ has a terminal entity category $\snodes{R}=\{\EntOb{A}\}$, along with three generating
+  attributes \dash namely $\Mor{diff}$, $\Mor{emp\_last}$, and $\Mor{dept\_name}$ \dash from the unique object to the base
+  $\Type$-sorts $\Str$, $\Int$. Schema $\schema{T}$ has six
+  equations, whereas $\schema{R}$ has none.
+
+  The schema mapping $\map{F}\colon \schema{R}\to\schema{T}$ viewed as a functor $\mcol{F}\colon \scol{R}\to\scol{T}$,
+  is defined to map the unique object $\EntOb{A}\in\snodes{R}$ to $\EntOb{QR}\in\snodes{T}$ on the
+  entity side, and to map the three attributes to the following observables in $\schema{T}$:
+  \begin{align*}
+  \Mor{diff}\mapsto\Mor{g.sec.sal}-\Mor{f.sal}\qquad\Mor{emp\_last}\mapsto \Mor{f.last}\qquad \Mor{dept\_name}\mapsto\Mor{g.name}
+  \end{align*}
+  Since on the type side it is identity and $\schema{R}$ has no equations, there is nothing more to check; we have
+  defined a schema mapping. This choice will be justified by \cref{pideltaquery}.
+\end{example}
+
+\end{document}

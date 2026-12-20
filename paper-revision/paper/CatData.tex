@@ -1,0 +1,63 @@
+\documentclass{tac}
+\input{preamble.tex}
+%\addbibresource{Library.bib}
+
+\allowdisplaybreaks[1]
+\linespread{1.15}
+
+\title{Algebraic\;\;Databases}
+\author[Schultz,\;\;Spivak,\;\;Vasilakopoulou,\;\;Wisnesky]%
+{Patrick Schultz,\;\;David I. Spivak,\;\;Christina Vasilakopoulou, \;and\;\;Ryan Wisnesky}
+\thanks{Schultz, Spivak, and Vasilakopoulou were supported by AFOSR grant FA9550--14--1--0031, ONR grant N000141310260, and NASA grant NNL14AA05C.
+Wisnesky was supported by NIST SBIR grant 70NANB15H290.}
+\copyrightyear{\;2016}
+\address{Massachusetts Institute of Technology, 77 Massachusetts Ave.\ Cambridge, MA 02139}
+\eaddress{bekudno@gmail.com, david@topos.institute, cvasilak@math.ntua.gr, \\ ryan@wisnesky.net}
+
+\keywords{Databases, algebraic theories, proarrow equipments, collage construction, data migration}
+
+\begin{document}
+
+\linespread{1}\selectfont
+\maketitle
+
+\begin{abstract}
+  Databases have been studied category-theoretically for decades. While mathematically elegant,
+  previous categorical models have typically struggled with representing concrete data such as
+  integers or strings.
+
+  In the present work, we propose an extension of the earlier set-valued functor model, making use of
+  multi-sorted algebraic theories (a.k.a.\ Lawvere theories) to incorporate concrete data in a
+  principled way. This approach easily handles missing information (null values), and also allows
+  constraints and queries to make use of operations on data, such as multiplication or comparison of
+  numbers, helping to bridge the gap between traditional databases and programming languages.
+
+  We also show how all of the components of our model \dash including schemas, instances,
+  change-of-schema functors, and queries \dash fit into a single double categorical structure called
+  a proarrow equipment (a.k.a.\ framed bicategory).
+\end{abstract}
+
+
+
+\tableofcontents
+
+\linespread{1.15}\selectfont
+
+\subfile{1-intro}
+\subfile{2-equipments}
+\subfile{3-alg_theories}
+\subfile{4-presentations}
+\subfile{5-schemas}
+\subfile{6-instances}
+\subfile{7-migration}
+\subfile{8-double_cat}
+\subfile{9-queries}
+\subfile{10-impl}
+\appendix
+\subfile{11-Appendix}
+\subfile{12-Errata}
+
+\bibliographystyle{acm}
+\bibliography{Library}
+
+\end{document}

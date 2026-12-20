@@ -1,0 +1,144 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Introduction}
+
+Category-theoretic models of databases have been present for some time. For example
+in~\cite{Rosebrugh.Wood:1992a,Fleming.Gunther.Rosebrugh:2003a,Johnson.Rosebrugh:2002a} databases
+schemas are formalized as sketches of various sorts (e.g.\ EA sketches = finite limits +
+coproducts). The data itself (called an \emph{instance}) is represented by a model of the sketch. In
+this language, queries can be understood as limit cones in such a sketch. While different from the
+traditional relational foundations of database theory~\cite{Abiteboul:1995a}, this is in general a
+very natural and appealing idea.
+
+In~\cite{Spivak:2013a}, Spivak puts emphasis on the ability to move data from one format, or
+database schema, to another. To enable that, he proposes defining schemas to be mere categories
+\dash or in other words trivial sketches (with no (co)limit cones). A schema morphism is just a
+functor. Unlike the case for non-trivial sketches, a schema morphism induces three adjoint functors,
+the pullback and its Kan extensions. These functors can be called \emph{data migration functors}
+because they transfer data from one schema to another. In this formalism, queries can be recovered
+as specific kinds of data migration.
+
+Both of the above approaches give some secondary consideration to attributes, e.g.\ the name or
+salary of an employee, taking values in some data type, such as strings, integers, or booleans.
+Rosebrugh et al.\ formalized attributes in terms of infinite coproducts of a chosen terminal object,
+whereas Spivak formalized them by slicing the category of copresheaves over a fixed object. However,
+neither approach seemed to work convincingly in implementations \cite{Spivak:2015a}.
+
+\subsection{The approach of this paper}
+
+In the present paper, the goal of providing a principled and workable formalization of attributes is
+a central concern. We consider attribute values as living in an algebra over a multi-sorted algebraic
+theory, capturing operations such as comparing integers or concatenating strings. A database schema
+is formalized as what we call an \emph{algebraic profunctor}, which is a profunctor from a category
+to an algebraic theory that preserves the products of the theory. Each element of the profunctor
+represents an observation of a given type (string, integer, boolean) that can be made on a certain
+entity (employee, department). For example, if an entity has an observable for length and width, and
+if the theory has a multiplication, then the entity has an observable for area.
+
+We also focus on providing syntax for algebraic databases. We can present a schema, or an instance
+on it, using a set of generators and relations. The generators act like the ``labelled nulls'' used in modern relational databases, easily handling unknown information, while the relations
+are able to record constraints on missing data. In this sense, our approach can be related to
+knowledge bases or ontologies \cite{Munn:2008a}. One can express that Pablo is an employee whose
+salary is between 65 and 75, and deduce various facts; for example, if the schema expresses that
+each employee's salary is at most that of his or her manager, one can deduce that Pablo's manager
+makes at least 65.
+
+Mathematically, this paper develops the theory of algebraic profunctors. An algebraic profunctor can
+be regarded as a diagram of models for an algebraic theory $\T$, e.g.\ a presheaf of rings or
+modules on a space. Algebraic profunctors to a fixed $\T[2]$ form the objects in a proarrow
+equipment \dash a double category satisfying a certain fibrancy condition \dash which we call
+$\Data$. This double category includes database schemas and schema morphisms, and we show that the
+horizontal morphisms (which we call \emph{bimodules} between schemas) generalize both instances and
+conjunctive queries.
+
+We make heavy use of \emph{collages} of profunctors and bimodules. Collages are a kind of
+double-categorical colimit which have been studied in various guises under various names \dash
+\cite{Garner.Shulman:2013a} gives a good general treatment. We propose exactness properties which
+the collage construction satisfies in some examples; we say that an equipment has \emph{extensive
+collages} when these properties hold. This fits in with the work started in \cite{Schultz:2015a},
+and may be of interest independent of the applications in this paper. Although the present work only
+makes use of the properties of extensive collages in the equipment $\dProf$ of categories, functors,
+and profunctors, we found more direct proofs of these properties in this case to be no easier and
+less illuminating.
+
+To connect the theory with practice, it is necessary to have a concrete syntax for presenting the
+various categorical structures of interest. While it is mostly standard, we provide a self-contained
+account of a type-theoretic syntax for categories, functors, profunctors, algebraic theories,
+algebras over those theories, and algebraic profunctors. We use this syntax to consistently ground
+the theoretical development with concrete examples in the context of databases, though the reader
+need not have any background in that subject.
+
+\subsection{Implementation}
+
+The mathematical framework developed in this paper is implemented in an open-source
+software system we call \FPQL, available for download at \url{http://categoricaldata.net}.  All
+examples from this paper are included as built-in demonstrations in the \FPQL\ tool.  We
+defer a detailed discussion of \FPQL\ until the end of the paper (\cref{Impl}), but two high-level
+introductory remarks are in order.
+
+First, we note that most constructions on finitely-presented categories require solving word problems
+in categories and hence are not computable~\cite{Fleming.Gunther.Rosebrugh:2003a}.
+Given a category presented by generators $G$ and relations (equations) $E$, the word problem asks if
+two terms (words) in $G$ are equal under $E$.  Although not decidable in general, many approaches
+to this problem have been proposed; we discuss our particular
+approach in \cref{Impl}.  If we can solve the word problem for a particular category presentation, then we can use that
+decision procedure to implement query evaluation, construct collages, and perform other tasks.
+
+Second, we note that there are many connections between the mathematical framework presented here and
+various non-categorical frameworks.  When restricted to a discrete algebraic theory, the query language
+we discuss in \cref{Queries} corresponds exactly to relational algebra's unions of conjunctive queries
+under bag semantics~\cite{Spivak:2015a}. This correspondence allows fragments of our framework to
+be efficiently implemented using existing relational systems (MySQL, Oracle, etc), and our software has
+indeed been used on various real-world examples~\cite{Spivak:2015b}.
+
+\subsection{Outline}
+
+In \cref{sec:profunctors_equipments} we review profunctors and use them to motivate the definition
+of double categories and proarrow equipments. We also review, as well as refine, the notion of
+collages, which exist in all of the equipments of interest in this paper. In
+\cref{sec:algebraic_theories} we review multisorted algebraic theories, and we discuss profunctors
+\dash from categories to algebraic theories \dash that preserve products in the appropriate way; we
+call these algebraic profunctors. We save relevant database-style examples until
+\cref{sec:presentations_syntax}, where we provide type-theoretic syntax for presenting theories,
+categories and (algebraic) profunctors. This section serves as a foundation for the syntax used
+throughout the paper, especially in examples, though it can be skipped by those who only want to
+understand the category theoretic concepts.
+
+We get to the heart of the new material in \cref{sec:schemas} and \cref{sec:instances}, where we
+define schemas and instances for algebraic databases and give examples. Morphisms between schemas
+induce three adjoint functors \dash called data migration functors \dash between their instance
+categories, and we discuss this in \cref{ssec:DataMigrationFunctors}.
+
+In \cref{ThedoublecategoryData} we wrap all of this into a double category (in fact a proarrow
+equipment) $\Data$, in which schemas are objects, schema morphisms are vertical morphisms, and
+schema bimodules \dash defined in this section \dash are horizontal morphisms. Instances are shown
+to be bimodules of a special sort, and the data migration functors from the previous section are
+shown to be obtained by composition and exponentiation of instance bimodules with representable
+bimodules. In this way, we see that $\Data$ nicely packages all of the structures and operations of
+interest.
+
+Finally, in \cref{Queries} we discuss the well-known "Select-From-Where" queries of standard
+database languages and show that they form a very special case of our data migration setup. We
+conclude with a discussion of the implementation of our mathematical framework in \cref{Impl}.
+
+\subsection{Notation}
+
+In this paper we will adhere to the following notation. For named categories, such as the
+category $\Set$ of sets, we use bold roman. For category variables \dash for instance "Let $\cat{C}$
+be a category" \dash we use math script. 
+
+Named bicategories or 2-categories, such as the 2-category $\CCat$ of small categories,
+will be denoted similarly to named 1-categories except with calligraphic first letter. We use
+the same notation for a variable bicategory $\ccat{B}$.
+
+Double categories, such as the double category $\dProf$ of categories, functors, and profunctors, will be denoted like 1-categories except with blackboard bold first letter. We use the same notation for a variable double category $\dcat{D}$.
+
+If $\cat{C}$ and $\cat{D}$ are categories, we sometimes denote the functor category $\CCat(\cat{C},\cat{D})$ by $\Fun{\cat{C},\cat{D}}$
+or $\cat{D}^{\cat{C}}$.
+
+\subsection{Acknowlegements}
+The authors thank the anonymous referee for many helpful and questions and comments.
+
+\end{document}

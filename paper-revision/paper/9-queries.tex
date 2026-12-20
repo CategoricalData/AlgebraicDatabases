@@ -1,0 +1,363 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Queries and uber-queries}\label{Queries}
+
+In this section, we will employ many of the concepts and operations studied so far in order to
+describe the process of \emph{querying} an algebraic database. We will also give examples that tie
+in with running examples from previous sections.
+
+A query is a question asked of a database, such as "Tell me the set of employees whose manager is
+named Alice". Queries are often written using "Select-From-Where" \dash e.g.\ in the
+database query language SQL \dash or equivalently using "For-Where-Return"
+syntax. This syntax both poses the question and provides a table layout in which to record the
+results.
+
+In our current setting, we will express a query on a given $\schema{S}$-instance $\inst{J}$, by
+constructing a new schema $\schema{R}$ and a bimodule $\bimod{M}\colon\schema{R}\tickar\schema{S}$.
+Running the query will amount to applying the functor $\Gamma_M\colon\sinst{S}\to\sinst{R}$ from
+\cref{defGamma}. Classically, a For-Where-Return query returns a single table (with no foreign keys),
+so the result schema
+$\schema{R}$ has a very specific form; namely, its entity side is the terminal category,
+$\snodes{R}=\singleton$.
+
+If we allow arbitrary $\schema{R}$ and arbitrary bimodules $\schema{R}\tickar\schema{S}$, the
+"query" $\Gamma_M$ could be thought of as a method of migrating data from $\schema{S}$ to
+$\schema{R}$, but it could also be considered as a collection of queries and homomorphisms between them;
+we refer to such a setup as an \emph{uber-query}. We will discuss this interpretation of bimodules in \cref{sec:uberqueries}.
+
+\subsection{Queries} We begin by discussing the usual For-Where-Return queries and how they appear in our setup.
+
+\begin{definition}
+    \label{def:query}
+  Let $\schema{S}$ be a schema given by a presentation $(\Xi,E)$, see \cref{def:schema_presentation}.
+  A \emph{query} on   $\schema{S}$ is a 4-tuple $\query{Q}=(\qfor{Q},\qwhere{Q},\qatts{Q},\qret{Q})$, where
+  $\qfor{Q}$ is a context over $\scol{\Xi}$, $\qwhere{Q}$ is a
+  set of equations in $\qfor{Q}$, $\qatts{Q}$ is a context over (the signature of) $\Type$, and
+  $\qret{Q}\colon\qfor{Q}\to\qatts{Q}$ is a context morphism over $\scol{\Xi}$.
+\end{definition}
+
+We will adopt the For-Where-Return notation for presenting the data of a query as defined in \cref{def:query}, as follows:
+\begin{center}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textsf{FOR:} & $\qfor{Q}$ \\
+    \textsf{WHERE:} & $\qwhere{Q}$ \\
+    \textsf{RETURN:} & $\qret{Q}$
+  \end{tabular}
+\end{center}
+This notation is sometimes called \emph{flower syntax} (an acronym of For-Let-Where-Return) or  \emph{comprehension syntax} \cite{Abiteboul:1995a}. 
+ 
+%.\todoRyan[inline]{Citing an entire book is often not very helpful.
+%For the benefit of category theorists who aren't
+%familiar with database terminology, could you
+%say where the name "flower" comes from?}
+
+\begin{example}
+    \label{ex:query_syntax}
+  Let $\schema{S}$ be the schema from \cref{Sschema}. We give an example query $\query{Q}$ on
+  $\schema{S}$:
+  \begin{center}
+    \small
+    \begin{tabular}{@{}rl@{}}
+      \textsf{FOR:} & $e:\EntOb{Emp}$, $d:\EntOb{Dept}$ \\
+      \textsf{WHERE:} & $e\Mor{.wrk.name}=\mathrm{Admin}$,\\
+      &$(e\Mor{.sal}\leq d\Mor{.sec.sal})=\top$ \\
+      \textsf{RETURN:} 
+          &$\Mor{emp\_last}\coloneqq e\Mor{.last}$ \\
+          &$\Mor{dept\_name}\coloneqq d\Mor{.name}$ \\
+          &$\Mor{diff}\coloneqq d\Mor{.sec.sal}-e\Mor{.sal}$
+    \end{tabular}
+  \end{center}
+  In this query, $\qfor{Q}$ is the context $(e:\EntOb{Emp},d:\EntOb{Dept})$, $\qwhere{Q}$ is the set
+  containing the two equations at the \textsf{WHERE} clause, $\qatts{Q}$ is the context
+  $(\Mor{emp\_last}:\Str,\Mor{dept\_name}:\Str,\Mor{diff}:\Int)$, and
+  $\qret{Q}\colon\qfor{Q}\to\qatts{Q}$ is the context morphism (\cref{def:context_morphism})
+  displayed in the \textsf{RETURN} clause.
+\end{example}
+
+\subsection{Query bimodules}\label{sec:query_bimodules}
+
+Any query $\query{Q}$ on a schema $\schema{S}$ gives rise to a schema $\schema{R}$ and bimodule
+$\bimod{M}\colon\schema{R}\tickar\schema{S}$. The schema $\schema{R}$ is free on the schema
+signature $(G,\Upsilon)$, where $G$ is the graph with one node $*$ and no
+edges, and $\Upsilon$ has one function symbol, i.e.\ generating attribute $x\colon{*}\to\tau$, for each variable $x:\tau$
+in $\qatts{Q}$. Note that the entity category $\snodes{R}$ is terminal, hence
+$\satts{R}\colon\snodes{R}\tickar\Type$ can be identified with a single $\Type$-algebra, the free
+algebra $\satts{R}=\FrAlg{\qatts{Q}}$. We may refer to $\schema{R}$ as the \emph{result schema}.
+
+Using \cref{prop:semidecomposed_bimodule}, the data of any $\bimod{M}\colon \schema{R}
+\tickar \schema{S}$ is equivalent to a single $\schema{S}$-instance $\bint{M}(*)$ denoted
+$\bint{M}$, together with a morphism of $\Type$-algebras $\bret{M}\colon \FrAlg{\qatts{Q}}
+\to \iterms{(\bint{M})}$. Equivalently, by $\Sigma_{!_S}\dashv\Delta_{!_S}$ this
+is a morphism of $\schema{S}$-instances $\bret{M}\colon \Sigma_{!_S}\FrAlg{\qatts{Q}}
+= \FrInst{\qatts{Q}} \to \bint{M}$, using \cref{SigmaIpresent} and \cref{def:instance_presentation}.
+
+We thus define $\bint{M}=\FrInst{\qfor{Q}}/\qwhere{Q}$, precisely presented by the first two clauses
+of the flower syntax, while $\bret{M}$ is given by the
+context morphism $\qret{Q}$ of the last clause (see \cref{def:presented_algebra}).
+Following standard database theory,
+we refer to $\bint{M}=\FrInst{\qfor{Q}}/\qwhere{Q}$ as the \emph{frozen instance} of the query
+$\query{Q}$.
+
+The bimodule $\bimod{M}$ associated to $\query{Q}$ in turn determines a functor
+$\Gamma_{M}\colon \sinst{S} \to \sinst{R}$; we will abuse notation by writing it as
+$\Gamma_{\query{Q}}$. It is this functor which carries out the operation of ``querying an
+$\schema{S}$-instance using $\query{Q}$''. As the result schema $\schema{R}$ has a single entity, the
+output of this functor can be seen as a single table containing the results of the query, with one
+column for each variable in $\qatts{Q}$.
+
+\begin{example}
+    \label{queryviaGamma}
+  Let $\schema{S}$ and $\query{Q}$ be as in \cref{ex:query_syntax}. The query $\query{Q}$ determines
+  a schema $\schema{R}$ and a bimodule $\bimod{M}\colon\schema{R}\tickar\schema{S}$ as follows. The
+  schema $\schema{R}$ has a single entity \dash call it ``${*}$'' \dash and attributes
+  $\Mor{emp\_last},\Mor{dept\_name}\colon{*}\to\Str$, and $\Mor{diff}\colon{*}\to\Int$ coming from
+  $\qatts{Q}$.
+
+  The bimodule $\bimod{M}$ is determined by the frozen instance
+  $\bint{M}=\FrInst{e:\EntOb{Emp},d:\EntOb{Dept}}/\qwhere{Q}$, where $\qwhere{Q}$ contains the two
+  equations from \cref{ex:query_syntax}, together with the morphism
+  \[
+    \bret{M}\colon \FrInst{\Mor{emp\_last},\Mor{dept\_name}:\Str,\Mor{diff}:\Int} \to
+      \FrInst{e:\EntOb{Emp},d:\EntOb{Dept}}/\qwhere{Q}
+  \]
+  given by the context morphism
+  \begin{center}
+ %   \begin{tabular}{@{}r@{${}\coloneq{}$}l@{}}
+      $[\Mor{emp\_last}\coloneqq e\Mor{.last}$,\;\;
+      $\Mor{dept\_name}\coloneqq d\Mor{.name}$, \;\;
+      $\Mor{diff}\coloneqq d\Mor{.sec.sal}-e\Mor{.sal}]$.
+%    \end{tabular}
+  \end{center}
+  Note that the schema $\schema{R}$ is isomorphic to the one from \cref{sch_map_F}, and that the
+  frozen instance $\bint{M}$ is the instance from \cref{frozeninstance}.
+
+  Let $\inst{J}\in\sinst{S}$ be the instance from \cref{Sinstance}. We will now compute the result
+  $\Gamma_Q(\inst{J})\in\sinst{R}$ of querying $\inst{J}$ with $\query{Q}$. On the single entity of
+  $\schema{R}$, we have by \cref{defGamma} that
+  $(\Gamma_QJ)({*})=\sinst{S}(\bint{M},\inst{J})$, and we saw in
+  \cref{frozeninstancetransform} that this set has three elements. The $\Type$-algebra
+  $\iterms{(\Gamma_QJ)}$ is the same as $\iterms{J}$, by \cref{eq:Gamma_preserves_types}.
+  The values of the attributes of $\schema{R}$ are determined using the morphism $\bret{M}$:
+  \begin{equation}
+      \label{eq:query_atts}
+    (\Gamma_QJ)({*}) = \sinst{S}\bigl(\, \FrInst{\qfor{Q}}/\qwhere{Q},\;\inst{J}\, \bigr)
+      \longrightarrow
+    \sinst{S}\bigl(\, \FrInst{\qatts{Q}},\;\inst{J}\, \bigr)
+      \iso \smashoperator{\prod_{(x:\tau)\in\qatts{Q}}} \iterms{J}(\tau).
+  \end{equation}
+  A transform $\FrInst{\qfor{Q}}\to\inst{J}$ has an underlying context morphism $\Phi\to\qfor{Q}$,
+  where $\Phi$ is the context of the canonical presentation of $\inst{J}$ (see
+  \cref{rmk:canonical_presentation_inst}). We can express \cref{eq:query_atts} using context
+  morphisms: given a transform $\FrInst{\qfor{Q}}/\qwhere{Q}\to\inst{J}$ corresponding to an element
+  of $(\Gamma_QJ)({*})$, simply compose its underlying context morphism $\Phi\to\qfor{Q}$
+  with $\qret{Q}\colon\qfor{Q}\to\qatts{Q}$. The attributes of this row of the table ``${*}$'' can
+  be read off of the resulting context morphism $\Phi\to\qatts{Q}$.
+
+  Doing this, we obtain the result
+  \begin{center}
+    \small
+    \begin{tabular}{@{}>{\itshape}c|c>{}c>{}cr@{}}
+      \toprule
+      ${*}$ & \Mor{emp\_last} & \Mor{dept\_name} & \Mor{diff} \\
+      \midrule
+      1     & Noether         & HR               & $100$      \\
+      2     & Euclid          & HR               & $150$      \\
+      3     & Euclid          & Admin            & $0$        \\
+      \bottomrule
+  \end{tabular}
+  \end{center}
+  (Note that the row-ids are arbitrary.) For example, the first row corresponds to the transform
+  $\FrInst{\qfor{Q}}\to\inst{J}$ given by $[e\coloneq\mathit{e2},d\coloneq\mathit{d1}]$. Composing
+  this with $\qret{Q}$ gives $[\Mor{emp\_last}\coloneq\mathit{e2}.\Mor{last},
+  \Mor{dept\_name}\coloneq\mathit{d1}.\Mor{name},
+  \Mor{diff}\coloneq\mathit{d1}.\Mor{sec.sal}-\mathit{e2}.\Mor{sal}]$, which simplifies to the first
+  row of the table above.
+\end{example}
+
+\begin{remark}
+    \label{pideltaquery}
+  By \cref{Gamma=DeltaPie}, the result of any query $\query{Q}$ on $\schema{S}$, with result schema
+  $\schema{R}$ and associated bimodule $\bimod{M}$, is equivalently obtained as the composite of
+  data migration functors
+  \begin{equation}
+      \label{eq:pideltaquery}
+  \begin{tikzcd}[row sep=1ex]
+    \sinst{S} \ar[r,"\Pi_{i_\schema{S}}"]
+      & \sinst{\Col{M}} \ar[r,"\Delta_{i_\schema{R}}"]
+      & \sinst{R} \\
+    \inst{J} \ar[r,mapsto]
+      & \Pi_{i_\schema{S}}(\inst{J}) \ar[r,mapsto]
+      & \Delta_{i_\schema{R}} \bigl(\Pi_{i_{\schema{S}}}(\inst{J})\bigr)\cong\Gamma_Q(\inst{J})
+  \end{tikzcd}
+  \end{equation}
+  where the schema mappings
+  $\map{i_\schema{R}}\colon\schema{R}\to\Col{M}\from\schema{S}\cocolon\map{i_\schema{S}}$ into the
+  bimodule collage $\Col{M}$ are as in \cref{i_Ri_Sconstruction}.
+
+  For example, the query in \cref{queryviaGamma} gave the same result as we found using
+  \cref{Piexample,Deltaexample}. One can check that the bimodule collage
+  is $\Col{M}\cong\schema{T}$ given in \cref{Tpicture}, and the mappings $\map{F}$, $\map{G}$
+  of the mentioned examples are the collage inclusions. Hence this is an instance of \cref{eq:pideltaquery}.
+\end{remark}
+
+\begin{remark}
+  In practice, one would like a guarantee that a query result $\Gamma_Q(\inst{J})$ is finite
+  whenever $\inst{J}$ is finite. To achieve this, one has to place the extra condition on the query
+  $\query{Q}$ that only entities \dash no types \dash appear in $\qfor{Q}$. This condition also ensures the
+  \emph{domain independence} \cite{Abiteboul:1995a} of the query, meaning that it is not necessary to enumerate the elements of a type to compute the query result.   
+  %\todoRyan{Again, it would be nice to explain "domain independence" briefly.}
+\end{remark}
+
+\subsection{Uber-queries}
+  \label{sec:uberqueries}
+
+If queries correspond to $(\schema{R},\schema{S})$-bimodules where $\schema{R}$ has only one entity,
+then we need a name for more general bimodules; we call them \emph{uber-queries}. An uber-query is
+roughly a diagram of queries. The morphisms in this diagram will be called Keys, and our syntax is
+accordingly extended to be of the form For-Where-Keys-Return.
+
+\begin{example}
+  To describe a bimodule of the following form
+  \begin{displaymath}
+    \begin{tikzpicture}[schema]
+      \node[entity]                            (A)    {A};
+      \node[entity,below=of A]                 (A')   {A'};
+      \node[type,right=1.2 of A]               (Int)  {Int};
+      \node[type,below=of Int]                 (Str)  {Str};
+      \node[type,below right=.5 and .5 of Int] (Bool) {Bool};
+      \path (A)  edge["dept\_name",inner sep=2pt] (Str)
+                 edge["diff"]                     (Int)
+            (A') edge["f"]                        (A)
+                 edge["last"']                    (Str);
+      \node[entity,right=2.4 of Str]            (Dept) {Dept};
+      \node[entity,above=of Dept]               (Emp)  {Emp};
+      \node[type,right=1.2 of Emp]              (Int')  {Int};
+      \node[type,below=of Int']                 (Str')  {Str};
+      \node[type,below right=.5 and .5 of Int'] (Bool') {Bool};
+      \path (Emp)  edge["wrk"'name=wrk,bend right,
+                        inner sep=2pt,pos=.4]    (Dept)
+                  edge["mgr"name=mgr,loop above] (Emp)
+                  edge["sal"]                    (Int')
+                  edge["last",inner sep=2pt]     (Str')
+            (Dept) edge["sec"',bend right,
+                        inner sep=2pt,pos=.4]    (Emp)
+                  edge["name"']                  (Str');
+      \path (Str'.south east) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs) {
+          plus eqs\\from \cref{Tpicture}
+      };
+      \node[fit=(wrk) (mgr) (Eqs) (Bool')] (Sbox) {};
+      \node[schema name,below left=of Sbox.north east] {$\schema{S}$};
+      \node[fit=(mgr.north -| A) (Bool) (A')] (Tbox) {};
+      \node[schema name,below left=of Tbox.north east] {$\schema{L}$};
+      \draw[->,tick,very thick] (Tbox) to node[above] {$\bimod{N}$} (Sbox);
+    \end{tikzpicture}
+  \end{displaymath}
+  we will need two instances $\inst{I}\coloneqq N(\EntOb{A})$ and $\inst{I'}\coloneqq
+  N(\EntOb{A}')$, and a transform $N(f)\colon\inst{I}\to\inst{I'}$ between them, as well as three terms
+  $\Mor{diff}, \Mor{name}, \Mor{last}$ of the specified types in $\inst{I}$ and $\inst{I'}$. Indeed,
+  this gives a functor $\op{\scol{L}}\to\sinst{S}$ (where objects $\Int$, $\Str$, and $\Bool$ in
+  the type side are sent to the corresponding representable instances, as usual;
+  \cref{def:bimodule}).
+
+  In \cref{ex:presented_transform}, we constructed two $\schema{S}$-instances
+  and a transform $\inst{I}\to\inst{I'}$ between them . We will rewrite them, together with the three terms, in
+  For-Where-Keys-Return syntax below.
+  \begin{align*}
+    \EntOb{A}'= && \EntOb{A}= & \\[1ex]
+    \textsf{FOR: } & e':\EntOb{Emp}
+    & \textsf{FOR: } & e:\EntOb{Emp},d:\EntOb{Dept} \\
+    \textsf{WHERE: } & e'\Mor{.wrk.name}=\tn{Admin}
+    & \textsf{WHERE: } & e\Mor{.wrk.name}=\tn{Admin} \\
+    & e'\Mor{.sal}\leq e'\Mor{.wrk.sec.sal}
+    && e\Mor{.sal}\leq d\Mor{.sec.sal} \\
+    \textsf{KEYS: } & \Mor{f}\coloneqq\EntOb{Emp}[e\coloneqq e', d\coloneqq e'\Mor{.wrk}] && \\
+    \textsf{RETURN: } & \Mor{last}\coloneqq e'\Mor{.last}
+    & \textsf{RETURN: } & \Mor{dept\_name}\coloneqq d\Mor{.name} \\
+    &&& \Mor{diff}\coloneqq d\Mor{.sec.sal}-e\Mor{.sal}
+  \end{align*}
+
+  For any $\schema{S}$-instance $\inst{J}$, we can apply $\Gamma_N\colon\sinst{S}\to\sinst{L}$. If
+  $\inst{J}$ is as in \cref{Sinstance}, then $\Gamma_N(\inst{J})$ is the following
+  $\schema{L}$-instance:
+  \begin{center}
+    \small
+    \begin{tabular}[c]{@{}>{\itshape}c|c>{}c>cr@{}}
+      \toprule
+      \EntOb{A}'  & \Mor{last} & \Mor{f}     \\
+      \midrule
+      0           & Euclid     & \itshape{3} \\
+      \bottomrule
+  \end{tabular}
+  \qquad
+  \begin{tabular}[c]{@{}>{\itshape}c|c>{}c>{}cr@{}}
+    \toprule
+    \EntOb{A} & \Mor{dept\_name} & \Mor{diff} \\
+    \midrule
+    1         & HR               & $100$      \\
+    2         & HR               & $150$      \\
+    3         & Admin            & $0$        \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{example}
+%
+%\subsection{Database updates}
+%
+%\emph{Database updates} \cite{Abiteboul:1995a} can often be understood as generalized queries, i.e.\
+%bimodules, from a schema $\schema{S}$ to itself. We first give an example employing a
+%query bimodule, as in \cref{sec:query_bimodules}.
+%
+%\begin{example}
+%    \label{sal=sal+1}
+%  Let $\schema{R}$ be the schema shown here
+%  \[
+%    \begin{tikzpicture}[schema]
+%      \node[entity] (a) at (0,0) {Emp};
+%      \node[type] (b) at (1.5,0) {Int};
+%      \draw (a) edge["sal"] (b);
+%    \end{tikzpicture}
+%  \]
+%  with one entity $\EntOb{Emp}$ and one generating attribute, $\Mor{sal}$, of type $\Int$. Suppose
+%  we want to perform an update that adds $1$ to the salary of everyone making less than 150. This is
+%  achieved using the following syntax:\todoPossiblyRyan[inline]{This query looks to me as though it will select *only*
+%those employees making less than 150 (and add 1
+%to their salaries); that is, the "update" will add 1 to
+%those salaries but also delete all employees making
+%more than 150. Am I misunderstanding something?}
+%  \begin{equation*}
+%    \begin{array}{@{}rl@{}}
+%      \textsf{FOR:} & e:\EntOb{Emp} \\
+%      \textsf{WHERE:} & e\Mor{.sal}\leq 150 \\
+%      \textsf{RETURN:} & \Mor{sal}\coloneqq (e\Mor{.sal}+1)
+%    \end{array}
+%  \end{equation*}
+%\end{example}
+%
+%\begin{example}
+%  Let $\schema{S}=(\snodes{S},\satts{S})$ be as in \cref{Sschema}. Suppose we want to perform an
+%  update by which the salary of each employee is made to be at least that of her secretary. To do
+%  this sort of update, we need to replace the algebraic theory $\Type$ of \cref{tab:Type}
+%  by one that is bit richer, in particular one that has a max-taking function,
+%  $\tn{max}\colon\Int\times\Int\to\Int$.
+%
+%  To produce this update on $\sinst{S}$, we need an $(\schema{S},\schema{S})$-bimodule $\bimod{M}$,
+%  e.g.\ the one presented as follows:
+%  \begin{align*}
+%    \EntOb{Emp}= && \EntOb{Dept}= \\[1em]
+%    \textsf{FOR: } & e:\EntOb{Emp}
+%    & \textsf{FOR: } & d:\EntOb{Dept} \\
+%    \textsf{KEYS: } & \Mor{mgr}\coloneqq\EntOb{Emp}[e\coloneqq e\Mor{.mgr}]
+%    & \textsf{KEYS: } & \Mor{sec}\coloneqq\EntOb{Emp}[e\coloneqq d\Mor{.sec}] \\
+%    & \Mor{wrk}\coloneqq\EntOb{Dept}[d\coloneqq e\Mor{.wrk}] \\
+%    \textsf{RETURN: } & \Mor{last}\coloneqq e\Mor{.last}
+%    & \textsf{RETURN: } & \Mor{name}\coloneqq d\Mor{.name} \\
+%    & \Mor{sal}\coloneqq\Mor{max}(e\Mor{.sal},e\Mor{.wrk.sec.sal})
+%  \end{align*}
+%  Note that all the action happens in the last line; the rest of the update is trivial. Applying
+%  $\Gamma_M$ to any $\schema{S}$-instance $\inst{I}$ performs the desired update.
+%\end{example}
+%
+\end{document}

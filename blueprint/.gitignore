@@ -1,0 +1,5 @@
+web/
+print/
+src/web.paux
+lean_decls
+unresolved_decls*.txt

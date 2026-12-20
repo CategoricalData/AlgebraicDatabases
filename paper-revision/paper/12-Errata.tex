@@ -1,0 +1,211 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Errata}
+  \label{sec.errata}
+
+This section describes certain minor errors revealed by the authors of \cite{gorenroig2024presentingprofunctors}.  Their work is still ongoing; see 
+\cite{err1} , \cite{err2} and \cite{err3} for details, and 
+ \cite{gorenroig2024presentingprofunctors} discusses the simple case of an empty typeside.
+
+\subsection{Non-equivalence of syntactic and semantic categories}
+
+\cref{rmk:canonical_presentation} claims that the functor
+$\Cxt{}\colon\APr\to\ATh$ is fully faithful, and thus an equivalence.
+\cref{rmk:canonical_presentation_alg} similarly claims that the
+category of $\T$-algebra presentations as given in
+\cref{def:presented_algebra} is equivalent to $\T\alg$.  Neither of these claims are true:
+
+\begin{example}\label{ex:non-equiv_theories}
+  Let $P$ be the algebraic presentation with one sort, $p$, one
+  function symbol, $f:(p)\to p$, and no equations.  Let $Q$ be the
+  algebraic presentation with one sort, $q$, one function symbol,
+  $g:(q)\to q$, and one equation $x:q\vdash g(x)=x$.
+  Now define morphisms $F,G:P\to Q$ by $F(p),G(p)\coloneqq q$ and
+  $F(f)\coloneqq (x:q\vdash g(x))$, $G(f)\coloneqq (x:q\vdash x)$.
+  Then $F\neq G$ while $\Cxt{}(F)=\Cxt{}(G)$, so $\Cxt{}$ is not
+  faithful.
+\end{example}
+
+\begin{example}
+  Let $P$ be as in \cref{ex:non-equiv_theories}.  Define algebra
+  presentations $(\Gamma, E)$ and $(\Gamma', E')$ on $P$, where
+  $\Gamma\coloneqq (x:p)$, $E\coloneqq\varnothing$,
+  $\Gamma'\coloneqq (y:p)$, and $E'\coloneqq\{f(y)=y\}$.
+  Now define morphisms $F,G:(\Gamma, E)\to (\Gamma', E')$ by $F=[x\coloneqq y]$ and
+  $G=[x\coloneqq f(y)]$.
+  Then $F\neq G$ while the images of $F$ and $G$ in $\T\alg$ are
+  equal.
+\end{example}
+
+There are two possible ways to address this error (stated in the case
+of theories, but should work \emph{mutatis mutandis} for the case of
+instances):
+
+\begin{itemize}
+\item Define what it means for two morphisms in $\APr$ to be
+  ``provably equal''.  Show that ``provable equality'' is a congruence
+  $\approx$.  Then the quotient category $\APr/\approx$ will be
+  equivalent to $\ATh$.  See
+  \cite{gorenroig2024presentingprofunctors} Prop. 2.12 for how to do this
+  in the special case of category presentations.
+\item Make $\APr$ into a bicategory where, given morphisms $f,g$,
+  there is a unique morphism $f\Rightarrow g$ iff $f\approx g$.
+  Consider $\ATh$ a bicategory in a trivial sense.  Then $\APr$ and
+  $\ATh$ should be equivalent as bicategories.
+\end{itemize}
+
+The latter approach may seem excessive for this simple example, but points to an essential bicategorical nature of syntax taken up in \cite{gorenroig2024presentingprofunctors}-- see Remark 3.19 for a
+case in which this viewpoint is more clearly fruitful.
+
+\subsection{Strict and Weak Bimodules}
+
+The definition of \emph{bimodule} in \cref{def:bimodule} requires that
+the square \eqref{eqn:bimodule_form2} commutes up to \emph{equality},
+i.e. $M(\tau)=\yoneda(\tau)$ for any $\tau\in\Type$.  However, the
+formula \eqref{bimodulecomposition} given for bimodule composition in
+\cref{def:Data} results in a functor for which
+\eqref{eqn:bimodule_form2} commutes only up to \emph{isomorphism},
+i.e. we only have an isomorphism $(M\odot N)(\tau)\cong\yoneda(\tau)$,
+natural in $\tau$, not an equality.  Thus bimodules as defined do not
+form a double category, as stated.
+
+To examine this discrepancy, let us call bimodules as defined in
+\cref{def:bimodule} ``strict bimodules'', and define a weaker notion
+as follows:
+
+\begin{definition}
+    \label{def:weakbimodule}
+  Let $\schema{R}$ and $\schema{S}$ be database schemas. A \emph{weak bimodule} $\bimod{M} \colon
+  \schema{R} \tickar \schema{S}$ is a functor
+  $M\colon \op{\scol{R}} \to \sinst{S}$ along with a natural isomorphism
+  
+  \begin{equation}\label{eqn:bimodule_form2-fixed}
+    \begin{tikzcd}
+      \op{\Type} \ar[r,"\op{\inctypes}"] \ar[d,"\op{\inctypes}"']
+      & \op{\scol{S}} \ar[d,"\yoneda"] \\
+      \op{\scol{R}} \ar[r,"M"'] \ar[ur, phantom, "\scriptstyle\Uparrow\alpha_M"{description}]
+      & \sinst{S}
+    \end{tikzcd}
+  \end{equation}
+  or succinctly, $\alpha_M:M(\tau)\cong\yoneda(\tau)$
+  natural in $\tau\in\Type$.
+
+  A morphism of $(\schema{R},\schema{S})$-bimodules $\twoCell{\phi}\colon\bimod{M}\to\bimod{N}$ is a natural
+  transformation $\phi\colon M\Rightarrow N$ such that $\alpha_N\circ\phi_\tau=\alpha_M$ for all $\tau\in\Type$.
+\end{definition}
+
+If $\alpha_M$ is the identity, then $\bimod{M}$ is strict.  Note that we need to include the isomorphism $\alpha_M$ as
+data in the definition of $\bimod{M}$; it is not enough to say ``such
+that ... is isomorphic''.  In fact, changing this isomorphism can
+result in substantially different bimodules (the possible choices of
+$\alpha_M$ are in 1-1 correspondence with the automorphisms
+of $\Type$).
+
+The  characterization of strict bimodules in
+\cref{prop:semidecomposed_bimodule} is often useful.  Here
+is a similar characterization of weak bimodules:
+
+\begin{lemma}
+  A weak bimodule $\bimod{M}\colon\schema{R} \tickar \schema{S}$ can be equivalently
+  represented as a quadruple
+  \begin{align*}
+    \batts{M}&\colon\op{\snodes{R}}\to\sinst{S},\\
+    \bterms{M}&\colon\op{\Type}\to\sinst{S},\\
+    \bret{M}&\colon \satts{R}\Rightarrow\sinst{S}(\bterms{M},\batts{M}),\\
+    \alpha_M&\colon\yoneda\circ\op{\inctypes}\cong\bterms{M}
+  \end{align*}
+\end{lemma}
+
+If the bimodule is strict, then this reduces to \cref{prop:semidecomposed_bimodule}.  Define ``strictification'' to relate strict and weak bimodules.
+
+\begin{definition}
+  Let $\bimod{M}$ be a weak bimodule.  Then define the
+  \emph{strictification} $\widetilde{\bimod{M}}$ of $\bimod{M}$ as the
+  following strict bimodule (utilizing
+  \cref{prop:semidecomposed_bimodule}):
+  \begin{align*}
+    \widetilde{\batts{M}}&\coloneqq\batts{M}\\
+    \widetilde{\bret{M}}&\coloneqq \left(\satts{R}\xRightarrow{\bret{M}}\sinst{S}(\bterms{M},\batts{M})\xRightarrow{(\alpha_M^{-1})^*}\sinst{S}(\yoneda\circ\op{\inctypes},\batts{M})\cong\batts{M}(-,\inctypes) \right)
+  \end{align*}
+\end{definition}
+
+\begin{lemma}
+  \begin{itemize}
+    \item There is a canonical isomorphism
+      $\bimod{M}\cong\widetilde{\bimod{M}}$.
+    \item Strictification $\bimod{M}\mapsto\widetilde{\bimod{M}}$ extends to a
+      functor from the category of weak bimodules to the category of
+      strict bimodules.
+    \item The aforementioned canonical isomorphism is natural in $\bimod{M}$.
+    \item The strictification functor is quasi-inverse to the
+      forgetful functor from strict to weak bimodules, as witnessed by
+      the canonical isomorphism.
+    \item Thus the categories of strict and weak bimodules are equivalent.
+  \end{itemize}
+\end{lemma}
+
+To resolve this problem, the authors of \cite{gorenroig2024presentingprofunctors} consider two
+possibilities:
+
+\begin{itemize}
+\item Only use strict bimodules, and append a strictification step to
+  the definition of bimodule composition.  This would work in theory,
+  and it is indeed what is done when composing presentations of
+  bimodules in practice (see \cite[Section
+    4.3.3]{Schultz_Wisnesky_2017}, also see \ref{bimodulepresentationserratasection} for a general
+  comment on bimodule presentations).  However, it is mathematically
+  inelegant, perhaps even ``evil'' (see
+  \cite{nlab:principle_of_equivalence}), similar to insisting that a
+  functor $F:C\to\text{Set}$ is not representable unless it is
+  \emph{equal} to $C(c,-)$ for some $c$, notwithstanding that it may
+  be isomorphic to $C(c,-)$.  What is lost here are not merely
+  aesthetic, because many key insights, such as weak associativity of
+  composition, cease to be intuitive once there are strictifications
+  everywhere.
+\item Use weak bimodules.  But then everything gets a lot more
+  complicated, as $\alpha_M$ must always be accounted for.
+  Although perhaps this complexity subsides.
+\end{itemize}
+
+\subsection{Right Closures of Bimodules}
+
+The formula given for right closure in \cref{Dataisclosed} is
+incorrect.  The proof of this proposition is erroneous as it omits the
+requirement that $M\circ\op{\inctypes}\cong
+\yoneda\circ\op{\inctypes}$ through some $\alpha_M$ as discussed above--- the central application of the
+$\Lambda_N\dashv\Gamma_N$ adjunction does not go through anymore if
+this requirement is observed.  On the other hand, the formula given
+for right closure in \cref{decomposed_exponent} is correct, and
+non-equivalent to the formula in \cref{Dataisclosed}.
+
+\subsection{Unexpected Properties of Bimodule Presentations}\label{bimodulepresentationserratasection}
+
+Bimodule presentations, as defined in this paper, have the following unfortunate property:
+
+\begin{lemma}
+  There exist finite bimodule presentations $(\Omega, E)$ and
+  $(\Omega', E')$, presenting composable bimodules $\kappa[\Omega]/E$
+  and $\kappa[\Omega']/E'$, such that the composite bimodule
+  $\kappa[\Omega]/E \odot \kappa[\Omega']/E'$ has no finite
+  presentation.
+\end{lemma}
+\begin{proof}
+  Let the typeside be empty.  Then schemas are categories and
+  bimodules are profunctors.  Bimodule presentations are now
+  ``uncurried profunctor presentations'', as defined in \cite{gorenroig2024presentingprofunctors} Section
+    3.1.  The lemma follows by
+  \cite{gorenroig2024presentingprofunctors} Prop 3.9.
+\end{proof}
+
+On the contrary, the ``uberflowers'' of \cite{Schultz_Wisnesky_2017}
+are a non-equivalent way of presenting bimodules, and a construction
+is given for composition of finite uberflowers, resulting in a finite
+uberflower.  It has not been proven to our knowledge that this
+construction agrees with bimodule composition, however we have proved
+the correctness of a composition algorithm in the empty-typeside case,
+for which ``uberflowers'' become the ``curried profunctor presentations'',
+of \cite{gorenroig2024presentingprofunctors}; see Thm. 3.26.
+
+\end{document}

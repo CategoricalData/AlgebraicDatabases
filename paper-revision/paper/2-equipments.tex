@@ -1,0 +1,973 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{Profunctors and proarrow equipments}\label{sec:profunctors_equipments}
+
+We begin with a review of profunctors, which are sometimes called correspondences or distributors;
+standard references include \cite{Borceux:1994a-1} and \cite{Benabou:2000a}. Together with
+categories and functors, these fit into a proarrow equipment in the sense of Wood \cite{Wood:1982a,
+Wood:1985a}, though we follow the formulation in terms of double categories called framed
+bicategories (or fibrant double categories), due to Shulman \cite{Shulman:2008a,Shulman:2010a}. Eventually, in
+\cref{ThedoublecategoryData}, we will produce an equipment $\Data$ that encompasses database
+schemas, morphisms, instances, and queries.
+
+\subsection{Profunctors}
+  \label{ssec:profunctors}
+Perhaps the most important example of an equipment is that of categories, functors, and profunctors.
+We review profunctors here, as they will be a central player in our story.
+
+Let $\cat{C}$ and $\cat{D}$ be categories. Recall that a \emph{profunctor} $M$ from $\cat{C}$ to
+$\cat{D}$, written $M\colon\cat{C}\tickar\cat{D}$, is defined to be a functor
+$M\colon\op{\cat{C}}\times\cat{D}\to\Set$.
+
+\subsection{Profunctors as matrices}
+  \label{ssec:profunctor_matrix}
+
+It can be helpful to think of profunctors as something like matrices. Given finite sets $X$ and $Y$,
+there is an equivalence between
+\begin{itemize}[nosep]
+\item $X\times Y$-matrices $A$ (i.e.\ functions $X\times Y\to\RR$),
+\item functions $A\colon X\to\RR^Y$,
+\item functions $A\colon Y\to\RR^X$,
+\item linear maps $L_A\colon\RR^X\to\RR^Y$,
+\item linear maps $L'_A\colon\RR^Y\to\RR^X$.
+\end{itemize}
+Similarly, there is an equivalence between
+\begin{itemize}[nosep]
+\item profunctors $M\colon\cat{C}\tickar\cat{D}$,
+\item functors $M\colon\op{\cat{C}}\to\Set^{\cat{D}}$,
+\item functors $M\colon\cat{D}\to\Set^{\op{\cat{C}}}$,
+\item colimit-preserving functors $\Lambda_M\colon\Set^{\cat{C}}\to\Set^{\cat{D}}$,
+\item colimit-preserving functors $\Lambda'_M\colon\Set^{\op{\cat{D}}}\to\Set^{\op{\cat{C}}}$.
+\end{itemize}
+The first three correspondences are straightforward by the cartesian monoidal closed structure of
+$\Cat$. The last two follow from the fact that, just as $\RR^Y$ is the free real vector space
+on the set $Y$, the category $\Set^{\op{\cat{D}}}$ is the free
+completion of $\cat{D}$ under colimits, and similarly for $\Set^{\cat{C}}$.
+By the equivalence between colimit-preserving functors $\Set^{\cat{C}}\to\cat{E}$ and functors
+$\op{\cat{C}}\to\cat{E}$ for any cocomplete category $\cat{E}$, the functor $\Lambda_M$
+is obtained by taking the left Kan extension of $M\colon\op{\cat{C}}\to\Set^{\cat{D}}$ along
+the Yoneda embedding $\yoneda\colon\op{\cat{C}}\to\Set^{\cat{C}}$. Using the pointwise formula
+for Kan extensions, this means that given any $I\colon\cat{C}\to\Set$, the functor $\Lambda_M(I)
+\colon\cat{D}\to\Set$ is given by the coend formula
+\begin{equation}
+    \label{eqn:LambdaPointwise}
+  (\Lambda_MI)(d) = \int^{c\in\cat{C}}I(c)\times M(c,d).
+\end{equation}
+This is analogous to the matrix formula $(L_Av)_y=\sum_{x\in X}v_xA_{x,y}$.
+
+Alternatively, since colimits in $\Set^{\cat{D}}$ are computed pointwise, we can express
+$\Lambda_MI$ itself as a coend in $\Set^{\cat{D}}$
+\begin{equation}
+    \label{eqn:LambdaNonPointwise}
+  \Lambda_MI = \int^{c\in\cat{C}}I(c)\cdot M(c)
+\end{equation}
+where we think of $M$ as a functor $\op{\cat{C}}\to\Set^{\cat{D}}$. The symbol\; $\cdot$\; represents
+the set-theoretic copower (see \cite{Kelly:1982a}), i.e.\ $I(c)\cdot M(c)$ is an $I(c)$-fold coproduct of copies
+of $M(c)$. Formula~\cref{eqn:LambdaNonPointwise} is analogous to the matrix formula $L_Av=\sum_{x\in X}A(x)v_x$, where we
+think of $A$ as a function $X\to\RR^Y$ and $A(x)v_x$ denotes scalar multiplication by $v_x\in\RR$.
+The construction of $\Lambda_M'$ is very similar.
+
+\subsection{Profunctors as bimodules}
+  \label{ssec:profunctor_bimodule}
+
+One can also think of a profunctor as a sort of graded bimodule: for each pair of objects
+$c\in\cat{C}$ and $d\in\cat{D}$ there is a set $M(c,d)$ of elements in the bimodule, and given an
+element $m\in M(c,d)$ and morphisms $f\colon c'\to c$ in $\cat{C}$ and $g\colon d\to d'$ in
+$\cat{D}$, there are elements $m\cdot g\in M(c,d')$ and $f\cdot m\in M(c',d)$, such that the
+equations $f\cdot(m\cdot g)=(f\cdot m)\cdot g$, $(m\cdot g)\cdot g'=m\cdot(g'\circ g)$, and $f'\cdot(f\cdot
+m)=(f\circ f')\cdot m$ hold whenever they make sense.
+
+\subsection{Representable profunctors}
+  \label{sec:representable_profunctors}
+
+Profunctors also act as generalized functors, just like relations $R\subseteq A\times B$ act as
+generalized functions $A\to B$. Any functor $F\colon\cat{C}\to\cat{D}$ induces profunctors
+$\cat{D}(F,-)\colon\cat{C}\tickar\cat{D}$ and $\cat{D}(-,F)\colon\cat{D}\tickar\cat{C}$, called the
+profunctors \emph{represented} by $F$. These profunctors are defined by
+\begin{equation}
+    \label{repprofs}
+  \cat{D}(F,-)(c,d)\coloneqq\cat{D}(Fc,d) \qquad \cat{D}(-,F)(d,c)\coloneqq\cat{D}(d,Fc).
+\end{equation}
+
+\subsection{Tensor product of profunctors}
+  \label{ssec:profunctor_tensor}
+Given two profunctors
+\[
+  \begin{tikzcd}
+    \cat{C} \ar[r,tick,"M"] & \cat{D} \ar[r,tick,"N"] & \cat{E}
+  \end{tikzcd}
+\]
+there is a tensor product $M\odot N\colon\cat{C}\tickar\cat{E}$, given by the coend formula
+\begin{equation}
+    \label{eqn:coendComp}
+  (M\odot N)(c,e) = \int^{d\in\cat{D}}M(c,d)\times N(d,e).
+\end{equation}
+Following \cref{ssec:profunctor_matrix}, this is analogous to matrix multiplication:
+$(AB)_{i,k}=\sum_jA_{i,j}B_{j,k}$. Equivalently, $(M\odot N)(c,e)$ is the coequalizer of the
+diagram
+\begin{equation}
+    \label{eqn:coeqComp}
+  \begin{tikzcd}
+    \displaystyle\coprod_{d_1,d_2\in\cat{D}} M(c,d_1)\times\cat{D}(d_1,d_2)\times N(d_2,e)
+    \ar[r,shift left] \ar[r,shift right]
+    & \displaystyle\coprod_{d\in\cat{D}} M(c,d)\times N(d,e)
+  \end{tikzcd}
+\end{equation}
+where the two maps are given by the right action of $\cat{D}$ on $M$ and by the left action of
+$\cat{D}$ on $N$. In the notation of \cref{ssec:profunctor_bimodule}, we can write elements of
+$(M\odot N)(c,e)$ as tensors $m\otimes n$, where $m\in M(c,d)$ and $n\in N(d,e)$ for some
+$d\in\cat{D}$. The coequalizer then implies that $(m\cdot f)\otimes n=m\otimes(f\cdot n)$ whenever
+the equation makes sense. Notice the similarity to the tensor product of bimodules over rings.
+
+Alternatively, we can define the tensor product by the composition
+\begin{equation*}
+  M\odot N = \op{\cat{C}}\xrightarrow{\;M\;}\Set^{\cat{D}}\xrightarrow{\;\Lambda_N\;}\Set^{\cat{E}},
+\end{equation*}
+or by the composition $\Lambda'_N\circ M\colon\cat{C}\to\Set^{\op{\cat{E}}}$. This is
+clearly equivalent to \cref{eqn:coendComp}, using \cref{eqn:LambdaPointwise}.
+
+For any category $\cat{C}$, there is a profunctor
+$\Hom_{\cat{C}}\colon\op{\cat{C}}\times\cat{C}\to\Set$, which we will often write as
+$\cat{C}=\Hom_{\cat{C}}$ when unambiguous. For any functors $F\colon\cat{C}\to\Set$ and
+$G\colon\op{\cat{C}}\to\Set$, there are natural isomorphisms
+\begin{equation}
+    \label{eq:coYoneda}
+  \int^{c\in\cat{C}}F(c)\times\cat{C}(c,c')\iso F(c')
+  \qquad
+  \int^{c\in\cat{C}}\cat{C}(c',c)\times G(c) \iso G(c'),
+\end{equation}
+a result sometimes referred to as the coYoneda lemma \cite[(3.71)]{Kelly:1982a}. Continuing with the
+analogy from \cref{ssec:profunctor_matrix}, $\Hom_{\cat{C}}$ acts like an identity matrix:
+$\sum_i\delta_{i,j}v_i=v_j$. That is, these hom profunctors act as units for the tensor product,
+since \cref{eq:coYoneda} shows that $\Hom_{\cat{C}}\odot M \iso M \iso M\odot\Hom_{\cat{D}}$.
+Following \cref{ssec:profunctor_bimodule}, one can think of $\Hom_{\cat{C}}$ as the regular
+$(\cat{C},\cat{C})$-bimodule, i.e.\ as $\cat{C}$ acting on itself on both sides
+\cite{Matsumura:1989a}.
+
+\subsection{Profunctor morphisms}
+  \label{prof_morphisms}
+
+A morphism $\phi\colon M\Rightarrow N$ between two profunctors
+\[
+  \begin{tikzcd}
+    \cat{C} \ar[r,tick,shift left,"M"] \ar[r,tick,shift right,"N"'] & \cat{D},
+  \end{tikzcd}
+\]
+is defined to be a natural transformation between the set-valued functors. In other words, for each
+$c\in\cat{C}$ and $d\in\cat{D}$ there is a component function $\phi_{c,d}\colon M(c,d)\to N(c,d)$
+such that the equation $\phi(f\cdot m \cdot g)=f\cdot\phi(m)\cdot g$ holds whenever it makes sense.
+
+Categories, profunctors, and profunctor morphisms form a bicategory $\Prof$. To explain how functors
+fit in, we need to discuss proarrow equipments.
+
+\subsection{Proarrow equipments}
+  \label{sec:equipments}
+
+Before going into more properties of profunctors, it will be useful to put them in a more general
+and abstract framework. A \emph{double category} is a 2-category-like structure involving two types
+of 1-cell \dash horizontal and vertical \dash as well as 2-cells. A \emph{proarrow equipment} (which we
+typically abbreviate to just \emph{equipment}) is a double category satisfying a certain fibrancy
+condition. An excellent reference is the paper
+\cite{Shulman:2008a}, where they are called \emph{framed bicategories}.
+
+We will see in \cref{ex:prof_double_cat} that there is an equipment $\dProf$ whose objects are
+categories, whose vertical 1-cells are functors, and whose horizontal 1-cells are profunctors. This is
+the motivating example to keep in mind for equipments. In \cref{ThedoublecategoryData} we will
+define $\Data$, the other main proarrow equipment of the paper, whose objects are database schemas.
+
+\begin{definition}
+    \label{def:double_cat}
+  A \emph{double category} $\dcat{D}$ consists of the following data:
+  \begin{itemize}[nosep]
+  \item A category $\dcat{D}_0$, which we refer to as the \emph{vertical category} of $\dcat{D}$.
+    For any two objects $A,B\in\dcat{D}_0$, we will write $\dcat{D}_0(A,B)$ for the set of vertical
+    arrows from $A$ to $B$. We refer to objects of $\dcat{D}_0$ as objects of $\dcat{D}$.
+  \item A category $\dcat{D}_1$, equipped with two functors
+    $\lframe,\rframe\colon\dcat{D}_1\to\dcat{D}_0$, called the \emph{left frame} and \emph{right
+    frame} functors. Given an object $M\in\Ob\dcat{D}_1$ with $A=\lframe(M)$ and $B=\rframe(M)$, we
+    say that $M$ is a \emph{proarrow} (or \emph{horizontal arrow}) \emph{from $A$ to $B$} and write
+    $M\colon A\tickar B$. A morphism $\phi\colon M\to N$ in $\dcat{D}_1$ is called a 2-cell, and is
+    drawn as follows, where $f=\lframe(\phi)$ and $g=\rframe(\phi)$:
+    \begin{equation} \begin{tikzcd}
+        \label{eqn:2cell}
+      A \ar[r,tick,"M" domA] \ar[d,"f"']
+      & B\ar[d,"{g}"]
+      \\
+      C \ar[r,tick,"N"' codA]
+      & D
+      \twocellA{\phi}
+    \end{tikzcd} \end{equation}
+  \item A \emph{unit} functor $\unit\colon\dcat{D}_0\to\dcat{D}_1$, which is a section of both
+    $L$ and $R$, i.e.\ $\lframe\circ\unit=\id_{\dcat{D}_0}=\rframe\circ \unit$. We will often write
+    $\unit_A$ or even $A$ for the unit proarrow, $\unit(A)\colon A\tickar A$, and similarly
+    $\unit_f$ of just $f$ for $\unit(f)$.
+  \item A functor $\odot\colon\dcat{D}_1\times_{\dcat{D}_0}\dcat{D}_1\to\dcat{D}_1$, called
+    \emph{horizontal composition}, that is weakly associative and weakly unital in the sense that there are
+    coherent unitor and associator isomorphisms. See \cite{Shulman:2008a} for details.
+  \end{itemize}
+  Given a double category $\dcat{D}$, we will sometimes write $\Ver(\dcat{D})$ for the vertical
+  category $\dcat{D}_0$. There is also a \emph{horizontal bicategory}, denoted $\HHor(\dcat{D})$,
+  whose objects and 1-cells are the objects and horizontal 1-cells of $\dcat{D}$, and whose 2-cells
+  are the 2-cells of $\dcat{D}$ of the form \cref{eqn:2cell} such that $f=\id_A$ and $g=\id_{B}$.
+
+  Given $f,g,M,N$ as in \cref{eqn:2cell}, we write $\subsub{\dcat{D}}{f}{g}(M,N)$ for the set of 2-cells from
+  $M$ to $N$ with frames $f$ and $g$, and write $\HHor(\dcat{D})(M,N)$ for the case where $f$ and
+  $g$ are identity morphisms. If $A$ and $B$ are objects, then $\dcat{D}(A,B)$ will always mean the
+  set of \emph{vertical} arrows from $A$ to $B$, where $\HHor(\dcat{D})(A,B)$ is used when we want
+  the category of proarrows.
+\end{definition}
+
+We follow the convention of writing horizontal composition serially, i.e.\ the horizontal composite
+of proarrows $M\colon A\tickar B$ and $N\colon B\tickar C$, is $M\odot N\colon A\tickar C$.
+
+\begin{definition}
+    \label{closedequipment}
+  A double category $\dcat{D}$ is \emph{right closed} [resp.\ \emph{left closed}] when its
+  horizontal bicategory is, i.e.\ when composing a proarrow $N$ [resp.\ $M$] with an arbitrary
+  proarrow, $(-\odot N)$, [resp.\ $(M\odot -)$] has a right adjoint. Following \cite{Shulman:2008a},
+  we denote this right adjoint by $(N\rhd -)$ [resp.\ by $(-\lhd M)$]; hence there are bijections
+  \begin{align*}
+    \HHor(\dcat{D})(X\odot N,P) &\cong \HHor(\dcat{D})(X,N\rhd P) \\
+    \HHor(\dcat{D})(M\odot X,P) &\cong \HHor(\dcat{D})(X,P\lhd M)
+  \end{align*}
+  natural in $X$ and $P$. $\dcat{D}$ is \emph{biclosed} when both adjoints exist.
+\end{definition}
+
+Recall from
+\cite{Borceux:1994a-2} the definitions of cartesian morphisms and fibrations of categories.
+
+\begin{definition}
+    \label{def:equipment}
+  A \emph{proarrow equipment} (or just \emph{equipment}) is a double category $\dcat{D}$ in which the frame functor
+  \[
+    (\lframe,\rframe)\colon\dcat{D}_1\to\dcat{D}_0\times\dcat{D}_0
+  \]
+  is a fibration. If $f\colon A\to C$ and $g\colon B\to D$ are vertical morphisms and $N\colon
+  C\tickar D$ is a proarrow, a cartesian morphism $M\to N$ in $\dcat{D}_1$ over $(f,g)$ is a 2-cell
+  \[ \begin{tikzcd}
+      A \ar[r,tick, "M" domA] \ar[d,"f"']
+      & B\ar[d,"{g}"] \\
+      C \ar[r,tick,"N"' codA]
+      & D
+      \twocellA{\tn{cart}}
+  \end{tikzcd} \]
+  which we call a \emph{cartesian 2-cell}. We refer to $M$ as the \emph{restriction of $N$ along $f$
+  and $g$}, written $M=N(f,g)$.
+
+  Equivalently, an equipment is a double category in which every vertical arrow $f\colon A\to B$ has a
+  \emph{companion} $\comp{f}\colon A\tickar B$ and a \emph{conjoint} $\conj{f}\colon B\tickar A$,
+  together with 2-cells satisfying certain equations (see \cite{Shulman:2008a}). In this view, the
+  canonical cartesian lifting of some proarrow $N$ along $(f,g)$ is given by $N(f,g)\cong\comp{f}\odot
+  N\odot\conj{g}$.
+\end{definition}
+
+\subsection{Adjunction between representable proarrows}
+  \label{sec:adjunction_reps}
+
+Any vertical morphism in an equipment $\dcat{D}$ induces an adjunction $\comp{f}\dashv\conj{f}$ in
+the horizontal bicategory $\HHor(\dcat{D})$, with unit denoted $\eta_f$ and counit denoted
+$\epsilon_f$. Moreover, the following bijective correspondences hold for any vertical morphisms
+$f\colon A\to C$, $g\colon B\to D$, and proarrows $M\colon A\tickar B$, $N\colon C\tickar D$:
+\begin{equation}
+    \label{bijcorrs}
+  \begin{aligned}
+    \subsub{\dcat{D}}{f}{g}(M,N) &\iso \HHor(\dcat{D})(M, \comp{f}\odot N\odot\conj{g}) \\
+                        &\iso \HHor(\dcat{D})(M\odot\comp{g}, \comp{f}\odot N) \\
+                        &\iso \HHor(\dcat{D})(\conj{f}\odot M, N\odot\conj{g}) \\
+                        &\iso \HHor(\dcat{D})(\conj{f}\odot M\odot\comp{g}, N).
+  \end{aligned}
+\end{equation}
+The last bijection shows that in an equipment, the frame functor
+$(\lframe,\rframe)\colon\dcat{D}_1\to\dcat{D}_0\times\dcat{D}_0$ turns out to also be an
+opfibration.
+
+We record some notation for \cref{bijcorrs}. Given a $2$-cell $\phi\in\subsub{\dcat{D}}{f}{g}(M,N)$, we write
+$\comp{\phi}\in\HHor(\dcat{D})(M\odot\comp{g}, \comp{f}\odot N)$ and
+$\conj{\phi}\in\HHor(\dcat{D})(\conj{f}\odot M, N\odot\conj{g})$ for its image under the above
+bijections,
+\begin{equation*}
+  \begin{tikzcd}
+    A \ar[r,tick,"M" domA] \ar[d,"f"']
+    & B\ar[d,"{g}"]
+    \\
+    C \ar[r,tick,"N"' codA]
+    & D
+    \twocellA{\phi}
+  \end{tikzcd}
+  \qquad\qquad
+  \begin{tikzcd}
+    A \ar[r,tick,"M"] \ar[d,equal]
+    & |[alias=domA]| B\ar[r,tick,"\comp{g}"]
+    & D\ar[d,equal]
+    \\
+    A\ar[r,tick,"\comp{f}"']
+    & |[alias=codA]| C \ar[r,tick,"N"']
+    & D
+    \twocellA{\comp{\phi}}
+  \end{tikzcd}
+  \qquad\qquad
+  \begin{tikzcd}
+    C \ar[r,tick,"\conj{f}"] \ar[d,equal]
+    & |[alias=domA]| A\ar[r,"M"]
+    & B\ar[d,equal]
+    \\
+    C\ar[r,"N"']
+    & |[alias=codA]| D \ar[r,tick,"\conj{g}"']
+    & B
+    \twocellA{\conj{\phi}}
+  \end{tikzcd}
+\end{equation*}
+
+\begin{example}
+    \label{ex:prof_double_cat}
+  There is a double category $\dProf$ defined as follows. The vertical category is $\dProf_0=\Cat$
+  the category of small categories and functors. Given objects $\cat{C},\cat{D}\in\dProf$, a
+  horizontal arrow between them is a profunctor $M\colon\cat{C}\tickar\cat{D}$, as described in
+  \cref{ssec:profunctors}. A 2-cell $\phi\in\subsub{\dProf}{F}{G}(M,N)$, as to the left of
+  \cref{eqn:Prof2cells}, denotes a natural transformation, as to the right of \cref{eqn:Prof2cells},
+  with components $\phi_{c,d}\colon M(c,d)\to N(Fc,Gd)$:
+  \begin{equation}
+      \label{eqn:Prof2cells}
+    \begin{tikzcd}
+      \cat{C} \ar[r,tick,"M" domA] \ar[d,"F"']
+      & \cat{D}\ar[d,"{G}"] \\
+      \cat{E} \ar[r,tick,"N"' codA]
+      & \cat{F}
+      \twocellA{\phi}
+    \end{tikzcd}
+    \hspace{.6in}
+    \begin{tikzcd}[column sep=.8em, row sep=5ex]
+      \op{\cat{C}}\times\cat{D} \ar[dr,"M"'] \ar[rr,"\op{F}\times G"]
+      & \ar[d,phantom,"\overset{\phi}{\Rightarrow}" near start]
+      & \op{\cat{E}}\times\cat{F}\ar[dl,"N"] \\
+      & \Set
+    \end{tikzcd}
+  \end{equation}
+  The horizontal composite of profunctors $M\odot N$ is defined by the coend \cref{eqn:coendComp},
+  or equivalently by the coequalizer \cref{eqn:coeqComp}, and the horizontal unit is
+  $\unit_\cat{C}=\Hom_{\cat{C}}\colon\cat{C}\tickar\cat{C}$. This gives $\dProf$ the structure of a
+  double category, such that $\HHor(\dProf)$ is the bicategory $\Prof$ defined in
+  \cref{prof_morphisms}.
+
+  Moreover, the double category $\dProf$ is biclosed (see \cref{closedequipment}): given proarrows
+  $M\colon\cat{C}\tickar\cat{D}$, $N\colon\cat{D}\tickar\cat{E}$, and $P\colon\cat{C}\tickar\cat{E}$,
+  one defines left and right exponentiation using ends
+  \begin{align*}
+    (N\rhd P)(c,d)= & \int_{e\in\cat{E}}P(c,e)^{N(d,e)}=\Fun{\cat{E},\Set}(N(d,-),P(c,-)) \\
+    (P\lhd M)(d,e)= & \int_{c\in\cat{C}}P(c,e)^{M(c,d)}=\Fun{\op{\cat{C}},\Set}(M(-,d),P(-,e))
+  \end{align*}
+  which evidently inherit left and right actions from the respective categories when viewed as
+  bimodules.
+
+  Finally, $\dProf$ is an equipment because for any $F,G,N$ as in \cref{eqn:Prof2cells}, there is a
+  cartesian 2-cell whose domain is precisely the profunctor $N(F,G)\coloneqq N\circ(\op{F}\times G)$ obtained by
+  composition. The companion and conjoint of any functor $F\colon\cat{C}\to\cat{D}$ are the
+  representable profunctors \cref{repprofs}
+  \[
+  \comp{F}=\cat{D}(F,-)\quad\tn{and}\quad\conj{F}=\cat{D}(-,F).
+  \]
+  Thus we can also represent the cartesian lifting
+  as $N(F,G)=\comp{F}\odot N\odot\conj{G}$.
+\end{example}
+
+\begin{definition}
+    \label{def:local_colimits}
+  Let $\cat{I}$ be a small category. We say that a double category $\dcat{D}$ \emph{has local
+  colimits of shape $\cat{I}$} if, for each pair of objects $A,B\in\dcat{D}$, the hom-category
+  $\HHor(\dcat{D})(A,B)$ has colimits of shape $\cat{I}$ and these are preserved by horizontal
+  composition on both sides,
+  \begin{align*}
+  L\odot\left(\colim_{i\in\cat{I}}M_i\right)\cong & \colim_{i\in\cat{I}}(L\odot M_i) \\
+  \left(\colim_{i\in\cat{I}}M_i\right)\odot N\cong & \colim_{i\in\cat{I}}(M_i\odot N).
+  \end{align*}
+  We say that $\dcat{D}$ \emph{has local colimits} if it has local colimits of shape $\cat{I}$ for
+  all small $\cat{I}$.
+\end{definition}
+
+\begin{example}
+    \label{ex:Prof_local_colims}
+  The equipment $\dProf$ has local colimits. Indeed, each horizontal bicategory is a category of
+  set-valued functors. Colimits exist, and they are preserved by horizontal composition because
+  composition is defined by coends, which are themselves colimits.
+\end{example}
+
+\subsection{Collage of a proarrow}
+  \label{ssec:collage}
+In some equipments $\dcat{D}$, a proarrow can be represented in a certain sense by an object in $\dcat{D}$,
+called its collage. For example, it is well known that a profunctor can be represented by a category, as we
+review in \cref{ex:prof_collages}. In this section we collect some useful properties of the collage construction,
+in an arbitrary equipment.
+
+We note briefly that the collage construction was also studied in \cite{Wood:1985a}, in a slightly
+different setting. The definition we give below of an equipment with extensive collages is somewhat
+more general than the set of axioms considered in \cite{Wood:1985a}, as we don't require the
+existence of Kleisli objects for (horizontal) monads.
+
+\begin{definition}\label{def:collage}
+Let $M\colon A\tickar B$ be a proarrow in an equipment $\dcat{D}$. Its \emph{collage} is an object
+$\scol{M}$ equipped with vertical arrows $\incnodes{A}\colon A\to\scol{M}\from B\cocolon\incnodes{B}$, called the
+\emph{collage inclusions}, together with a 2-cell
+\begin{equation}
+    \label{eqn:mu}
+  \begin{tikzcd}
+    A \ar[r,tick,"M" domA] \ar[d,"\incnodes{A}"']
+    & B \ar[d,"\incnodes{B}"] \\
+    \scol{M} \ar[r,tick,"\scol{M}"' codA] & \scol{M},
+    \twocellA{\mu}
+  \end{tikzcd}
+\end{equation}
+that is \emph{universal} in the sense that any diagram as to the left below (a cocone under $M$)
+factors uniquely as to the right:
+\begin{equation}
+    \label{univpropcollages}
+  \begin{tikzcd}
+    A \ar[r,tick,"M" domA] \ar[d,"f_A"']
+    & B \ar[d,"f_B"]
+    \\
+    X \ar[r,tick,"X"']
+    & X
+    \twocellA{f}
+  \end{tikzcd}
+  \quad = \quad
+  \begin{tikzcd}
+    A \ar[r,tick,"M" domA] \ar[d,"\incnodes{A}"']
+    & B \ar[d,"\incnodes{B}"]
+    \\
+    \scol{M} \ar[r,tick,"\scol{M}"' {domB,codA}] \ar[d,"\bar{f}"']
+    & \scol{M} \ar[d,"\bar{f}"]
+    \\
+    X \ar[r,tick,"X"' codB]
+    & X
+    \twocellA{\mu}
+    \twocellB[pos=.6]{\bar{f}}
+  \end{tikzcd}
+\end{equation}
+\end{definition}
+
+\begin{remark}
+    \label{rem:collage_adjoint}
+  The existence of a 2-cell $\mu$ with the above universal property amounts to the existence of a
+  left adjoint $\scol{(-)}\colon\dcat{D}_1\to\dcat{D}_0$ to the unit functor $\unit$ from
+  \cref{def:double_cat}, since it establishes a bijection
+  $\dcat{D}_0(\scol{M},X)\cong\dcat{D}_1(M,\unit_X)$. From this perspective, the universal 2-cell
+  $\mu:M\Rightarrow\unit_{\scol{M}}$, as in \cref{eqn:mu}, is the unit of the adjunction.
+\end{remark}
+
+\begin{definition}
+    \label{normalcollages}
+  An equipment $\dcat{D}$ is said to \emph{have collages} if every proarrow in $\dcat{D}$ has a
+  collage as in \cref{univpropcollages}. By \cref{rem:collage_adjoint}, $\dcat{D}$ has collages if
+  and only if there exists a left adjoint $\scol{(-)}\colon\dcat{D}_1\to\dcat{D}_0$ to the unit
+  functor $\unit$.
+
+  We say $\dcat{D}$ \emph{has normal collages} if additionally the unit of the adjunction $\mu$ is
+  cartesian.
+\end{definition}
+
+\begin{example}
+    \label{ex:prof_collages}
+  The proarrow equipment $\dProf$ has normal collages. The collage $\scol{M}$ of a profunctor
+  $M\colon\op{\cat{C}}\times\cat{D}\to\Set$ is a category where
+  $\Ob(\scol{M})\coloneqq\Ob(\cat{C})\sqcup\Ob(\cat{D})$, and
+  \begin{equation}
+      \label{eq:prof_collage}
+    \scol{M}(x,y) =
+    \begin{cases}
+      \cat{C}(x,y) & \text{if $x\in\cat{C}$ and $y\in\cat{C}$} \\
+      M(x,y) & \text{if $x\in\cat{C}$ and $y\in\cat{D}$} \\
+      \emptyset & \text{if $x\in\cat{D}$ and $y\in\cat{C}$}\\
+      \cat{D}(x,y) & \text{if $x\in\cat{D}$ and $y\in\cat{D}$}
+    \end{cases}
+  \end{equation}
+  Composition in $\scol{M}$ is defined using composition in $\cat{C}$ and $\cat{D}$ and the
+  functoriality of $M$. There are evident functors $\incnodes{\cat{C}}\colon\cat{C}\to\scol{M}$ and
+  $\incnodes{\cat{D}}\colon\cat{D}\to\scol{M}$, and the 2-cell $\mu\colon M\Rightarrow\unit_{\scol{M}}$ sends an element $m\in M(c,d)$ to
+  $m\in\scol{M}(\incnodes{\cat{C}}(c),\incnodes{\cat{D}}(d))=M(c,d)$. It is easy to see that $\mu$ is cartesian, 
+  so $\dProf$ has normal collages.
+
+  This construction satisfies the universal property \cref{univpropcollages}. Suppose we are given
+  $f_{\cat{C}}\colon\cat{C}\to\cat{X}$, $f_{\cat{D}}\colon\cat{D}\to\cat{X}$, and a 2-cell $f$ as in
+  \cref{univpropcollages}. It is easy to see that the unique $\bar{f}\colon\scol{M}\to\cat{X}$ (and
+  so $\unit_{\bar{f}}\colon\unit_{\scol{M}}\Rightarrow\unit_{\cat{X}}$) that works is defined by
+  cases, using $f_{\cat{C}}$ on objects and morphisms in $\cat{C}$, using $f_{\cat{D}}$ on objects
+  and morphisms in $\cat{D}$, and using $f$ on morphisms with domain in $\cat{C}$ and codomain in
+  $\cat{D}$.
+
+  Note also that for any profunctor $M$ as above, there is an induced functor $\scol{M}\to\ncat{2}$, where
+  $\ncat{2}=\{0\to1\}$, sometimes called the \emph{free arrow category}, is the collage of the terminal profunctor
+  $\singleton\tickar\singleton$. In fact, if $\Cat/\ncat{2}$ denotes the slice category, it is not hard to
+  check that the collage construction provides an equivalence of categories 
+  \begin{equation}\label{equiv_prof_cat2}
+  \dProf_1\simeq\Cat/\ncat{2}
+  \end{equation}
+  In particular, from a functor $F\colon\cat{A}\to\ncat{2}$ we obtain a profunctor
+  between the pullbacks of $F$ along $0,1\colon\{*\}\to\ncat{2}$ respectively.
+\end{example}
+
+\subsection{Proarrows between collages; simplices}
+We now want to consider general proarrows $\scol{M}\tickar\scol{N}$ between collages in $\dcat{D}$,
+by defining a category of simplices. Although we will only need this in the case $\dcat{D}=\dProf$,
+we found the proofs simpler in the general case.
+
+For intuition, consider two profunctors $M\colon\cat{C}_0\tickar\cat{C}_1$ and
+$N\colon\cat{D}_0\tickar\cat{D}_1$. A profunctor $X\colon\scol{M}\tickar\scol{N}$ must assign a set
+$X(c,d)$ in four different cases: $c$ is an object in either $\cat{C}_0$ or $\cat{C}_1$, and
+likewise for $d$. We could try splitting $X$ into four profunctors
+$X_{i,j}\colon\cat{C}_i\tickar\cat{D}_j$, but this would not encode all of the functorial actions
+needed to recover $X$. For instance, given objects $c\in\cat{C}_0$, $c'\in\cat{C}_1$, and
+$d\in\cat{D}_0$, and given an element $x\in X_{1,0}(c',d)$ and a morphism $m\colon c\to c'$ in
+$\scol{M}$ (i.e.\ an element $m\in M(c,c')$), there is an element $m\cdot x\in X_{0,0}(c,d)$. The
+idea behind the following construction is to encode all of the data of a profunctor $X$ between
+collage objects by four profunctors, together with four 2-cells which capture all of those
+functorial actions.
+
+\begin{definition}
+    \label{def:simplices}
+  Let $M\colon A_0\tickar A_1$ and $N\colon B_0\tickar B_1$ be proarrows in $\dcat{D}$. We define an
+  $(M,N)$-\emph{simplex} $X$ to be a collection of proarrows $\{X_{0,0},X_{0,1},X_{1,0},X_{1,1}\}$
+  \[
+    \begin{tikzcd}[row sep=2.6em,column sep=3.6em]
+      A_1 \ar[r,tick,"X_{1,0}"] \ar[dr,"X_{1,1}"{pos=.8,inner sep=0ex}]
+      & B_0 \ar[d,tick,"N"] \\
+      A_0 \ar[ur,tick,crossing over,"X_{0,0}"{pos=.2,inner sep=0ex}]
+      \ar[r,tick,"X_{0,1}"'] \ar[u,tick,"M"]
+      & B_1
+    \end{tikzcd}
+  \]
+  together with four 2-cells $X_{0,*},X_{1,*},X_{*,0},X_{*,1}$ as in
+  \begin{equation*}
+    \begin{tikzcd}[row sep={between origins,2em},column sep={between origins,5em}]
+      A_1 \ar[dr,tick,"X_{1,k}"] & \\
+      & |[alias=codA]| B_k \\
+      A_0 \ar[uu,tick,"M" domA] \ar[ur,tick,"X_{0,k}"'] &
+      \twocellA[pos=.35]{X_{*,k}}
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}[row sep={between origins,2em},column sep={between origins,5em}]
+      & B_0 \ar[dd,tick,"N" codA] \\
+      |[alias=domA]| A_j \ar[ur,tick,"X_{j,0}"] \ar[dr,tick,"X_{j,1}"'] & \\
+      & B_1
+      \twocellA[pos=.65]{X_{j,*}}
+    \end{tikzcd}
+  \end{equation*}
+  such that the following equation holds:
+  \[
+    \begin{tikzcd}[row sep=2.6em,column sep=3.6em]
+      |[alias=domA]| A_1 \ar[r,tick,"X_{1,0}"]
+      & B_0 \ar[d,tick,"N"] \\
+      A_0 \ar[ur,tick,"X_{0,0}"{pos=.25,inner sep=0ex,codA,domB}]
+      \ar[r,tick,"X_{0,1}"'] \ar[u,tick,"M"]
+      & |[alias=codB]| B_1
+      \twocellA[pos=.65]{X_{*,0}}
+      \twocellB[pos=.35]{X_{0,*}}
+    \end{tikzcd}
+    \quad=\quad
+    \begin{tikzcd}[row sep=2.6em,column sep=3.6em]
+      A_1 \ar[r,tick,"X_{1,0}"] \ar[dr,tick,"X_{1,1}"{pos=.75,inner sep=0ex,codA,domB}]
+      & |[alias=domA]| B_0 \ar[d,tick,"N"] \\
+      |[alias=codB]| A_0 \ar[r,tick,"X_{0,1}"'] \ar[u,tick,"M"]
+      & B_1
+      \twocellA[pos=.65]{X_{1,*}}
+      \twocellB[pos=.35]{X_{*,1}}
+    \end{tikzcd}
+  \]
+  \end{definition}
+
+A morphism $\alpha\colon X\to Y$ between two $(M,N)$-simplices consists of component 2-cells
+$\alpha=(\alpha_{0,0},\alpha_{0,1},\alpha_{1,0},\alpha_{1,1})$, where $\alpha_{j,k}\colon
+X_{j,k}\to Y_{j,k}$ satisfy four evident equations. We have thus defined the \emph{category of
+$(M,N)$-simplices}, denoted $\Simp{M}{N}$.
+
+Suppose that the equipment $\dcat{D}$ has local initial objects; see \cref{def:local_colimits}.
+Then for any proarrow $M\colon A_0\tickar A_1$, there is an $(M,M)$-simplex given by the proarrows
+\begin{equation} \label{eq:unit_simplex}
+  \begin{tikzcd}[row sep=2.6em,column sep=3.6em]
+    A_1 \ar[r,tick,"0"] \ar[dr,"A_1"{pos=.75,inner sep=0ex}]
+    & A_0 \ar[d,tick,"M"] \\
+    A_0 \ar[ur,tick,crossing over,"A_0"{pos=.25,inner sep=0ex}]
+    \ar[r,tick,"M"'] \ar[u,tick,"M"]
+    & A_1
+  \end{tikzcd}
+\end{equation}
+together with the evident 2-cells; we call this the \emph{unit simplex} on $M$ and denote it by
+$1_M\in\Simp{M}{M}$.
+
+\subsection{The functor \texorpdfstring{$\res{M}{N}$}{S}} \label{res_functor}
+
+There is a functor $\res{M}{N}\colon\HHor(\dcat{D})(\scol{M},\scol{N})\to\Simp{M}{N}$ defined as
+follows. On some $P\colon\scol{M}\tickar\scol{N}$, the four proarrows are given by the
+restrictions along the collage inclusions $\incnodes{A_j}\colon A_j\to\scol{M}$ and $\incnodes{B_k}\colon
+B_k\to\scol{N}$, namely $X_{j,k}=\comp{i}_{A_j}\odot P\odot\conj{i}_{B_k}$, and the 2-cells are
+given by horizontal composition with the universal $\mu_M$, $\mu_N$.
+
+The following proposition follows directly from definitions.
+
+\begin{proposition}
+    \label{prop:nice_units}
+  Suppose that $\dcat{D}$ has local initial objects and collages. The four 2-cells
+    \begin{equation}
+        \label{nice_unit_condition1}
+      \begin{tikzcd}
+        A \ar[r,tick,"A" domA] \ar[d,"\incnodes{A}"']
+        & A \ar[d,"\incnodes{A}"] \\
+        \scol{M} \ar[r,tick,"\scol{M}"' codA]
+        & \scol{M}
+        \twocellA{\incnodes{A}}
+      \end{tikzcd}
+      \quad
+      \begin{tikzcd}
+        A \ar[r,tick,"M" domA] \ar[d,"\incnodes{A}"']
+        & B \ar[d,"\incnodes{B}"] \\
+        \scol{M} \ar[r,tick,"\scol{M}"' codA]
+        & \scol{M}
+        \twocellA{\mu}
+      \end{tikzcd}
+      \quad
+      \begin{tikzcd}
+        B \ar[r,tick,"0" domA] \ar[d,"\incnodes{B}"']
+        & A \ar[d,"\incnodes{A}"] \\
+        \scol{M} \ar[r,tick,"\scol{M}"' codA]
+        & \scol{M}
+        \twocellA{!}
+      \end{tikzcd}
+      \quad
+    \begin{tikzcd}
+        B \ar[r,tick,"B" domA] \ar[d,"\incnodes{B}"']
+        & B \ar[d,"\incnodes{B}"] \\
+        \scol{M} \ar[r,tick,"\scol{M}"' codA]
+        & \scol{M}
+        \twocellA{\incnodes{B}}
+        \end{tikzcd}
+    \end{equation}
+  induce a morphism $u_M\colon 1_M\to\res{M}{M}(\unit_{\scol{M}})$ in $\Simp{M}{M}$ by unique
+  factorization through cartesian 2-cells. The following are equivalent
+  \begin{enumerate}
+    \item $u_M$ is an isomorphism in $\Simp{M}{M}$.
+    \item each of the four squares in \cref{nice_unit_condition1} is cartesian.
+    \item the four induced 2-cells are isomorphisms:
+    \begin{equation}
+        \label{nice_unit_condition}
+      \eta_{\incnodes{A}}\colon\unit_A\simrightarrow\comp{i}_A\odot\conj{i}_A,\quad
+      \mu\colon M\simrightarrow\comp{i}_A\odot\conj{i}_B,\quad
+      !\colon 0\simrightarrow\comp{i}_B\odot\conj{i}_A,\quad
+        \eta_{\incnodes{B}}\colon\unit_B\simrightarrow\comp{i}_B\odot\conj{i}_B.
+    \end{equation}
+  \end{enumerate}
+\end{proposition}
+
+Note that if $\dcat{D}$ satisfies the equivalent conditions in \cref{prop:nice_units} then, in
+particular, it has normal collages.
+
+\begin{definition}
+    \label{def:extensive}
+  Let $\dcat{D}$ be an equipment. We will say that $\dcat{D}$ has \emph{extensive collages} if it
+  satisfies the following conditions:
+  \begin{enumerate}
+  \item\labelold[condition]{item:extensive_def_1} $\dcat{D}$ has collages and local initial objects,
+  \item\labelold[condition]{item:extensive_def_2} any of the equivalent conditions from
+    \cref{prop:nice_units} are satisfied,
+  \item\labelold[condition]{item:extensive_def_3} for every pair of proarrows $M$ and $N$, the
+    functor $\res{M}{N}\colon\HHor(\dcat{D})(\scol{M},\scol{N})\to\Simp{M}{N}$ is an equivalence of
+    categories.
+  \end{enumerate}
+\end{definition}
+
+Extensive collages are best behaved in the presence of local finite colimits. The following
+proposition provides a condition which is equivalent to \cref{item:extensive_def_3} above in this
+case, but which is often easier to verify. The proof provides an explicit construction of the
+inverse of $\res{M}{N}$ using colimits in the horizontal bicategories.
+
+\begin{proposition}
+    \label{prop:inverse_equiv}
+  Suppose that $\dcat{D}$ is an equipment with collages, that it satisfies \cref{item:extensive_def_2}
+  in \cref{def:extensive}, and that $\dcat{D}$ has local finite colimits (so it also satisfies
+  \cref{item:extensive_def_1}). Then \cref{item:extensive_def_3} is equivalent to the following
+  condition:
+  \begin{enumerate}[label=\arabic*'.,ref=\arabic*',start=3,labelindent=\parindent,leftmargin=*]
+  \item for any proarrow $M\colon A\tickar B$, the following square is a pushout in
+  $\HHor(\dcat{D})(\scol{M},\scol{M})$:
+    \begin{equation}\label{eq:collage_pushout}
+      \begin{tikzcd}[column sep=5.5em,row sep=2.2em]
+       \conj{i}_A\odot\comp{i}_A\odot\conj{i}_B\odot\comp{i}_B \ar[r,"\epsilon_{\incnodes{A}}\odot\conj{i}_B\odot\comp{i}_B"]
+        \ar[d,"\conj{i}_A\odot\comp{i}_A\odot\epsilon_{\incnodes{B}}"']
+        & \conj{i}_B\odot\comp{i}_B \ar[d,"\epsilon_{\incnodes{B}}"] \\
+        \conj{i}_A\odot\comp{i}_A \ar[r,"\epsilon_{\incnodes{A}}"']
+        & \unit_{\scol{M}}\ar[ul,phantom,very near start,"\ulcorner"]
+      \end{tikzcd}
+    \end{equation}
+    \labelold[condition]{item:extensive_def_3_alt}
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Suppose $\dcat{D}$ has local finite colimits and satisfies \cref{item:extensive_def_2}. First
+  assuming \cref{item:extensive_def_3} we will show that \cref{eq:collage_pushout} is a pushout. It
+  suffices that its image under the equivalence $\res{M}{N}$ (\cref{res_functor}) is a pushout, i.e.\
+  each of the four restriction functors,
+  \[\comp{i}_A\odot\textrm{--}\odot\conj{i}_A\colon\HHor(\dcat{D})(\scol{M},\scol{M})\to\HHor(\dcat{D})(A,A),\]
+  as well as $\comp{i}_A\odot\textrm{--}\odot\conj{i}_B$, $\comp{i}_B\odot\textrm{--}\odot\conj{i}_A$,
+  and $\comp{i}_B\odot\textrm{--}\odot\conj{i}_B$, take the diagram
+  \cref{eq:collage_pushout} to a pushout square. This follows easily from
+  \cref{item:extensive_def_2}, in particular the four isomorphisms of \cref{nice_unit_condition}.
+
+  Conversely, assuming \cref{item:extensive_def_3_alt}, we will show that $\res{M}{N}$ is an
+  equivalence of categories for any pair of proarrows $M\colon A_0\tickar A_1$, $N\colon B_0\tickar
+  B_1$. To define the inverse functor, let $X\in\Simp{M}{N}$ be a simplex, and consider the diagram
+  \[
+    \begin{tikzcd}[row sep=1em,column sep=2em]
+      &A_1 \ar[rr,tick,"X_{1,0}"] \ar[ddrr,"X_{1,1}"{pos=.8,inner sep=0ex}]
+      && B_0 \ar[dd,tick,"N"]\ar[rd,tick,"\comp{i}_{B_0}"] \\
+      \scol{M}\ar[ru,tick,"\conj{i}_{A_1}"]\ar[rd,tick,"\conj{i}_{A_0}"']&&&&\scol{N}\\
+      &A_0 \ar[uurr,tick,crossing over,"X_{0,0}"{pos=.2,inner sep=0ex}]
+      \ar[rr,tick,"X_{0,1}"'] \ar[uu,tick,"M"]
+      && B_1\ar[ru,tick,"\comp{i}_{B_1}"']
+    \end{tikzcd}
+  \]
+  which also contains six 2-cells:
+  \begin{gather*}
+  X_{*,k}\colon M\odot X_{1,k}\to X_{0,k},\quad
+  X_{j,*}\colon X_{j,0}\odot N\to X_{j,1},\\
+  \conj{\mu}_M\colon\conj{i}_{A_0}\odot M\to\conj{i}_{A_1},\quad
+  \comp{\mu}_N\colon N\odot\comp{i}_{B_1}\to\comp{i}_{B_0}
+  \end{gather*}
+  where the $\mu$'s are universal 2-cells and $\comp{\mu}$ and $\conj{\mu}$ are as in
+  \cref{sec:adjunction_reps}.
+
+  The inverse to $\res{M}{N}$, which we denote
+  $(X\mapsto\bcol{X})\colon\Simp{M}{N}\to\HHor(\dcat{D})(\scol{M},\scol{N})$, is given by sending the
+  simplex $X$ to the colimit in $\HHor(\dcat{D})(\scol{M},\scol{N})$
+  of the $3\times 3$ square: 
+  \footnote{We suppress the $\odot$ symbol in the objects to reduce the required space.}
+  \begin{equation}
+      \label{eq:simplex_collage}
+    \begin{tikzcd}
+      \conj{i}_{A_0}X_{0,0}\comp{i}_{B_0}
+      & \conj{i}_{A_0}MX_{1,0}\comp{i}_{B_0} \ar[l,"X_{*,0}"'] \ar[r,"\conj{\mu}_M"]
+      & \conj{i}_{A_1}X_{1,0}\comp{i}_{B_0}
+      & P\conj{i}_{B_0}\comp{i}_{B_0} \\
+      \conj{i}_{A_0}X_{0,0}N\comp{i}_{B_1} \ar[u,"\comp{\mu}_N"] \ar[d,"X_{0,*}"']
+      & \conj{i}_{A_0}MX_{1,0}N\comp{i}_{B_1} \ar[u,"\comp{\mu}_N"']
+      \ar[d,"X_{1,*}"] \ar[l,"X_{*,0}"'] \ar[r,"\conj{\mu}_M"]
+      & \conj{i}_{A_1}X_{1,0}N\comp{i}_{B_1} \ar[u,"\comp{\mu}_N"'] \ar[d,"X_{1,*}"]
+      & P\conj{i}_{B_0}N\comp{i}_{B_1} \ar[u,"\comp{\mu}_N"']
+      \ar[d,"\conj{\mu}_N"] \\
+      \conj{i}_{A_0}X_{0,1}\comp{i}_{B_1}
+      & \conj{i}_{A_0}MX_{1,1}\comp{i}_{B_1} \ar[l,"X_{*,1}"] \ar[r,"\conj{\mu}_M"']
+      & \conj{i}_{A_1}X_{1,1}\comp{i}_{B_1}
+      & P\conj{i}_{B_1}\comp{i}_{B_1} \\
+      \conj{i}_{A_0}\comp{i}_{A_0}P
+      & \conj{i}_{A_0}M\comp{i}_{A_1}P \ar[l,"\comp{\mu}_M"]
+      \ar[r,"\conj{\mu}_M"']
+      & \conj{i}_{A_1}\comp{i}_{A_1}P
+      & P
+    \end{tikzcd}
+  \end{equation}
+  Note that this colimit can be formed by first taking the pushout of each row, and then taking the
+  pushout of the resulting span, or by taking column-wise pushouts first. For the time being, ignore
+  the separated right-hand column and bottom row of \cref{eq:simplex_collage}.
+
+  We now show that $\res{M}{N}$ and $X\mapsto\bcol{X}$ are inverse equivalences. Suppose
+  $P\colon\scol{M}\tickar\scol{N}$ is a proarrow and let $X=\res{M}{N}(P)$; we want to show that
+  there is a natural isomorphism $P\cong\bcol{X}$. Performing the substitution
+  $X_{j,k}=\comp{i}_{A_j}P\conj{i}_{B_k}$ and using the isomorphisms from
+  \cref{nice_unit_condition}, e.g.\ $M\iso\comp{i}_{A_0}\conj{i}_{A_1}$, each row (resp.\ each
+  column) can be seen as a composition of some proarrow \dash namely the one in the right-hand column
+  (resp.\ bottom row) \dash with the diagram \cref{eq:collage_pushout}. Since local colimits commute
+  with proarrow composition, the right-hand column (resp.\ bottom row) proarrows are indeed the pushouts. In
+  the same way, one checks that $P$ is the colimit of both the right-hand column and the bottom row.
+
+  In the other direction, if $X\in\Simp{M}{N}$ is any simplex and $\bcol{X}$ is the colimit of the
+  square in \cref{eq:simplex_collage}, we want to show that $\res{M}{N}(\bcol{X})\iso X$. It is
+  straightforward to check that $\comp{i}_{A_j}\odot\bcol{X}\odot\conj{i}_{B_k}\iso X_{j,k}$ by composing the
+  square with $\comp{i}_{A_j}$ on the left and $\conj{i}_{B_k}$ on the right and applying the
+  equations of \cref{nice_unit_condition}. It is moreover easy to see that these isomorphisms form
+  the components of an isomorphism of simplices $\res{M}{N}(\bcol{X})\iso X$. Thus $\res{M}{N}$ is
+  an equivalence of categories.
+\end{proof}
+
+\begin{remark}
+  It is likely possible to characterize equipments with extensive collages (assuming local finite
+  colimts) in terms of an adjunction of double categories. We won't pursue this further here, but
+  for the interested reader we provide a rough sketch as a starting point for further investigation.
+
+  If $\dcat{D}$ is an equipment with local finite colimts, one can define an equipment
+  $\ndcat{S}{imp}(\dcat{D})$ whose vertical category is $\dcat{D}_1$ and whose horizontal 1-cells
+  are simplices. The composition in $\ndcat{S}{imp}(\dcat{D})$ is given by
+  \cref{eq:simplex_composition}. There is a double functor
+  $\unit\colon\dcat{D}\to\ndcat{S}{imp}(\dcat{D})$ sending each object $A\in\dcat{D}$ to the unit
+  proarrow $\unit_A$ and each proarrow $M\colon A\tickar B$ to the unit simplex $1_M$ defined in
+  \cref{eq:unit_simplex}.
+
+  If $\dcat{D}$ has extensive collages, then $\unit$ has a left adjoint $\nfun{Col}$ sending each
+  proarrow $M\in\ndcat{S}{imp}(\dcat{D})$ to its collage $\Col{M}$ and acting on simplices by the
+  pushout \cref{eq:simplex_collage}. Looking at the definition \cref{def:extensive}, it seems that
+  \cref{item:extensive_def_1} is related to the existence of a left adjoint to $\unit$,
+  \cref{item:extensive_def_2} is related to the property that the 2-cell components of the unit of
+  this double-adjunction are cartesian, and \cref{item:extensive_def_3_alt} is related to the property
+  that the right adjoint $\nfun{Col}$ is normal (preserves unit proarrows). Perhaps this observation
+  can be worked into an equivalent charaterization of equipments with extensive collages, but we
+  leave it to the motivated reader to investigate further.
+\end{remark}
+
+\begin{example}
+    \label{Profextensivecollages}
+  The equipment $\dProf$ has extensive collages. Indeed, $\dProf$ has local colimits by
+  \cref{ex:Prof_local_colims} and normal collages by \cref{ex:prof_collages}.
+  Moreover, we will verify that $\dProf$ satisfies \cref{item:extensive_def_3_alt} of
+  \cref{prop:inverse_equiv}.
+
+  If $M\colon\cat{C}\tickar\cat{D}$ is a profunctor, then we need to show that
+  \cref{eq:collage_pushout} is a pushout in the category $\Fun{\op{\scol{M}}\times\scol{M},\Set}$.
+  It suffices to show that it is a pointwise pushout. For any objects $x,y\in\scol{M}$, it is not
+  hard to see that \cref{eq:collage_pushout} becomes one of the following pushout squares in $\Set$:
+  \begin{equation*}
+    \begin{tikzcd}[row sep=small,column sep=small]
+      & {} \ar[r,phantom,"y\in\cat{C}"] & {}
+      & {} \ar[r,phantom,"y\in\cat{D}"] & {} \\
+      {} \ar[d,phantom,"x\in\cat{C}"] &
+      0 \ar[r] \ar[d] \ar[dr,phantom,"\ulcorner"pos=1] & 0 \ar[d]
+      & M(x,y) \ar[r] \ar[d] \ar[dr,phantom,"\ulcorner"pos=1] & M(x,y) \ar[d] \\
+      {} &
+      \cat{C}(x,y) \ar[r] & \cat{C}(x,y)
+      & M(x,y) \ar[r] & M(x,y) \\
+      {} \ar[d,phantom,"x\in\cat{D}"] &
+      0 \ar[r] \ar[d] \ar[dr,phantom,"\ulcorner"pos=.86] & 0 \ar[d]
+      & 0 \ar[r] \ar[d] \ar[dr,phantom,"\ulcorner"pos=1] & \cat{D}(x,y) \ar[d] \\
+      {} &
+      0 \ar[r] & 0
+      & 0 \ar[r] & \cat{D}(x,y)
+    \end{tikzcd}
+  \end{equation*}
+\end{example}
+
+\subsection{Collages as lax (co)limits}
+
+When an equipment $\dcat{D}$ has extensive collages and local finite colimits
+(like $\dProf$), there is another
+universal property involving collages, which can be
+expressed entirely in terms of the horizontal bicategory $\HHor(\dcat{D})$.
+
+\begin{definition}
+  Let $\ccat{B}$ be a bicategory, let $F\colon A\to B$ be a 1-cell in $\ccat{B}$, and let $X$ be an
+  object in $\ccat{B}$. Define a category of \emph{lax cocones from $F$ to $X$}, written
+  $\Cocone{F}{X}$, as follows: an object of $\Cocone{F}{X}$ is a diagram
+  \[
+  \begin{tikzcd}[row sep=tiny]
+    B \ar[dr,"P_B"] & \\
+                    & |[alias=codA]| X \\
+    A \ar[uu,"F"domA] \ar[ur,"P_A"'] &
+    \twocellA[pos=.35]{\pi}
+  \end{tikzcd}
+  \]
+  and a morphism $\alpha\colon(P_A,P_B,\pi)\to(Q_A,Q_B,\chi)$ is a pair of 2-cells $\alpha_A\colon P_A\to
+  Q_A$ and $\alpha_B\colon P_B\to Q_B$ making an evident diagram commute.
+
+  Any cocone $(P_A,P_B,\pi)\in\Cocone{F}{X}$ induces a functor $\ccat{B}(X,Y)\to\Cocone{F}{Y}$ by
+  composition. If this functor is an equivalence of categories, then we say that $X$ is a \emph{lax colimit} of
+  the arrow $F$ (see for example \cite{Kelly:1989a}). Dually,
+  there is a category $\Cone{X}{F}$ of \emph{lax cones from $X$ to $F$}, employed in the definition of \emph{lax limits}
+  of arrows.
+\end{definition}
+
+\begin{proposition}
+    \label{prop:collage_lax_limit}
+  Let $\dcat{D}$ be an equipment with extensive collages and local finite colimits, and let
+  $M\colon A\tickar B$ be a proarrow with collage $\incnodes{A}\colon A\to\scol{M}\from B\cocolon \incnodes{B}$.
+  The triangle on the left exhibits $\scol{M}$ as a lax colimit of the 1-cell
+  $M$ in $\HHor(\dcat{D})$, and the triangle on the right exhibits $\scol{M}$ as a lax limit of $M$.
+  \[
+  \begin{tikzcd}[row sep=tiny]
+    B \ar[dr,tick,"\comp{i}_B"] & \\
+    & |[alias=codA]| \scol{M} \\
+    A \ar[uu,tick,"M"domA] \ar[ur,tick,"\comp{i}_A"'] &
+    \twocellA[pos=.35]{\comp{\mu}}
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}[row sep=tiny]
+    & A \ar[dd,tick,"M"codA] \\
+    |[alias=domA]| \scol{M} \ar[ur,tick,"\conj{i}_A"] \ar[dr,tick,"\conj{i}_B"'] & \\
+    & B
+    \twocellA[pos=.65]{\conj{\mu}}
+  \end{tikzcd}
+  \]
+\end{proposition}
+\begin{proof}
+  The 2-cells $\comp{\mu}$, $\conj{\mu}$ correspond to the cartesian $\mu$ as in
+  \cref{sec:adjunction_reps}. We will show that the triangle on the left is a lax colimit cocone,
+  i.e.\ that composing with $\comp{\mu}$ induces an equivalence of categories
+  $\HHor(\dcat{D})(\scol{M},Y)\to\Cocone{M}{Y}$ for any $Y$.
+  We define the inverse functor to send a cocone $(P_A,P_B,\pi)$ to the proarrow
+  $P\colon\scol{M}\tickar Y$ defined by a pushout in $\HHor(\dcat{D})(\scol{M},Y)$:
+  \begin{equation}
+    \label{eq:cocone_pushout}
+    \begin{tikzcd}
+      \conj{i}_A\odot M\odot P_B \ar[r,"\conj{\mu}\odot P_B"] \ar[d,"\conj{i}_A\odot\pi"']
+      \ar[rd,phantom,"\ulcorner" very near end]
+      & \conj{i}_B\odot P_B \ar[d] \\
+      \conj{i}_A\odot P_A \ar[r] & P
+    \end{tikzcd}
+  \end{equation}
+  Suppose we start with an arbitrary proarrow $Q\colon\scol{M}\tickar Y$, and compose with
+  $\comp{\mu}$ to get the cocone $\pi=\comp{\mu}\odot Q\colon M\odot\comp{i}_B\odot Q\to\comp{i}_A\odot Q$. We can
+  see that the pushout \cref{eq:cocone_pushout} is just \cref{eq:collage_pushout} composed by $Q$ on
+  the right, showing $P\iso Q$. On the other hand, if we start with an arbitrary cocone $\pi$,
+  take the pushout $P$ as in \cref{eq:cocone_pushout}, then compose on the left with 
+  $\comp{\mu}\colon M\odot\comp{i}_B\to\comp{i}_A$, it is easy to check that we get $\pi$ back.
+
+  Thus the pushout \cref{eq:cocone_pushout} does define an inverse
+  functor $\Cocone{M}{Y}\to\HHor(\dcat{D})(\scol{M},Y)$, showing that the triangle on the left is a
+  lax colimit cocone.  The lax limit cone follows by a dual argument.
+\end{proof}
+
+\begin{remark}
+  A converse to \cref{prop:collage_lax_limit} holds: if $\dcat{D}$ has local finite
+  colimits such that the conclusion to \cref{prop:collage_lax_limit} holds for all
+  proarrows $M\colon A\tickar B$ in $\dcat{D}$, then $\dcat{D}$ has extensive collages. We won't
+  need this converse, and so do not prove it. The proof is straightforward, regarding a simplex as a
+  ``lax cocone of lax cones'' (or visa-versa).
+\end{remark}
+
+\begin{remark}
+    \label{proarrowsinoutcollage}
+  For convenience, we will break down the universal property of $\mcol{M}$
+  as the lax limit of $M$. Suppose $\dcat{D}$ has extensive collages.
+
+  Given any $P_A\colon X\tickar A$, $P_B\colon X\tickar B$, and 2-cell
+  $\pi\colon P_A\odot M\to P_B$, there is a proarrow $P\colon X\tickar\mcol{M}$ (which is unique
+  up to isomorphism by the
+  2-dimensional part of the universal property of \cref{prop:collage_lax_limit}) such that
+  $\pi\cong P\odot\conj{\mu}$. Namely cartesian 2-cells exist, by $P_A\cong P\odot\conj{i}_A$, $P_B\cong
+  P\odot\conj{i}_B$, satisfying the equation (where $\mu$ is also cartesian)
+  \begin{equation}\label{1-dim_univ_prop}
+    \begin{tikzcd}
+      X \ar[r,tick,"P_A" domA] \ar[d,equal]
+      & A \ar[r,tick,"M" domB] \ar[d,"\incnodes{A}"]
+      & B \ar[d,"\incnodes{B}"] \\
+      X \ar[r,tick,"P"' codA]
+      & \scol{M} \ar[r,tick,"\scol{M}"' codB]
+      & \scol{M}
+      \twocellalt{A}{\mathrm{cart}}
+      \twocellB{\mu}
+    \end{tikzcd}
+    \quad = \quad
+    \begin{tikzcd}[row sep={}]
+      & |[alias=domA]| A \ar[dr,bend left=15,tick,"M"] & \\[between origins,1.5em]
+      X \ar[ur,bend left=15,tick,"P_A"]
+      \ar[rr,bend right=15,tick,"P_B"' {codA,domB}]
+      \ar[d,equal]
+      && B \ar[d,"\incnodes{B}"] \\[1.8em]
+      X \ar[rr,tick,"P"' codB]
+      && \scol{M}
+      \twocellA{\pi}
+      \twocellalt{B}{\mathrm{cart}}
+    \end{tikzcd}
+  \end{equation}
+  The 2-dimensional part of the universal property says that, given $\alpha_A\colon p_A\to q_A$ and
+  $\alpha_B\colon p_B\to q_B$ such that $\alpha_B\circ p=q\circ\alpha_A$, there is a unique
+  $\alpha\colon P\to Q$ making the evident diagrams commute.
+  
+  The universal property for the lax colimit is dual.
+\end{remark}
+
+\end{document}

@@ -1,0 +1,1094 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{The double category \texorpdfstring{$\Data$}{S}}\label{ThedoublecategoryData}
+
+In this section, we will introduce the notion of a \emph{bimodule} between two schemas. We will see
+that bimodules generalize instances on a schema, as well as \emph{queries}, which are the subject of
+\cref{Queries}. We will show that schemas, schema mappings, and bimodules together form an
+equipment, which we denote $\Data$. For database-style examples of material from this section, see
+\cref{Queries}.
+
+\subsection{Relevant terminology and notation}
+
+Recall that companions and conjoints in $\dProf$ are given by representable profunctors,
+as explained in \cref{ex:prof_double_cat}. Also recall from \cref{def:profunctor_products}
+that a profunctor $M$ whose codomain is an algebraic
+theory $\cat{T}$ is called algebraic if it is product-preserving on the right; it is denoted
+$M\colon\cat{C}\tickxar\cat{T}$. If $\schema{S}$ is a schema, then the functor
+$\inctypes\colon\Type\to\scol{S}$ denotes the inclusion of $\Type$ into the collage (\cref{collageschema}).
+
+\subsection{Bimodules between schemas}
+
+Bimodules admit several equivalent definitions, and it is convenient to be able to switch between
+these definitions as best suits the task at hand. We will begin with the one which we use most often.
+
+\begin{definition}
+    \label{def:bimodule}
+  Let $\schema{R}$ and $\schema{S}$ be database schemas. A \emph{bimodule} $\bimod{M} \colon
+  \schema{R} \tickar \schema{S}$ is a functor
+  $M\colon \op{\scol{R}} \to \sinst{S}$ such that the
+  following diagram commutes:
+  \begin{equation}\label{eqn:bimodule_form2}
+    \begin{tikzcd}
+      \op{\Type} \ar[r,"\op{\inctypes}"] \ar[d,"\op{\inctypes}"']
+      & \op{\scol{S}} \ar[d,"\yoneda"] \\
+      \op{\scol{R}} \ar[r,"M"']
+      & \sinst{S}
+    \end{tikzcd}
+  \end{equation}
+  or succinctly, $M(\tau)=\yoneda(\tau)$ for any $\tau\in\Type$.
+
+  A morphism of $(\schema{R},\schema{S})$-bimodules $\twoCell{\phi}\colon\bimod{M}\to\bimod{N}$ is a natural
+  transformation $\phi\colon M\Rightarrow N$ that restricts to the identity on $\Type$.
+  We denote by $\Bimod{\schema{R}}{\schema{S}}$ the category of $(\schema{R},\schema{S})$-bimodules.
+\end{definition}
+
+\begin{remark}
+    \label{rem:symmetric_version_bimodule}
+  It is possible to give \cref{def:bimodule} in a more symmetric form. A bimodule
+  $\bimod{M}\colon\schema{R}\tickar \schema{S}$ is equivalently a profunctor
+  $\bcol{M}\colon\scol{R}\tickar\scol{S}$ between collages such that:
+  \begin{itemize}[nosep]
+  \item the composite profunctor $\scol{R}\xtickar{\bcol{M}}\scol{S}\xtickar{\conj{\inctypes}}\Type$
+    is algebraic, and
+  \item the composite profunctor $\Type\xtickar{\comp{\inctypes}}\scol{R}\xtickar{\bcol{M}}\scol{S}$
+    is isomorphic to the representable $\comp{\inctypes}\colon\Type\tickar\scol{S}.$
+  \end{itemize}
+
+  A morphism of $(\schema{R},\schema{S})$-bimodules $\twoCell{\phi}\colon\bimod{M}\to\bimod{N}$ is
+  equivalently a profunctor transformation $\twocol{\phi}\colon\bcol{M}\Rightarrow\bcol{N}$ such
+  that $\comp{\inctypes}\odot\twocol{\phi} = \id_{\comp{\inctypes}}$.
+
+  While this formulation of bimodules may be useful for intuition, we will primarily use
+  \cref{def:bimodule} in this paper.
+\end{remark}
+
+\subsection{Adjoints $\Lambda$ and $\Gamma$}
+  \label{lambda_gamma}
+
+Considering a bimodule $\bimod{M}\colon\schema{R}\tickar\schema{S}$ as a functor
+$\op{\scol{R}}\to\sinst{S}$, we can apply the left Kan extension along the Yoneda embedding
+$\op{\scol{R}}\to\sinst{R}$; see \cref{representableinstance}. The result is denoted
+$\Lambda_M\coloneqq\Lan_Y(M)$,
+\begin{equation}\label{lambda_yoneda}
+\begin{tikzcd}
+  \op{\scol{R}}\ar[r,"M"]\ar[d,"\yoneda"']&\sinst{S}\\
+  \sinst{R}\ar[ru,"\Lambda_M"']
+\end{tikzcd}
+\end{equation}
+Since $\sinst{S}$ is cocomplete (\cref{corr:SInst_cocomplete}), we can express this using the Kan
+extension formula (cf.\ \cref{eqn:LambdaNonPointwise})
+\begin{equation}
+    \label{lambdabimods}
+  \begin{aligned}
+    \Lambda_M(I) &= \int^{r\in\scol{R}} \sinst{R}\bigl(\yoneda(r),I\bigr)\cdot M(r) \\
+                 &\iso \int^{r\in\scol{R}}I(r)\cdot M(r)
+  \end{aligned}
+\end{equation}
+where $\cdot$ is the $\Set$-theoretic copower on $\sinst{S}$. Because the Yoneda embedding is fully
+faithful, it follows that this Kan extension really is an extension,
+i.e.\ \cref{lambda_yoneda} commutes. It also follows that $\Lambda_M$ ``preserves types,'' that is,
+that the following diagram commutes:
+\begin{equation}\label{eq:Lambda_preserves_types}
+  \begin{tikzcd}[column sep=0em]
+    & \op{\Type} \ar[dl,"\yoneda"'] \ar[dr,"\yoneda"] & \\
+    \sinst{R} \ar[rr,"\Lambda_M"'] && \sinst{S}
+  \end{tikzcd}
+\end{equation}
+
+A bimodule $\bimod{M}\colon\schema{R}\tickar\schema{S}$ also determines a functor in the other direction,
+\begin{equation}\label{defGamma}
+\begin{tikzcd}[row sep=.02in]
+  \Gamma_M\colon\sinst{S}\ar[r] & \sinst{R} \\
+  \qquad\quad J\ar[r,mapsto] & \sinst{S}(M(\textrm{--}),J).
+\end{tikzcd}
+\end{equation}
+The condition \eqref{eqn:bimodule_form2} on $M$ implies that for any object $\tau\in\Type$,
+\begin{equation}\label{eq:Gamma_preserves_types}
+  (\Gamma_M J)(\tau)=\sinst{S}(M(\tau),J)=\sinst{S}(\yoneda(\tau),J)=J(\tau)
+\end{equation}
+from which it easily follows that $\Gamma_M(J)$ preserves products of types, hence defines an object
+in $\sinst{R}$. We thus say that $\Gamma$ ``preserves
+type-algebras'', in the sense that the following diagram commutes:
+\[
+  \begin{tikzcd}[column sep=0em]
+    \sinst{S} \ar[rr,"\Gamma_M"] \ar[dr,"U"']
+    && \sinst{R} \ar[dl,"U"] \\
+    & \TypeAlg
+  \end{tikzcd}
+\]
+
+\begin{proposition}
+    \label{LambdaGammaadj}
+  For any bimodule $\bimod{M}\colon\schema{R}\tickar\schema{S}$, the functor $\Lambda_M$ is left adjoint to
+  $\Gamma_M$.
+\end{proposition}
+\begin{proof}
+  This is simply a calculation:
+  \begin{align*}
+    \sinst{S}(\Lambda_MI,J)
+    &= \sinst{S}\left( \int^{r\in\scol{R}}I(r)\cdot M(r), J \right) \\
+    &\iso \int_{r\in\scol{R}} \sinst{S}\big(I(r)\cdot M(r), J\big) \\
+    &\iso \int_{r\in\scol{R}} \Set\bigl(I(r), \sinst{S}(M(r),J) \bigr) \\
+    &= \int_{r\in\scol{R}} \Set\bigl(I(r), (\Gamma_M J)(r) \bigr)
+    \iso \sinst{R}(I,\Gamma_MJ).
+  \end{align*}
+  The first isomorphism follows because homs take colimits in their first variable to limits, while
+  the second is the definition of copower.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:lambda_props}
+  We collect here several easy but useful properties of $\Lambda$:
+  \begin{enumerate}[nosep]
+    \item For any schema $\schema{S}$, there is an isomorphism of functors $\Lambda_{\yoneda}\iso\id_{\sinst{S}}$.
+    \item For any bimodule $M\colon\op{\scol{R}}\to\sinst{S}$ and any left adjoint
+      $L\colon\sinst{S}\to\sinst{T}$, there is an isomorphism of functors $\Lambda_{L\circ M}\iso
+      L\circ\Lambda_M$. In particular,
+    \item For any bimodules $\bimod{M}\colon\schema{R}\tickar\schema{S}$ and
+      $\bimod{N}\colon\schema{S}\tickar\schema{T}$, there is an isomorphism of functors
+      $\Lambda_{\Lambda_N\circ M}\iso\Lambda_N\circ\Lambda_M$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Property 1 is simply the fact that $\yoneda$ is dense (see \cref{representableinstance}),
+  while property 2 is the fact that left adjoints preserve colimits, hence preserve pointwise
+  left Kan extensions. Finally, property 3 follows from property 2 using
+  \cref{LambdaGammaadj}.
+\end{proof}
+
+\begin{remark}
+  The $\Lambda_M\dashv\Gamma_M$ adjunction is an instance of the general geometric realization/nerve
+  adjunction $\Set^{\op{\cat{S}}}\leftrightarrows\cat{C}$ induced by a functor
+  $F\colon\cat{S}\to\cat{C}$ into a cocomplete category $\cat{C}$ (see e.g.\ \cite[pp.\
+  244--245]{Leinster:2004a} or \cite{Nlab:nerve-and-realization}). In this case, $F$ is the functor
+  $M\colon\op{\scol{R}}\to\sinst{S}$. The conditions in \cref{def:bimodule} guarantee that the nerve functor lands
+  in the full subcategory $\sinst{R}\subseteq\Fun{\scol{R},\Set}$.
+\end{remark}
+
+\subsection{Equivalent definitions of bimodules}
+  \label{LAdjRAdj}
+
+In \cref{thm:bimod_equivalence} we give five equivalent definitions of bimodules, and we will give a
+few others throughout the section, e.g.\ in
+\cref{componentwisebimodule,prop:semidecomposed_bimodule,cor:another_equivalence}. The ones we
+discuss here are aligned with the analogy presented in \cref{ssec:profunctor_matrix}, by which
+profunctors between categories and linear transformations between vector spaces can be related. The
+only complication here is that all of our structures must deal carefully with the algebraic theory
+$\Type$, as we now make explicit.
+
+Consider the coslice 2-category $\op{\Type}/\CCat$. An object is a pair $(\cat{C},F)$, where
+$\cat{C}\in\CCat$ is a category and $F\colon\op{\Type}\to\cat{C}$ is a functor; a morphism
+$(\cat{C},F)\to(\cat{D},G)$ is a functor $H\colon\cat{C}\to\cat{D}$ such that $H\circ F=G$; and a
+2-cell $H\to H'$, where $H,H'\colon(\cat{C},F)\to(\cat{D},G)$, is a natural transformation
+$\alpha\colon H\Rightarrow H'$ such that $\alpha F=\id_G$.
+
+For any schema $\schema{S}$, both $\sinst{S}$ and $\op{\scol{S}}$ can be considered objects in
+$\op{\Type}/\CCat$ (via $\yoneda$ and $\op{\inctypes}$). Similarly, $\sinst{S}$ can be considered an
+object in the slice 2-category $\CCat/\TypeAlg$, where the functor $\sinst{S}\to\TypeAlg$ simply
+sends an instance $\scol{S}\to\Set$ to its restriction along the inclusion
+$\inctypes\colon\Type\to\scol{S}$.
+
+\begin{theorem}
+    \label{thm:bimod_equivalence}
+  Let $\schema{R}$ and $\schema{S}$ be schemas. The following are equivalent:
+  \begin{enumerate}
+  \item The category $\Bimod{\schema{R}}{\schema{S}}$ of bimodules $\schema{R}\tickar\schema{S}$.
+    \labelold[item]{item:bimod}
+  \item The category $(\op{\Type}/\CCat)(\op{\scol{R}},\sinst{S})$.
+    \labelold[item]{item:bimod_curried}
+  \item The category of profunctors $\scol{R}\tickar\scol{S}$ satisfying the conditions of
+  \cref{rem:symmetric_version_bimodule}.
+  	\labelold[item]{item:remark_version}
+  \item The category $\LAdj_{\Type}(\sinst{R},\sinst{S})$, which we define to be the full
+    subcategory of $(\op{\Type}/\CCat)(\sinst{R},\sinst{S})$ spanned by left adjoint functors.
+    \labelold[item]{item:LAdj}
+  \item The category $\op{\RAdj_{\Type}(\sinst{S},\sinst{R})}$, whose opposite
+  is defined to be the full subcategory of
+    $(\CCat/\TypeAlg)(\sinst{S},\sinst{R})$
+    spanned by right adjoint functors.
+    \labelold[item]{item:RAdj}
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \Cref{item:bimod,item:bimod_curried} are equivalent by \cref{def:bimodule}, and it is easy to
+  check the equivalence between \cref{item:bimod,item:remark_version}.
+
+  For the equivalence of \cref{item:bimod_curried,item:LAdj}, consider the functor
+  \[
+    (\textrm{--}\circ\yoneda) \colon
+      \LAdj_{\Type}(\sinst{R},\sinst{S}) \to (\op{\Type}/\Cat)(\op{\scol{R}},\sinst{S}).
+  \]
+  Its inverse is $\Lambda_{-}$, the left Kan extension along
+  $\yoneda\colon\op{\scol{R}}\to\sinst{R}$, which lands in $\LAdj_{\Type}(\sinst{R},\sinst{S})$ by
+  \cref{eq:Lambda_preserves_types,LambdaGammaadj}. To see that these are inverses, note that by
+  commutative \cref{lambda_yoneda} we have $\Lambda_M\big(\yoneda(r)\big) =  M(r)$. For the other
+  direction, we have by \cref{lem:lambda_props}
+  \begin{equation*}
+    \Lambda_{L\circ\yoneda} \iso L\circ\Lambda_{\yoneda}
+      \iso L\circ\id_{\sinst{S}} = L.
+  \end{equation*}
+
+  Finally, we show that \cref{item:LAdj,item:RAdj} are equivalent. The equivalence
+  $\LAdj(\sinst{R},\sinst{S})\equiv \op{\RAdj(\sinst{S},\sinst{R})}$ is standard, so we only need to
+  show that this equivalence respects the restrictions concerning $\Type$. In one direction, if
+  $L\colon \sinst{R}\to\sinst{S}$ is a left adjoint satisfying \cref{eq:Lambda_preserves_types},
+  then we check that the right adjoint $G$ of $L$ satisfies \cref{eq:Gamma_preserves_types}:
+  \begin{align*}
+    (GJ)(\tau) &\iso \sinst{R}\big(\yoneda(\tau),GJ\big) \\
+               &\iso \sinst{S}\Big(L\big(\yoneda(\tau)\big),J\Big) \\
+               &\iso \sinst{S}\big(\yoneda(\tau),J\big) \\
+               &\iso J(\tau). \\
+    \intertext{Conversely, if $G\colon\sinst{S}\to\sinst{R}$ is a right adjoint satisfying
+    \cref{eq:Gamma_preserves_types}, then}
+    \mathllap{\sinst{S}\Big(L\big(\yoneda(\tau)\big),J\Big)} 
+               &\iso \sinst{R}\big(\yoneda(\tau),RJ\big) \\
+               &\iso (GJ)(\tau) \\
+               &\iso J(\tau) \\
+               &\iso \sinst{S}\big(\yoneda(\tau),J\big),
+  \end{align*}
+  hence by the Yoneda lemma, $L\big(\yoneda(\tau)\big)\iso\yoneda(\tau)$, for any $\tau\in\Type$.
+\end{proof}
+
+\begin{proposition}
+    \label{prop:bimod_colimits}
+  For any schemas $\schema{R}$ and $\schema{S}$, the category $\Bimod{\schema{R}}{\schema{S}}$ has
+  finite colimits.
+\end{proposition}
+\begin{proof}
+  The initial object of $\Bimod{\schema{R}}{\schema{S}}$ is given by the left Kan extension of the
+  Yoneda embedding $\op{\Type}\to\sinst{S}$ along the collage inclusion $\op{\Type}\to
+  \op{\scol{R}}$. Concretely, the initial bimodule $\bimod{0}$ can be described by cases:
+  \[
+    0(r,s) =
+    \begin{cases}
+      \scol{R}(r,s) & \text{if $s$ is a type} \\
+      \emptyset & \text{otherwise.}
+    \end{cases}
+  \]
+  To complete the proof, we need to show that $\Bimod{\schema{R}}{\schema{S}}$ has pushouts. By
+  \cref{thm:bimod_equivalence}, $\Bimod{\schema{R}}{\schema{S}} \equiv
+  (\op{\Type}/\CCat)(\op{\scol{R}},\sinst{S})$, and by \cref{corr:SInst_cocomplete}, $\sinst{S}$ is
+  cocomplete. Let us fix a choice of pushouts in $\sinst{S}$, such that the chosen pushout of the
+  constant span on an instance $I$ is $I$. Then it is easy to check that
+  $\Bimod{\schema{R}}{\schema{S}}$ is closed under the induced chosen pointwise pushouts in
+  $\CCat(\op{\scol{R}},\sinst{S})$, and that these are in fact pushouts in the subcategory
+  $(\op{\Type}/\CCat)(\op{\scol{R}},\sinst{S})$.
+\end{proof}
+
+\subsection{The equipment \texorpdfstring{$\Data$}{Data}}
+  \label{restrictionsofbimodules}
+
+We are now ready to assemble schemas, schema morphisms, and bimodules into a single double category
+$\Data$, which we define in \cref{def:Data}, and which we show to be an equipment in
+\cref{prop:Data_is_equipment}. In order to define the double category structure, we will need the
+easy notion of restriction of bimodules along schema morphisms.
+
+Suppose we have a bimodule $\bimod{N}\colon\schema{R'}\tickar\schema{S'}$, and schema mappings
+$\map{F}\colon\schema{R}\to\schema{R'}$ and $\map{G}\colon\schema{S}\to\schema{S'}$. Thinking of
+$\bimod{N}$ as a functor $N\colon \op{\scol{R}'}\to\sinst{S'}$ as in \cref{def:bimodule}, we can
+form the bottom composite
+\[
+\begin{tikzcd}
+  \op{\scol{R}} \ar[d,"\op{\mcol{F}}"'] \ar[r,dashed,"\subsub{N}{F}{G}"]
+  & \sinst{S} \\
+  \op{(\scol{R}')} \ar[r,"N"']
+  & \sinst{S'} \ar[u,"\Delta_G"']
+\end{tikzcd}
+\]
+and define a bimodule $\bimod{\subsub{N}{F}{G}}\colon\schema{R}\tickar\schema{S}$ so that the square
+commutes. This construction defines a functor
+$\Bimod{F}{G}\colon\Bimod{\schema{R'}}{\schema{S'}}\to\Bimod{\schema{R}}{\schema{S}}$. By computing
+the composite $\Delta_F\circ N\circ\op{\mcol{F}}$ on objects, it easily follows that
+$\big(\subsub{N}{F}{G}(r)\big)(s)=\bcol{N}(\mcol{F}r,\mcol{G}s)$ for any $r\in\scol{R}$ and $s\in\scol{S}$,
+where $\bimod{N}$ is viewed as $\bcol{N}\colon\scol{R'}\tickar\scol{S'}$. This is
+relevant to \cref{compconjData}.
+
+\begin{definition}
+    \label{def:Data}
+  We define the double category $\Data$ as follows: the objects of $\Data$ are schemas, the vertical
+  morphisms are schema mappings, and the horizontal morphisms are bimodules. We define a 2-cell of
+  the form
+  \begin{equation}
+      \label{eqn:2-cell}
+    \begin{tikzcd}
+      \schema{R} \ar[r,tick,"\bimod{M}" domA] \ar[d,"\map{F}"']
+      & \schema{S} \ar[d,"\map{G}"] \\
+      \schema{R}' \ar[r,tick,"\bimod{N}"' codA]
+      & \schema{S}'
+      \twocellA{\twoCell{\theta}}
+    \end{tikzcd}
+  \end{equation}
+  to be a natural transformation $\theta\colon M\to\Delta_G\circ N\circ\op{\mcol{F}}$:
+  \begin{equation*}
+    \begin{tikzcd}
+      \op{\scol{R}} \ar[r,"M" domA] \ar[d,"\op{\mcol{F}}"']
+      & \sinst{S} \\
+      \op{\scol{R'}} \ar[r,"N"' codA]
+      & \sinst{S'}, \ar[u,"\Delta_G"']
+      \twocellA{\theta}
+    \end{tikzcd}
+  \end{equation*}
+  i.e.\ a morphism $\twoCell{\theta}\in\Bimod{\schema{R}}{\schema{S}}(\bimod{M},\bimod{\subsub{N}{F}{G}})$.
+  Equivalently, it is a 2-cell $\twocol{\theta}\colon\bcol{M}\Rightarrow\bcol{N}$ in $\dProf$ with frames
+  $\lframe(\twocol{\theta})=\mcol{F}$ and
+  $\rframe(\twocol{\theta})=\mcol{G}$, and which has identity components on $r\in\Type$.
+
+  Given bimodules $\bimod{M}\colon\schema{R}\tickar\schema{S}$ and
+  $\bimod{N}\colon\schema{S}\tickar\schema{T}$, we define their composite $\bimod{M}\odot\bimod{N}$
+  by
+  \begin{equation}
+      \label{bimodulecomposition}
+    M\odot N\coloneqq \Lambda_N\circ M\colon\op{\scol{R}}\to\sinst{S}\to\sinst{T}.
+  \end{equation}
+  where $\Lambda_N$ is as defined in \cref{lambdabimods}.
+  The unit bimodule $\unit_{\schema{R}}\colon\schema{R}\tickar\schema{R}$ for any schema
+  $\schema{R}$ is given by the Yoneda embedding $\yoneda\colon\op{\scol{R}}\to\sinst{R}$, since
+  $\Lambda_M\circ\yoneda\cong M$ by \cref{lambda_yoneda}. It corresponds to the unit in $\dProf$,
+  $\twocol{\unit_{\schema{R}}}\coloneqq\unit_{\scol{R}}:\scol{R}\tickar\scol{R}$.
+
+  The horizontal composition of 2-cells
+  \begin{equation}
+      \label{2cellcomp}
+    \begin{tikzcd}
+      \schema{R} \ar[r,tick,"\bimod{M}" domA] \ar[d,"\map{F}"']
+      & \schema{S} \ar[r,tick,"\bimod{N}" domB] \ar[d,"\map{G}"]
+      & \schema{T} \ar[d,"\map{H}"] \\
+      \schema{R}' \ar[r,tick,"\bimod{M}'"' codA]
+      & \schema{S}' \ar[r,tick,"\bimod{N}'"' codB]
+      & \schema{T}'
+      \twocellA{\twoCell{\theta}}
+      \twocellB{\twoCell{\phi}}
+    \end{tikzcd}
+  \end{equation}
+  is defined by the composition
+  \[
+    \begin{tikzcd}[column sep=0]
+      \op{\scol{R}} \ar[rr,"M" domA] \ar[d,"\op{\mcol{F}}"']
+      &[2.6em]&[-1.2em] |[alias=domB]| \sinst{S} \ar[dr,"\Sigma_G" pos=.6] \ar[rr,"\Lambda_N" domC]
+      &[-1.2em]&[2.6em] \sinst{T} \\
+      \op{\scol{R'}} \ar[r,"M'"' codA]
+      & \sinst{S'} \ar[ur,"\Delta_G" pos=.4] \ar[rr,equal,""codB]
+      && \sinst{S'} \ar[r,"\Lambda_{N'}"' codC]
+      & \sinst{T'} \ar[u,"\Delta_H"']
+      \twocellA{\theta}
+      \twocellB[pos=.6]{}
+      \twocellC{\Lambda_{\phi}}
+    \end{tikzcd}
+  \]
+  where the middle triangle is the counit of the $\Sigma_G\dashv\Delta_G$ adjunction. Vertical
+  composition of 2-cells works in the evident way.
+\end{definition}
+
+The data above satisfy the axioms of a double category as in \cref{def:double_cat}, with vertical
+category $\Data_0=\Schema$ and horizontal
+$\HHor(\Data)(\schema{R},\schema{S})=\Bimod{\schema{R}}{\schema{S}}$.
+
+\begin{proposition}
+    \label{prop:Data_is_equipment}
+  The double category $\Data$ is an equipment.
+\end{proposition}
+\begin{proof}
+  It is clear from the definition of 2-cells in $\Data$ that given a niche
+\begin{equation*}
+    \begin{tikzcd}
+      \schema{R} \ar[d,"\map{F}"'] & \schema{S} \ar[d,"\map{G}"] \\
+      \schema{R'} \ar[r,tick,"\bimod{N}"'] & \schema{S'}
+    \end{tikzcd}
+\end{equation*}
+  there is a cartesian filler with the bimodule $\bimod{\subsub{N}{F}{G}}$ from
+  \cref{restrictionsofbimodules} on top.
+\end{proof}
+
+\begin{remark}\label{compconjData}
+We deduce that the companion and conjoint of a schema mapping $\map{F}\colon\schema{R}\to\schema{S}$
+are the bimodules given by the following formulas:
+\begin{equation}\label{eqn:compconj}
+\begin{alignedat}{2}
+\comp{F}&=\yoneda\circ\op{\scol{F}}\;&&:\;\op{\scol{R}}\to\op{\scol{S}}\to\sinst{S}\\
+\conj{F}&=\Delta_F\circ \yoneda&&:\;\op{\scol{S}}\to\sinst{S}\to\sinst{R}
+\end{alignedat}
+\end{equation}
+These bimodules turn out to be equivalent, via \cref{thm:bimod_equivalence}, to the companion and
+conjoint of the induced $\mcol{F}\colon\scol{R}\to\scol{S}$ in the equipment $\dProf$ \cref{repprofs}.
+Moreover, due to \cref{rmk:SInst_colims}, $\comp{F}\odot N\odot\conj{G}$ in $\Data$
+coincides with $\hat{\tilde{F}}\odot\bcol{N}\odot\check{\tilde{G}}$ in $\dProf$,
+even though the horizontal compositions differ. This will be put into a
+larger context in \cref{rem:collage_double_functor}.
+\end{remark}
+
+Recall from \cref{defGamma} the definition of $\Gamma$, which is right adjoint to $\Lambda$ by \cref{LambdaGammaadj}.
+
+\begin{proposition}
+    \label{Dataisclosed}
+  The equipment $\Data$ is right closed, with $\bimod{N}\rhd\bimod{P}\coloneqq \Gamma_N\circ P$.
+\end{proposition}
+\begin{proof}
+  Let $\bimod{M}\colon\schema{R}\tickar\schema{S}$, $\bimod{N}\colon\schema{S}\tickar\schema{T}$ and
+  $\bimod{P}\colon\schema{R}\tickar\schema{T}$. By \cref{closedequipment}, it is enough to establish
+  a natural bijection $\Bimod{\schema{R}}{\schema{T}}(\bimod{M}\odot\bimod{N},\bimod{P})\iso
+  \Bimod{\schema{R}}{\schema{S}}(\bimod{M},\bimod{N}\rhd\bimod{P})$. This follows directly from the
+  $\Lambda_N\dashv\Gamma_N$ adjunction:
+  \begin{align*}
+    \Bimod{\schema{R}}{\schema{T}}(\bimod{M}\odot\bimod{N},\bimod{P})
+    &= \sinst{T}^{\op{\scol{R}}}(\Lambda_N\circ M,P) \\
+    &\iso \sinst{S}^{\op{\scol{R}}}(M,\Gamma_N\circ P) \\
+    &= \Bimod{\schema{R}}{\schema{S}}(\bimod{M},\bimod{N}\rhd\bimod{P}),
+  \end{align*}
+  completing the proof.
+\end{proof}
+
+In the following, $\LAdj_{\Type}\subseteq\op{\Type}/\CCat$ and
+$\RAdj_{\Type}\subseteq\CCat/\TypeAlg$
+are the obvious sub-2-categories of the (co)slices described in \cref{LAdjRAdj}.
+
+\begin{proposition}
+    \label{lambdaofcomposites}
+  There is a commutative diagram of pseudofunctors and bicategories, each of which is a local
+  equivalence:
+  \[
+    \begin{tikzcd}[column sep=large, row sep=0pt]
+      & \LAdj_{\Type} \ar[dd,"\simeq"] \\
+      \HHor(\Data) \ar[ru,"\Lambda_-"] \ar[rd,"\Gamma_-"'] & \\
+      & \op{\RAdj_{\Type}}
+    \end{tikzcd}
+  \]
+\end{proposition}
+\begin{proof}
+  On objects, $\Lambda_{\textrm{--}}$ maps a schema
+  $\schema{S}$ to the functor $\yoneda\colon\op{\Type}\to\sinst{S}$; on bimodules and 2-cells,
+  it is was described in \cref{thm:bimod_equivalence}.
+  Then for any bimodules
+  $\bimod{M}\colon\schema{R}\tickar\schema{S}$ and $\bimod{N}\colon\schema{S}\tickar\schema{T}$, we have
+  $\Lambda_{M\odot N} \coloneq \Lambda_{\Lambda_N\circ M} \iso \Lambda_N\circ\Lambda_M$ and
+  $\Lambda_{\unit_{\schema{S}}} \coloneq \Lambda_{\yoneda} \iso \id_{\sinst{S}}$ by
+  \cref{lem:lambda_props}.
+
+  By checking that the coherence axioms are satisfied,
+  this establishes that $\Lambda_-$ is a pseudofunctor. The result follows easily from there.
+\end{proof}
+
+The following lemma establishes a certain relationship
+between $\Lambda,\Gamma$ and the data migration functors of \cref{ssec:DataMigrationFunctors}.
+Recall that every schema mapping $\map{F}\colon\schema{S}\to\schema{T}$ induces a triple adjunction
+as on the left below, and that every bimodule $\bimod{M}\colon\schema{S}\tickar\schema{T}$ induces
+an adjunction as on the right:
+\begin{equation*}
+  \begin{tikzcd}
+    \sinst{T}\ar[rr,"{\Delta_F}"description] &&
+    \sinst{S}\ar[ll,bend left=21,"{\Pi_F}","{\bot}"']
+    \ar[ll,bend right=21,"{\Sigma_F}"',"{\bot}"]
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+    \sinst{T} \ar[r,shift right=1.5,"\Gamma_M"'] \ar[r,phantom,"\scriptstyle\bot"]
+    & \sinst{S} \ar[l,shift right=1.5,"\Lambda_M"']
+  \end{tikzcd}
+\end{equation*}
+Recall also that every schema mapping $\map{F}\colon\schema{S}\to\schema{T}$ induces a pair of
+bimodules $\comp{F}\colon\schema{S}\tickar\schema{T}$ and
+$\conj{F}\colon\schema{T}\tickar\schema{S}$.
+
+\begin{lemma}\label{lambdaofcompanionconjoint}
+For any schema mapping $\map{F}$, we have the following isomorphisms and adjunctions:
+\[
+(\Sigma_F\cong\Lambda_{\comp{F}})
+\;\dashv\;
+(\Delta_F\cong\Lambda_{\conj{F}}\cong\Gamma_{\comp{F}})
+\;\dashv\;
+(\Pi_F\cong\Gamma_{\conj{F}})
+\]
+\end{lemma}
+\begin{proof}
+The adjunctions are given in \cref{Sigmadef,Pidef}, so we provide the isomorphisms.
+The companion and conjoint of schema mappings are given in \cref{eqn:compconj}.
+
+For $\map{F}\colon\schema{S}\to\schema{T}$ and an instance
+$\inst{I}\in\sinst{S}$, we have an isomorphism
+\[
+\Lambda_{\comp{F}}(I) = \int^{s\in\scol{S}}I(s)\cdot\comp{F}(s)\cong
+\int^{s\in\scol{S}}I(s)\cdot\scol{T}(\mcol{F}s,-)\cong\Sigma_F(I)
+\]
+by \cref{lambdabimods}, \cref{compconjData} and \cref{formulaSigma}. For any $s\in\scol{S}$ we also have an isomorphism
+\[
+\Gamma_{\conj{F}}I(s) = \sinst{S}(\conj{F}(s),I)\cong\sinst{S}(\Delta_F(\yoneda s),I)\cong\Pi_FI(s)\]
+by \cref{defGamma,compconjData,Pidef}. The remaining isomorphisms (for $\Delta$) follow
+by \cref{LambdaGammaadj}.
+\end{proof}
+
+\subsection{Decomposing bimodules}
+  \label{decomposing_bimodules}
+
+Let $\bimod{M}\colon\schema{R}\tickar\schema{S}$ be a bimodule. Since $\dProf$ has extensive
+collages by \cref{Profextensivecollages}, the respective profunctor
+$\bcol{M}\colon\scol{R}\tickar\scol{S}$ determines an $(\satts{R},\satts{S})$-simplex in the sense
+of \cref{def:simplices}: four profunctors
+$M_{\tn{ee}}\colon\snodes{R}\tickar\snodes{S}$, $M_{\tn{et}}\colon\snodes{R}\tickar\Type$,
+$M_{\tn{te}}\colon\Type\tickar\snodes{S}$, and $M_{\tn{tt}}\colon\Type\tickar\Type$, obtained via
+the restriction of $M$ along the obvious inclusions, together with four 2-cells $M_{\tn{e}*}$,
+$M_{\tn{t}*}$, $M_{*\tn{e}}$, and $M_{*\tn{t}}$.
+
+The conditions of \cref{rem:symmetric_version_bimodule} force $M_{\tn{te}}$ to be the initial
+profunctor (i.e.\ the constant functor $\op{\Type}\times\snodes{S}\to\Set$ with value the empty
+set), $M_{\tn{tt}}$ to be the unit profunctor (i.e.\ the hom functor $\op{\Type}\times\Type\to\Set$)
+and $M_{\tn{et}}$ to be algebraic. Because $M_{\tn{te}}$ is initial, and because tensor product of
+profunctors preserves colimits, the 2-cells $M_{\tn{t}*}$ and $M_{*\tn{e}}$ are unique, and hence
+don't need to be specified. Thus we have proven the following proposition, in which we let
+$\bnodes{M}\coloneqq M_{\tn{ee}}$, $\bterms{M}\coloneqq M_{\tn{et}}$,
+$\batts{M}\coloneqq M_{\tn{e}*}$, and $\bret{M}\coloneqq M_{*\tn{t}}$.%
+\footnote{
+  The mnemonic for $\bret{M}$ comes from its role as "return clause" in queries; see
+  \cref{sec:query_bimodules}.
+}
+
+\begin{proposition}
+    \label{componentwisebimodule}
+  A \emph{bimodule} $\bimod{M}\colon\schema{R}\tickar\schema{S}$ is equivalent to a tuple
+  $(\bnodes{M},\bterms{M},\batts{M},\bret{M})$, where $\bnodes{M}\colon\snodes{R}\tickar\snodes{S}$
+  is a profunctor, $\bterms{M}\colon\snodes{R}\tickxar\Type$ is an algebraic profunctor, and
+  $\batts{M}$ and $\bret{M}$ are profunctor morphisms
+  \begin{equation}\label{pic_componentwisebimodule}
+    \begin{tikzcd}[row sep=2ex,baseline=(B.base)]
+      & |[alias=domA]| \snodes{S} \ar[dr,bend left=25,tickx,"\satts{S}"] & \\
+      |[alias=B]| \snodes{R} \ar[ur,bend left=25,tick,"\bnodes{M}"]
+      \ar[rr,tickx,"\bterms{M}"'{codA,codB}]
+      \ar[rr,tickx,bend right=60,looseness=.9,"\satts{R}"' domB]
+      && \Type
+      \twocellA{\batts{M}}
+      \twocellalt[pos=.4]{B}{\Uparrow\bret{M}}
+    \end{tikzcd}
+  \end{equation}
+\end{proposition}
+
+\begin{example}
+    \label{ex:unit_comp_conj_bimod}
+  For any schema $\schema{R}$, the unit bimodule $\unit_{\schema{R}}:\schema{R}\tickar\schema{R}$ is
+  given by
+  \begin{equation}\label{unitdecomposition}
+    \begin{tikzcd}[row sep=1.5ex,column sep=3ex,baseline=(B.base)]
+    & |[alias=domA]| \snodes{R} \ar[dr,bend left=20,tickx,"\satts{R}"] & \\
+    |[alias=B]| \snodes{R} \ar[ur,bend left=20,tick,"\snodes{R}"]
+    \ar[rr,tickx,"\satts{R}"'{codA,codB}]
+    \ar[rr,tickx,bend right=60,looseness=.9,"\satts{R}"' domB]
+    && \Type
+    \twocellalt[pos=.6]{A}{\id}
+    \twocellalt[pos=.4]{B}{\id}
+    \end{tikzcd}
+  \end{equation}
+  and the companion/conjoint of a schema mapping
+  $\map{F}=(\snodes{F},\satts{F})\colon\schema{R}\to\schema{S}$ decompose as
+  \[
+    \begin{tikzcd}[row sep=2ex]
+      & |[alias=domA]| \snodes{S} \ar[dr,bend left=25,tickx,"\satts{S}"] & \\
+      \snodes{R} \ar[ur,bend left=25,tick,"\snodes{\comp{F}}"]
+      \ar[rr,bend left=6,tickx,"\snodes{\comp{F}}\odot\satts{S}"'{codA,codB}]
+      \ar[rr,tickx,bend right=60,looseness=.9,"\satts{R}"' domB]
+      && \Type
+      \twocellA{\id}
+      \twocellalt[pos=.4]{B}{\Uparrow\comp{\satts{F}}}
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}[row sep=2ex]
+      & |[alias=domA]| \snodes{R} \ar[dr,bend left=25,tickx,"\satts{R}"] & \\
+      \snodes{S} \ar[ur,bend left=25,tick,"\snodes{\conj{F}}"]
+      \ar[rr,tickx,"\satts{S}"'{codA,codB}]
+      \ar[rr,tickx,bend right=60,looseness=.9,"\satts{S}"' domB]
+      && \Type
+      \twocellA{\conj{\satts{F}}}
+      \twocellalt[pos=.4]{B}{\Uparrow\id}
+    \end{tikzcd}
+  \]
+  where 2-cells $\comp{\satts{F}}$, $\conj{\satts{F}}$ are as in \cref{sec:adjunction_reps} for
+  $\dProf$. This is `component-wise' \cref{compconjData}.
+\end{example}
+
+The equivalence $\res{F}{G}$ (\cref{res_functor}) for the extensive collages equipment $\dProf$,
+which on objects resulted in \cref{componentwisebimodule}, also gives an equivalent expression of a
+2-cell $\twoCell{\theta}$ in $\Data$, viewed as $M\to\widehat{\tilde{F}}\odot N\odot\widecheck{\tilde{G}}$
+inside $\HHor(\dProf)(\scol{S},\scol{R})$ (see \cref{compconjData}).
+
+\begin{proposition}
+    \label{decomposed_2cell}
+  A 2-cell $\twoCell{\theta}$ in $\Data$ \eqref{eqn:2-cell} is equivalently a pair of profunctor
+  morphisms
+  \begin{equation*}
+    \begin{tikzcd}
+      \snodes{R} \ar[r,tick,"\bnodes{M}" domA] \ar[d,"\mnodes{F}"']
+      & \snodes{S} \ar[d,"\mnodes{G}"] \\
+      \snodes{R}' \ar[r,tick,"\bnodes{M'}"' codA]
+      & \snodes{S}'
+      \twocellA{\twonodes{\theta}}
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}
+      \snodes{R} \ar[r,tickx,"\bterms{M}" domA] \ar[d,"\mnodes{F}"']
+      & \Type \ar[d,equal] \\
+      \snodes{R}' \ar[r,tickx,"\bterms{M'}"' codA]
+      & \Type
+      \twocellA{\twoterms{\theta}}
+    \end{tikzcd}
+  \end{equation*}
+  satisfying the equations
+  \begin{equation}\label{2cellaxioms}
+  \begin{aligned}
+    \begin{tikzcd}[row sep=1cm,ampersand replacement=\&]
+      \snodes{R} \ar[r,tick,"\bnodes{M}" domA] \ar[d,"\mnodes{F}"']
+      \& \snodes{S} \ar[r,tickx,"\satts{S}" domB] \ar[d,"\mnodes{G}" description]
+      \& \Type \ar[d,equal] \\
+      \snodes{R}' \ar[r,tick,"\bnodes{M'}" codA] \ar[rr,bend right=35,tickx,"\bterms{M'}"' codC]
+      \& |[alias=domC]| \snodes{S}' \ar[r,tickx,"\satts{S}'" codB]
+      \& \Type
+      \twocellA{\twonodes{\theta}}
+      \twocellB{\matts{G}}
+      \twocellC[pos=.6]{\batts{M'}}
+    \end{tikzcd} \quad &= \quad
+    \begin{tikzcd}[row sep={},baseline=-9pt,ampersand replacement=\&]
+      \& |[alias=domA]| \snodes{S} \ar[dr,bend left=15,tickx,"\satts{S}"] \& \\[between origins,1.5em]
+      \snodes{R} \ar[ur,bend left=15,tick,"\bnodes{M}"]
+      \ar[rr,bend right=10,tickx,"\bterms{M}"' {codA,domB}]
+      \ar[d,"\mnodes{F}"']
+      \&\& \Type \ar[d,equal] \\[1.8em]
+      |[alias=B]| \snodes{R}' \ar[rr,tickx,"\bterms{M'}"' codB]
+      \&\& \Type
+      \twocellA{\batts{M}}
+      \twocellB{\twoterms{\theta}}
+    \end{tikzcd}
+    \\
+    \begin{tikzcd}[ampersand replacement=\&]
+      \snodes{R} \ar[r,bend left=45,tickx,"\satts{R}" domA] \ar[r,tickx,"\bterms{M}"'{codA,domB}]
+      \ar[d,"\mnodes{F}"']
+      \& \Type \ar[d,equal] \\
+      \snodes{R}' \ar[r,tickx,"\bterms{M'}"' codB]
+      \& \Type
+      \twocellA{\bret{M}}
+      \twocellB{\twoterms{\theta}}
+    \end{tikzcd}
+    \quad &= \quad
+    \begin{tikzcd}[ampersand replacement=\&]
+      \snodes{R} \ar[r,tickx,"\satts{R}" domA] \ar[d,"\mnodes{F}"']
+      \& \Type \ar[d,equal] \\
+      \snodes{R}' \ar[r,tickx,"\satts{R}'"{codA,domB}]
+      \ar[r,bend right=45,tickx,"\bterms{M'}"' codB]
+      \& \Type
+      \twocellA{\matts{F}}
+      \twocellB{\bret{M'}}
+    \end{tikzcd}
+  \end{aligned}
+  \end{equation}
+\end{proposition}
+
+\begin{corollary}
+    \label{componentwisecartesian}
+  A 2-cell $\twoCell{\theta}$ in $\Data$ is cartesian if and only if the 2-cells $\twonodes{\theta}$
+  and $\twoterms{\theta}$ from \cref{decomposed_2cell} are cartesian in $\dProf$.
+\end{corollary}
+
+Because it will be convenient later, we now present yet another equivalent representation of
+bimodules, which is in some sense intermediate between \cref{def:bimodule} and the completely decomposed
+representation of \cref{componentwisebimodule}. Recall from \cref{ex:underlying_typealg}
+that for any $\schema{S}$-instance $\inst{I}$, the underlying $\Type$-algebra is given by
+$\iterms{I}=\Delta_{!_S}(\inst{I})$, where $!_S\colon\emptyset\to\schema{S}$ is the unique map.
+
+\begin{proposition}
+    \label{prop:semidecomposed_bimodule}
+  A \emph{bimodule} $\bimod{M}\colon \schema{R}\tickar\schema{S}$ is equivalent to a functor
+  $\bint{M}\colon \op{\snodes{R}}\to\sinst{S}$ together with a natural transformation
+  \[
+    \begin{tikzcd}[row sep=0em]
+      \op{\snodes{R}} \ar[rr,bend left=20,"\satts{R}" domA] \ar[dr,bend right=15,"\bint{M}"'] && \TypeAlg \\
+      & |[alias=codA]| \sinst{S} \ar[ur,bend right=15,"\Delta_{!_S}"'] &
+      \twocellA{\bret{M}}
+    \end{tikzcd}
+  \]
+\end{proposition}
+\begin{proof}
+The functor $\op{M}\colon\scol{R}\to\op{\sinst{S}}$, opposite to the one given in \cref{def:bimodule},
+can equivalently be defined \dash using the universal property \cref{univpropcollages} of collages in
+$\dProf$ \dash as a functor $\op{\bint{M}}\colon\snodes{R}\to\op{\sinst{S}}$, along with a natural
+transformation
+   \[
+    \begin{tikzcd}[column sep=.6in]
+      \snodes{R} \ar[r,tick,"\satts{R}" domA] \ar[d,"\op{\bint{M}}"']
+      & \Type \ar[d,"\op{\yoneda}"] \\
+      \op{\sinst{S}} \ar[r,tick,"\op{\sinst{S}}"' codA] & \op{\sinst{S}}.
+      \twocellA{\bret{M}}
+    \end{tikzcd}
+  \]
+since by definition, types are mapped to representables.
+This natural family of functions $\satts{R}(r,\tau)\to\sinst{S}\left(\yoneda(\tau),\bint{M}(r)\right)$
+equivalently define $\bret{M}$ as a natural transformation $\satts{R}\Rightarrow \Delta_{!_S}\circ\bint{M}$
+by Yoneda: $\sinst{S}\big(\yoneda(\tau),\bint{M}(r)\big)\iso\bint{M}(r)(\tau)$.
+\end{proof}
+
+\subsection{Instances in terms of bimodules}
+  \label{bimodinstance}
+
+The category of instances on a schema $\schema{S}$ can be viewed entirely in terms of bimodules.
+Indeed, if $\schema{U}=(\singleton,\kappa)$ is the unit schema from \cref{ex:schema_constants}, then
+we have an isomorphism of categories \[\HHor(\Data)(\schema{U},\schema{S})\iso\sinst{S}.\] This
+follows by comparing their decomposed forms \dash see
+\cref{decomposing_instances,componentwisebimodule,decomposed_2cell} \dash and using the fact that
+$\kappa\colon\singleton\tickar\Type$ is the initial $\Type$-algebra.
+
+It also follows that $\Lambda_N(\textrm{--})$ is simply given by bimodule composition. Indeed, by
+\cref{bimodulecomposition}, for any bimodule $\bimod{N}\colon\schema{S}\tickar\schema{T}$ and
+$\schema{S}$-instance $\inst{J}$, considered as a $(\schema{U},\schema{S})$-bimodule, one has
+\begin{equation}
+   \label{Lambda_applied_dot}
+  \Lambda_N(\inst{J}) \iso \inst{J}\odot\bimod{N}.
+\end{equation}
+Similarly, for any $\schema{T}$-instance $I$,
+\begin{equation*}
+  \Gamma_N(\inst{I}) \iso \bimod{N}\rhd\inst{I}.
+\end{equation*}
+
+\subsection{Data migration functors in terms of bimodules}\label{datamigrationinData}
+  We can also recover the fundamental data migration functors from the structure of $\Data$, using
+  \cref{lambdaofcompanionconjoint,Lambda_applied_dot}. That is, if we consider instances as bimodules
+$\inst{I}\colon\schema{U}\tickar\schema{R}$ and $\inst{J}\colon\schema{U}\tickar\schema{S}$, then
+composing and exponentiating them with companions and conjoints of $\map{F}\colon\schema{R}\to\schema{S}$
+is equivalent to applying $\Sigma,\Delta,\Pi$:
+\[
+\Sigma_F(I)\cong\inst{I}\odot\comp{\map{F}},\qquad
+\Delta_F(J)\cong\inst{J}\odot\conj{\map{F}}\cong\comp{\map{F}}\rhd\inst{J},\qquad
+\Pi_F(I)\cong\conj{\map{F}}\rhd\inst{I}
+\]
+
+\subsection{Collages in $\Data$}\label{CollagesinData}
+  We now consider collages (see \cref{def:collage}) in the proarrow equipment $\Data$.
+  Using \cref{componentwisebimodule} and the fact that $\dProf$ has extensive collages
+  (\cref{Profextensivecollages}), we can fully express a collage in $\Data$ in terms of profunctor
+  collages.
+
+  Let $\bimod{M}=(\bnodes{M},\bterms{M},\batts{M},\bret{M})\colon\schema{R}\tickar\schema{S}$ be a
+  bimodule as in \cref{pic_componentwisebimodule}. Its collage will be a schema $\Col{M}$,
+  together with two schema mappings $\schema{R}\to\Col{M}\from\schema{S}$ and a universal 2-cell
+  $\twoCell{\mu}\colon\bimod{M}\Rightarrow\unit_{\Col{M}}$ in $\Data$. We begin by describing $\Col{M}$.
+
+\subsection{The schema of a bimodule collage}\label{bimodulecollage}
+  The entity category of the collage $\Col{M}$ is the collage of the profunctor
+  $\bnodes{M}\colon\snodes{R}\tickar\snodes{S}$
+  \[\Colnodes{M}\coloneqq\scol{\bnodes{M}},\]
+  and the observables profunctor
+  $\Colatts{M}\colon\scol{\bnodes{M}}\tickxar\Type$ is the one uniquely corresponding, via
+  the universal property of the lax colimit $\scol{\bnodes{M}}$ (dual of
+  \cref{proarrowsinoutcollage}), to the cocone
+\begin{equation*}
+\begin{tikzcd}[row sep=.15in,column sep=.7in]
+    \snodes{S} \ar[dr,tickx,"\satts{S}"] & \\
+    & |[alias=codA]| \Type \\
+    \snodes{R}\ar[uu,tick,"\bnodes{M}"domA] \ar[ur,tickx,"\bterms{M}"'] &
+    \twocellA[pos=.35]{\batts{M}}
+  \end{tikzcd}
+\end{equation*}
+In simple words, the functor $\Colatts{M}\colon\op{\scol{\bnodes{M}}}\times\Type\to\Set$
+is given by $\bterms{M}$ on the $\snodes{R}$-side of $\scol{\bnodes{M}}$,
+by $\satts{S}$ on the $\snodes{S}$-side of $\scol{\bnodes{M}}$, and by $\batts{M}$ on the morphisms in between.
+The profunctor $\Colatts{M}$ is algebraic, because $\bterms{M}$ and $\satts{S}$ are.
+
+\subsection{The schema mappings of a bimodule collage}\label{i_Ri_Sconstruction}
+We now define the collage inclusions
+$\map{i_{\schema{R}}}\colon\schema{R}\to\Col{M}\from\schema{S}\cocolon\map{i_{\schema{S}}}.$ They are
+schema mappings as in \cref{sch_mapping}, thus each consists of a functor between entity
+categories and a 2-cell in $\dProf$. The functors between entity categories are the collage inclusions
+from $\dProf$ (see \cref{ex:prof_collages}):
+\[
+\mnodes{(i_\schema{R})}\coloneqq i_{\snodes{R}}\colon\snodes{R}\to\scol{\bnodes{M}}
+\qquad\tn{and}\qquad
+\mnodes{(i_\schema{S})}\coloneqq i_{\snodes{S}}\colon\snodes{S}\to\scol{\bnodes{M}}.
+\]
+The 2-cells $\matts{(i_\schema{R})}$ and $\matts{(i_\schema{S})}$ in $\dProf$ are defined respectively as follows:
+\begin{equation}\label{i_R&i_S}
+\begin{tikzcd}[column sep=.6in,row sep=.4in]
+\snodes{R} \ar[r,bend left=40,tickx,"\satts{R}" domA]
+\ar[r,tickx,"\bterms{M}"'{codA,domB}]
+\ar[d,"i_{\snodes{R}}"']
+& \Type \ar[d,equal] \\
+\scol{\bnodes{M}} \ar[r,tickx,"\Colatts{M}"' codB]
+& \Type \twocellA{\bret{M}}
+\twocellB{\tn{cart}}
+\end{tikzcd}\qquad\textrm{ and }\qquad
+\begin{tikzcd}[column sep=.6in,row sep=.4in]
+\snodes{S} \ar[r,tickx,"\satts{S}" domA] \ar[d,"i_{\snodes{S}}"']
+& \Type \ar[d,equal] \\
+\scol{\bnodes{M}} \ar[r,tickx,"\Colatts{M}"' codA] & \Type
+\twocellA{\tn{cart}}
+\end{tikzcd}
+\end{equation}
+The fact that the indicated 2-cells are cartesian follows by definition of $\Col{M}$ as a
+lax colimit; see \cref{prop:collage_lax_limit}.
+
+\subsection{The 2-cell of a bimodule collage}\label{mu_construction}
+We now define the 2-cell $\twoCell{\mu}$ in $\Data$
+\begin{equation}\label{Datamu}
+\begin{tikzcd}[column sep=.6in,row sep=.4in]
+\schema{R} \ar[r,tick,"\bimod{M}" domA] \ar[d,"\map{i_\schema{R}}"'] &
+\schema{S} \ar[d,"\map{i_\schema{S}}"] \\
+\Col{M} \ar[r,tick,"\Col{M}"' codA] & \Col{M}
+\twocellA{\twoCell{\mu}}
+\end{tikzcd}
+\end{equation}
+in its decomposed form (see \cref{decomposed_2cell}) to be the pair $\twoCell{\mu}=(\twonodes{\mu},\twoterms{\mu})$
+  \begin{displaymath}
+    \begin{tikzcd}[column sep=.6in,row sep=.4in]
+      \snodes{R} \ar[r,tick,"\bnodes{M}"domA] \ar[d,"i_{\snodes{R}}"']
+      & \snodes{S} \ar[d,"i_{\snodes{S}}"] \\
+      \scol{\bnodes{M}} \ar[r,tick,"\scol{\bnodes{M}}"'codA]
+      & \scol{\bnodes{M}}
+      \twocellA{\twonodes{\mu}}
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}[column sep=.6in,row sep=.4in]
+      \snodes{R} \ar[r,tickx,"\bterms{M}"domA] \ar[d,"i_{\snodes{R}}"']
+      & \Type \ar[d,equal] \\
+      \scol{\bnodes{M}} \ar[r,tickx,"\Colatts{M}"'codA]
+      & \Type
+      \twocellA{\twoterms{\mu}}
+    \end{tikzcd}
+  \end{displaymath}
+where $\twonodes{\mu}$ is the universal 2-cell for $\scol{\bnodes{M}}$ in $\dProf$ (see
+\cref{ex:prof_collages}) and $\twoterms{\mu}$ is the (cartesian) square shown to
+the left in \cref{i_R&i_S}. The components $\twonodes{\mu}$ and $\twoterms{\mu}$
+satisfy the equations \cref{2cellaxioms} by the unit bimodule decomposition \cref{unitdecomposition}
+and the universal property of lax colimit \cref{1-dim_univ_prop}.
+
+\begin{proposition}\label{Datanormalcollages}
+The equipment $\Data$ has normal collages.
+\end{proposition}
+Note that $\Data$ does not have extensive collages. In particular, $i_R$ is not in general fully
+faithful.
+\begin{proof}
+We must first verify that $\Data$ has collages, i.e.\ that the 2-cell $\twoCell{\mu}$ defined in \cref{Datamu}
+has the required universal property \cref{univpropcollages}.
+Suppose that $\schema{X}$ is a schema and that $\twoCell{\phi}\colon\bimod{M}\Rightarrow\unit_\schema{X}$ is a
+2-cell from $\bimod{M}$ to the unit bimodule. We must show that $\twoCell{\phi}$ factors uniquely through $\twoCell{\mu}$:
+\begin{displaymath}
+ \begin{tikzcd}
+    \schema{R} \ar[r,tick,"\bimod{M}"domA] \ar[d,"\map{F}"']
+    & \schema{S}  \ar[d,"\map{G}"]  \\
+    \schema{X} \ar[r,tick,"\schema{X}"'codA] & \schema{X}
+    \twocellA{\twoCell{\phi}}
+  \end{tikzcd}
+  \quad = \quad
+  \begin{tikzcd}[column sep =.45in]
+\schema{R} \ar[r,tick,"\bimod{M}" domA] \ar[d,"\map{i_\schema{R}}"'] &
+\schema{S} \ar[d,"\map{i_\schema{S}}"] \\
+\Col{M} \ar[r,tick,"\Col{M}"'{codA,domB}] \ar[d,"\map{\bar{\phi}}"']
+& \Col{M} \ar[d,"\map{\bar{\phi}}"] \\
+\schema{X} \ar[r,tick,"\schema{X}"'codB] & \schema{X}
+\twocellA{\twoCell{\mu}}
+\twocellB[pos=.6]{\map{\bar{\phi}}}
+  \end{tikzcd}
+\end{displaymath}
+We work with components, writing $\twoCell{\phi}=(\twonodes{\phi},\twoterms{\phi})$ as in
+\cref{decomposed_2cell}. Firstly, since $\twonodes{\mu}$ is the universal 2-cell
+for a collage in $\dProf$, we
+have that $\twonodes{\phi}=\unit_{\twonodes{\bar{\phi}}}\circ\twonodes{\mu}$
+for a unique functor
+$\twonodes{\bar{\phi}}\colon\scol{\bnodes{M}}\to\snodes{X}$.
+Also, $\twoterms{\phi}=\twoterms{\bar{\phi}}\circ\twoterms{\mu}$ as in
+\[
+\begin{tikzcd}[column sep=.55in]
+	\snodes{R}\ar[r,tickx,"\bterms{M}" domA]\ar[d,"\mnodes{F}"']&\Type\ar[d,equal]
+	\\
+	\snodes{X}\ar[r,tickx,"\satts{X}"' codA]&\Type
+	\twocellA{\twoterms{\phi}}
+\end{tikzcd}
+\quad = \quad
+\begin{tikzcd}[column sep=.55in]
+	\snodes{R}\ar[r,tickx,"\bterms{M}" domA]\ar[d,"i_{\snodes{R}}"']
+	&\Type\ar[d,equal]
+	\\
+	\scol{\bnodes{M}}\ar[r,tickx,"\Colatts{M}"' {codA,domB}]\ar[d,"\twonodes{\bar{\phi}}"']
+	&\Type\ar[d,equal]
+	\\
+	\snodes{X}\ar[r,tickx,"\satts{X}"' codB]
+	&\Type
+	\twocellA{\twoterms{\mu}}
+	\twocellB{\twoterms{\bar{\phi}}}
+\end{tikzcd}
+\]
+for a unique 2-cell $\twoterms{\bar{\phi}}$, obtained via the 2-dimensional universal
+property of the lax colimit $\scol{\bnodes{M}}$ (\cref{{prop:collage_lax_limit}}).
+This profunctor morphism $\twoterms{\bar{\phi}}\colon\Colatts{M}\Rightarrow
+\twonodes{\comp{\bar{\phi}}}\odot\satts{X}$ is concretely defined, omitting the details,
+by natural components
+\begin{align*}
+(\twoterms{\bar{\phi}})_{{r\tau}} &=  \Colatts{M}(r,\tau)\simrightarrow\bterms{M}(r,\tau)
+\xrightarrow{(\twoterms{\phi})_{r\tau}}
+\satts{X}(\mnodes{F}r,\tau)=\satts{X}(\twonodes{\bar{\phi}}r,\tau) \\
+(\twoterms{\bar{\phi}})_{{s\tau}} &=  \Colatts{M}(s,\tau)\simrightarrow\satts{S}(s,\tau)
+\xrightarrow{(\matts{G})_{s\tau}}\satts{X}(\mnodes{G}s,\tau)=\satts{X}(\twonodes{\bar{\phi}}s,\tau)
+\end{align*}
+for $r\in\snodes{R}$, $s\in\snodes{S}$ and $\tau\in\Type$.
+Defining $\twoCell{\bar{\phi}}$ to be the pair $(\unit_{\twonodes{\bar{\phi}}},\twoterms{\bar{\phi}})\colon
+\Col{M}\to\schema{X}$, we have $\twoCell{\phi}=\unit_{\map{\bar{\phi}}}\circ\twoCell{\mu}$ as desired.
+
+Moreover, collages in $\Data$ are normal, as in \cref{normalcollages}, since
+the 2-cell $\twoCell{\mu}$ constructed in \cref{mu_construction} is cartesian: by \cref{componentwisecartesian},
+it is enough that $\twonodes{\mu}$ and $\twoterms{\mu}$ are cartesian liftings in $\dProf$.
+\end{proof}
+
+\begin{remark}
+	\label{rem:collage_double_functor}
+Although we will not use this fact, we note that the
+collage correspondences from
+\cref{collageschema,collagefunctor,rem:symmetric_version_bimodule}
+provide a \emph{lax double functor}
+(see e.g.~\cite{Grandis.Pare:2004a})
+\[\scol{(-)}\colon\Data\to\dProf.\]
+This functor is only lax, because for bimodules
+$\schema{R}\xtickar{\bimod{M}}\schema{S}\xtickar{\bimod{N}}\schema{T}$
+in $\Data$, the natural map $\mcol{M}\odot\mcol{N}\to\mcol{M\odot N}$
+in $\dProf$ given by the unique transformation in $[\scol{T},\Set]$
+$$\int^{s\in\scol{S}}\bcol{M}(r,s)\times\bcol{N}(s,-)\Rightarrow
+\int^{s\in\scol{S}}M(r)(s)\cdot N(s)$$
+between the pointwise colimit \cref{eqn:coendComp} and the $\sinst{T}$-one \cref{bimodulecomposition},
+is not an isomorphism (\cref{rmk:SInst_colims}).
+Since lax double functors between equipments automatically preserve cartesian liftings
+(see~\cite[Prop.~6.4]{Shulman:2008a}),
+this fact also explains \cref{compconjData}.
+\end{remark}
+
+\subsection{Bimodules in terms of data migration}
+We will now see that any bimodule, considered as an adjoint functor on instance categories
+via \cref{thm:bimod_equivalence}, is equivalent to a composite of data migration functors.
+
+\begin{corollary}\label{Gamma=DeltaPie}
+Let $\bimod{M}\colon\schema{R}\tickar\schema{S}$ be a bimodule, and let
+${\map{i_\schema{R}}}\colon\schema{R}\to\Col{M}$ and ${\map{i_\schema{S}}}\colon\schema{S}\to\Col{M}$ be the
+collage inclusions. We have isomorphisms
+\begin{displaymath}
+\Lambda_M\cong\Delta_{\incnodes{\schema{S}}}\circ\Sigma_{\incnodes{\schema{R}}}
+\quad\tn{and}\quad
+\Gamma_M\cong\Delta_{\incnodes{\schema{R}}}\circ\Pi_{\incnodes{\schema{S}}}
+\end{displaymath}
+\end{corollary}
+\begin{proof}
+Since $\Data$ has normal collages, \cref{Datamu} is a cartesian 2-cell,
+hence $\bimod{M}\cong\comp{i}_{\schema{R}}\odot\unit_{\Col{M}}\odot\conj{i}_{\schema{S}}$.
+Therefore, by \cref{lambdaofcompanionconjoint,lambdaofcomposites}, we have
+\begin{align*}
+\Lambda_M & \cong\Lambda_{\comp{i}_{\schema{R}}\odot \unit_{\Col{M}}\odot\conj{i}_{\schema{S}}}\cong
+\Lambda_{\conj{i}_{\schema{S}}}\circ\Lambda_{\comp{i}_{\schema{R}}}
+\cong\Delta_{\incnodes{\schema{S}}}\circ\Sigma_{\incnodes{\schema{R}}}
+\end{align*}
+and dually for the right adjoint $\Gamma_M$.
+\end{proof}
+
+\begin{corollary}\label{cor:another_equivalence}
+Suppose that $\schema{R}$ and $\schema{S}$ be schemas. Let $\cat{L}\subseteq\LAdj_{\Type}(\sinst{R},\sinst{S})$ \emph{[resp.}
+let $\cat{R}\subseteq\RAdj_{\Type}(\sinst{S},\sinst{R})$\emph{]} denote the
+full subcategory spanned by functors of the form $\Delta_G\circ\Sigma_F$ \emph{[resp.} of the form
+$\Delta_G\circ\Pi_F$\emph{]}. This inclusion is an equivalence of categories.
+\end{corollary}
+\begin{proof}
+The inclusion functor is fully faithful by definition and essentially surjective by \cref{Gamma=DeltaPie,thm:bimod_equivalence}.
+\end{proof}
+
+\begin{remark}
+  \Cref{cor:another_equivalence} says that every right adjoint between instance categories in
+  $\CCat/\TypeAlg$, i.e.\ every object of $\RAdj_{\Type}(\sinst{S},\sinst{R})$, is naturally isomorphic to a right pushforward followed by a pullback, $\Delta\circ\Pi$. While we do
+  not discuss the details here, there is a similar characterization of \emph{parametric right
+  adjoints} (a.k.a.\ \emph{local right adjoints}) between instance categories.
+
+  Recall that a functor $F\colon\cat{C}\to\cat{D}$ is a parametric right adjoint if, for each object
+  $c\in\cat{C}$, the slice $F/c\colon\cat{C}/c\to\cat{D}/(Fc)$ is a right adjoint, see e.g.\
+  \cite{Weber:2007a}. In our setting, one can show that every parametric right adjoint between
+  instance categories that is a morphism in $\CCat/\TypeAlg$ (i.e.\ commutes with the functors
+  $\sinst{R}\to\TypeAlg$ and $\sinst{S}\to\TypeAlg$, as in \cref{cor:another_equivalence}) is
+  naturally isomorphic to a functor of the form
+  $\Sigma_{\tn{dopf}}\circ\Delta\circ\Pi$, where the left pushfoward is along a discrete
+  op-fibration, as discussed in \cref{sec:pointwise_sigma}. This generalizes the analogous fact for
+  parametric right adjoints between presheaf categories, as shown in \cite[Remark
+  2.12]{Weber:2007a}.
+\end{remark}
+
+\subsection{Bimodules presentation}
+We conclude \cref{ThedoublecategoryData} by discussing presentations of bimodules,
+which work very similarly to presentations of profunctors
+(\cref{def:profunctor_presentation}). Recall also the definition of
+schema presentations, \cref{def:schema_presentation}. Suppose that
+  $\Type\iso\Cxt{\Sigma}/E_{\Sigma}$ has algebraic signature $\Sigma$;%
+\footnote{Signatures $\Sigma$ should not be confused with data migration functors $\Sigma_-$.
+}
+ see \cref{def:alg_theory_presentation}.
+
+\begin{definition}
+  Let $\schema{R}$ and $\schema{R'}$ be schemas given respectively by presentations $(\Xi,\eqnodes{E},\eqatts{E})$
+  and $(\Xi',\eqnodes{E'},\eqatts{E'})$. These present entity category $\snodes{R}\iso\Fr(G_{\Xi})/\eqnodes{E}$ and observables profunctor
+  $\satts{R}\iso\FrAlg{\Upsilon_{\Xi}}/\eqatts{E}$, and similarly for $\schema{R'}$.
+
+  A \emph{bimodule signature} $\Omega=(\bnodes{\Omega},\batts{\Omega})$ from $\Xi$ to $\Xi'$ is a pair where
+  $\bnodes{\Omega}$ is a profunctor signature from $G_{\Xi}$ to $G_{\Xi'}$, and $\batts{\Omega}$ is a profunctor
+  signature from $G_{\Xi}$ to $\Sigma$.
+
+  A bimodule signature has an associated algebraic signature
+  $\scol{\Omega}=(S_{\scol{\Omega}},\Phi_{\scol{\Omega}})$, where
+  \begin{align*}
+    S_{\scol{\Omega}} &= (G_{\Xi})_0 \sqcup (G_{\Xi'})_0 \sqcup S_{\Sigma} \\
+    \Phi_{\scol{\Omega}} &= (G_{\Xi})_1 \sqcup (G_{\Xi'})_1 \sqcup \Phi_{\Sigma} \sqcup
+      \Upsilon_{\Xi} \sqcup \Upsilon_{\Xi'} \sqcup \bnodes{\Omega} \sqcup \batts{\Omega}.
+  \end{align*}
+
+  Say that a set $E_{\Omega}$ of equations over $\scol{\Omega}$ is a set of \emph{bimodule
+  equations} if for each equation $\Gamma\vdash (t_1=t_2):s'$ of $E_{\Omega}$, the context is a
+  singleton $\Gamma=(x:s)$ with $s\in(G_{\Xi})_0$ and $s'\in(G_{\Xi'})_0\sqcup S_{\Sigma}$. We can
+  partition the set $E_{\Omega}=\eqnodes{(E_{\Omega})}\sqcup\eqatts{(E_{\Omega})}$, where $\eqnodes{(E_{\Omega})}$ contains
+  all equations where $s'\in(G_{\Xi'})_0$, and $\eqatts{(E_{\Omega})}$ contains all equations where $s'\in
+  S_{\Sigma}$.
+
+  Given a pair $(\Omega,E_{\Omega})$, consider the category $\Cxt{\scol{\Omega}}/E_{\scol{\Omega}}$,
+  where
+  \[
+    E_{\scol{\Omega}} = \eqnodes{E}\cup\eqatts{E}\cup\eqnodes{E'}\cup\eqatts{E'}\cup E_{\Omega}.
+  \]
+  The bimodule $M=\FrAlg{\Omega}/E_{\Omega}$ \emph{presented by $(\Omega,E_{\Omega})$} is defined as
+  follows:
+  \begin{itemize}[nosep]
+    \item for any objects $r\in\scol{R}$ and $s\in\scol{R'}$, the set $M(r,r')$ is defined to be the hom-set
+      $(\Cxt{\scol{\Omega}}/E_{\scol{\Omega}})(r,s)$,
+    \item the functorial actions are given by substitution.
+  \end{itemize}
+\end{definition}
+
+\begin{remark}\label{collagebimodule}
+  The presented bimodule $M=\FrAlg{\Omega}/E_{\Omega}$ may be easier to understand in terms of its
+  collage. We will write $\col{\Omega}=(G_{\col{\Omega}},\Upsilon_{\col{\Omega}})$ for the following
+  schema presentation:
+  \begin{align*}
+    (G_{\col{\Omega}})_0 &= (G_{\Xi})_0\sqcup(G_{\Xi'})_0 \\
+    (G_{\col{\Omega}})_1 &= (G_{\Xi})_1\sqcup(G_{\Xi'})_1\sqcup\bnodes{\Omega} \\
+    \Upsilon_{\col{\Omega}} &= \Upsilon_{\Xi}\sqcup\Upsilon_{\Xi'}\sqcup\batts{\Omega}.
+  \end{align*}
+  It is easy to see that the algebraic signature $\scol{\col{\Omega}}$ corresponding to the schema
+  signature $\col{\Omega}$ as in \cref{def:schema_presentation} is precisely the same as the
+  signature $\scol{\Omega}$ given above. Moreover, the collage $\Col{M}$ of the bimodule $M$ is
+  presented by $(\col{\Omega},\eqnodes{E}\cup\eqnodes{E'}\cup\eqnodes{(E_{\Omega})},\eqatts{E}\cup\eqatts{E'}
+  \cup\eqatts{(E_{\Omega})})$.
+
+  The inclusions $\map{i_\schema{R}}$ and $\map{i_\schema{S}}$ of the schemas $\schema{R}$ and $\schema{S}$ into the collage
+  $\Col{M}$ are also easy to understand in terms of this presentation, as they are both inclusions
+  on the level of generators and equations as well.
+\end{remark}
+
+\begin{example}
+  Let $\map{F}=(\mnodes{F},\matts{F})\colon\schema{R}\to\schema{S}$ be a schema morphism. Both its
+  companion $\comp{\map{F}}$ and its conjoint $\conj{\map{F}}$ have very simple presentations.
+
+  The generators of $\comp{\map{F}}\colon\schema{R}\tickar\schema{S}$ are
+  $\psi_r\colon r\to\mnodes{F}(r)$ for each $r\in\snodes{R}$. For each edge
+  $f\colon r\to r'$ in $\schema{R}$ there is an equation $x.f.\psi_{r'}=x.\psi_r.\mnodes{F}(f)$,
+  and for each attribute $\EntOb{att}\colon r\to\tau$ in $\schema{R}$ there is an equation
+  $x.\EntOb{att}=x.\psi_r.\matts{F}(\EntOb{att})$, both in context $(x:r)$.
+
+  The generators of $\conj{\map{F}}\colon\schema{S}\tickar\schema{R}$ are
+  $\phi_r\colon\mnodes{F}(r)\to r$ for each $r\in\snodes{R}$. For each edge $f\colon r\to r'$ in
+  $\schema{R}$ there is an equation $x.\phi_r.f=x.\mnodes{F}(f).\phi_{r'}$, and for each attribute
+  $\EntOb{att}\colon r\to\tau$ in $\schema{R}$ there is an equation
+  $x.\phi_r.\EntOb{att}=x.\matts{F}(\EntOb{att})$, both in context $(x:\mnodes{F}(r))$.
+\end{example}
+
+\end{document}

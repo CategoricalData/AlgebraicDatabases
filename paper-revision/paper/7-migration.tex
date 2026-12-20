@@ -1,0 +1,428 @@
+%auto-ignore
+\documentclass[CatData]{subfiles}
+\begin{document}
+
+\section{The fundamental data migration functors}
+  \label{ssec:DataMigrationFunctors}
+
+In this section, we describe functors that transfer instances from one schema to another. More
+specifically, we show how any schema mapping $\map{F}\colon\schema{S}\to\schema{T}$ induces a system
+of three adjoint functors
+\begin{equation*}
+  \begin{tikzcd}
+    \sinst{T}\ar[rr,"{\Delta_F}"description] &&
+    \sinst{S}\ar[ll,bend left=21,"{\Pi_F}","{\bot}"']
+    \ar[ll,bend right=21,"{\Sigma_F}"',"{\bot}"]
+  \end{tikzcd}
+\end{equation*}
+which we call \emph{data migration functors}. They are related to the usual Kan extensions setting
+between categories of presheaves. Recall from \cref{sch_mapping} that a schema mapping
+$\map{F}\colon\schema{S}\to\schema{T}$ is a functor $\mnodes{F}\colon\snodes{S}\to\snodes{T}$ and a
+2-cell $\matts{F}$:
+\[
+  \begin{tikzcd}
+    \snodes{S} \ar[r,tickx,"\satts{S}" domA] \ar[d,"\mnodes{F}"']
+    & \Type \ar[d,equal] \\
+    \snodes{T} \ar[r,tickx,"\satts{T}"' codA]
+    & \Type
+    \twocellA{\matts{F}}
+  \end{tikzcd}
+\]
+
+\begin{definition}
+    \label{Deltadef}
+  Let $\map{F}\colon\schema{S}\to\schema{T}$ be a schema mapping, and let
+  $\scol{F}\colon\scol{S}\to\scol{T}$ be the induced map on collages (\cref{collagefunctor}). We
+  define a functor $\Delta_F\colon\sinst{T}\to\sinst{S}$ as follows:
+  \begin{itemize}
+  \item For any instance $\inst{I}$ of $\schema{T}$, define $\Delta_F(\inst{I})\coloneqq
+    I\circ\mcol{F}$. By \cref{eq:mcol_diagrams} and \cref{inst_collage}, the following diagram
+    commutes:
+    \begin{equation*}
+      \begin{tikzcd}
+        & \Type \ar[dl,"\inctypes"'] \ar[d,"\inctypes"] \ar[dr,"\iterms{I}"] & \\
+        \scol{S} \ar[r,"\mcol{F}"']
+        & \scol{T} \ar[r,"I"']
+        & \Set
+      \end{tikzcd}
+    \end{equation*}
+    Thus $\iterms{\Delta_F(\inst{I})}=I\circ\mcol{F}\circ\inctypes=\iterms{I}$ preserves
+    products.
+    \item For any $\trans{\alpha}\colon\inst{I}\to\inst{J}$ in $\sinst{T}$, define
+    $\Delta_F(\alpha)=\alpha\circ\mcol{F}$.
+  \end{itemize}
+  We call $\Delta_F$ the \emph{pullback functor} (along $F$).
+\end{definition}
+
+\begin{example}
+	\label{ex:underlying_typealg}
+  For any schema $\schema{S}$, the unique map $!\colon\emptyset\to\schema{S}$ from the initial
+  schema (\cref{initial_schema}) induces a functor $\Delta_!\colon\sinst{S}\to\TypeAlg$,
+  denoted $\Delta_{!_S}$. For an instance $\inst{I}$ of
+  $\schema{S}$, this functor returns the underlying $\Type$-algebra of the instance,
+  $\Delta_{!_S}(\inst{I})\cong\iterms{I}$.
+\end{example}
+
+A schema mapping $\map{F}$ can be considered as a map of finite product sketches; see
+\cref{prop:SInst_as_algebras}. In general one does not expect the pullback functor $\Delta_F$
+between the corresponding categories of algebras to have a right adjoint; for example, there is no
+`cofree monoid' on a set. However, because $\map{F}$ restricts to the identity on the $\Type$-side of
+the collage by \cref{collagefunctor}, we find that $\Delta_F$ does have a right adjoint, denoted
+$\Pi_F$, which we call the \emph{right pushforward functor}.
+
+\begin{proposition}
+    \label{Pidef}
+  Let $\map{F}\colon\schema{S}\to\schema{T}$ be a schema mapping. The right Kan extension
+  $\Ran_{\mcol{F}}\colon$ $\Fun{\scol{S},\Set}\to\Fun{\scol{T},\Set}$ takes $\schema{S}$-instances
+  to $\schema{T}$-instances, defining a right adjoint to $\Delta_F$,
+  \[
+    \Delta_F\colon\sinst{T}\leftrightarrows\sinst{S}\cocolon\Pi_F
+  \]
+\end{proposition}
+\begin{proof}
+  Let $I\colon\scol{S}\to\Set$ be any functor. Then for an object $x\in\scol{T}$, the right Kan
+  extension is given by
+  \begin{equation}\label{formulaPi}
+  \begin{aligned}
+    \Pi_F(I)(x) \coloneqq (\Ran_{\mcol{F}} I)(x)
+    &\cong \BigFun{\scol{T},\Set}\big(\scol{T}(x,-),\Ran_{\mcol{F}}(I)\big) \\
+    &\cong \BigFun{\scol{S},\Set}\big(\scol{T}(x,\mcol{F}-),I\big) \\
+    &\cong \int_{s\in\scol{S}}\;\;{I(s)^{\scol{T}(x,\mcol{F}s)}}.
+  \end{aligned}
+  \end{equation}
+
+  We will show that this formula preserves the property of $\iterms{I}$ being product-preserving. In
+  fact, it preserves the $\Type$-algebra exactly, i.e.\ the diagram on the left commutes (up to
+  natural isomorphism)
+  \begin{equation}
+      \label{eqn:same_typeside}
+    \begin{tikzcd}[column sep=0em]
+      {\BigFun{\scol{S},\Set}} \ar[rr,"\Ran_{\mcol{F}}"] \ar[dr,"\textrm{--}\circ\inctypes"']
+      && {\BigFun{\scol{T},\Set}} \ar[dl,"\textrm{--}\circ\inctypes"] \\
+      & {\BigFun{\Type,\Set}} &
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}
+      \Type \ar[r,"\id"] \ar[d,"\inctypes"'] & \Type \ar[d,"\inctypes"] \\
+      \scol{S} \ar[r,"\mcol{F}"'] & \scol{T}.
+    \end{tikzcd}
+  \end{equation}
+  or equivalently, the pullback square on the right satisfies the Beck-Chevalley condition for right
+  Kan extensions. The latter follows formally because the inclusion
+  $\inctypes\colon\Type\to\scol{T}$ is an opfibration, but we can easily check the commutativity of
+  the left diagram directly: for any $\tau\in\Type$, \cref{formulaPi} gives
+  \begin{equation*}
+    (\Ran_{\mcol{F}} I)(\tau)\iso\left[\scol{S},\Set\right]\left(\scol{T}(\tau,\mcol{F}\textrm{--}),I\right)
+    \iso\BigFun{\scol{S},\Set}\left(\scol{S}(\tau,\textrm{--}),I\right)\iso I(\tau),
+  \end{equation*}
+  completing the proof.
+\end{proof}
+
+We now define the \emph{left pushforward functor}, denoted $\Sigma_F$.
+
+\begin{proposition}
+    \label{Sigmadef}
+  For any schema mapping $\map{F}\colon\schema{S}\to\schema{T}$, the functor $\Delta_F$ has a left
+  adjoint
+  \[
+    \Sigma_F\colon\sinst{S}\leftrightarrows\sinst{T}\cocolon\Delta_F.
+  \]
+  If $\inst{I}\in\sinst{S}$ is an instance, then $\Sigma_F(\inst{I})$ is given by the following
+  coend taken in $\sinst{T}$:
+  \begin{equation}\label{formulaSigma}
+    \Sigma_F(\inst{I}) \cong \int^{s\in\scol{S}} I(s)\cdot\yoneda(\mcol{F}s),
+  \end{equation}
+  where $\yoneda(\mcol{F}s)$ is the representable $\schema{T}$-instance $\scol{T}(\mcol{F}s,-)$,
+  see \cref{representableinstance}.
+
+  In other words, $\Sigma_F$ is the left Kan extension
+  \begin{equation}
+      \label{eqn:sigma_extension}
+    \begin{tikzcd}[column sep=5em]
+      \op{\scol{S}} \ar[r,"\op{\mcol{F}}"] \ar[d,"\yoneda"']
+      & \op{\scol{T}} \ar[d,"\yoneda"] \\
+      \sinst{S} \ar[r,"\Sigma_F=\Lan_{\yoneda}(\yoneda\circ\mcol{F})"']
+      & \sinst{T}
+    \end{tikzcd}
+  \end{equation}
+  and the above square in fact commutes.
+\end{proposition}
+\begin{proof}
+  The coend exists because $\sinst{T}$ is cocomplete (\cref{corr:SInst_cocomplete}). It is simple to
+  check that this defines a left adjoint to $\Delta_F$:
+  \begin{align*}
+    \sinst{T}\left(\int^{s\in\scol{S}} I(s)\cdot\yoneda(\op{\mcol{F}}(s)), J \right)
+      & \iso \int_{s\in\scol{S}} \sinst{T}\bigl( I(s)\cdot\yoneda(\op{\mcol{F}}(s)), J \bigr) \\
+      & \iso \int_{s\in\scol{S}} \Set\bigl( I(s), \sinst{T}(\yoneda(\op{\mcol{F}}(s)),J) \bigr) \\
+      & \iso \int_{s\in\scol{S}} \Set\bigl(I(s),J(\mcol{F}(s))\bigr) \\
+      & \iso \BigFun{\scol{S},\Set}(I,J\circ\mcol{F}) = \sinst{S}(I,\Delta_F(J)).
+  \end{align*}
+  The square commutes since $\Sigma_F\colon\sinst{S}\to\sinst{T}$ is a pointwise Kan extension along the fully faithful $\yoneda$.
+\end{proof}
+
+\begin{remark}
+    \label{SigmaIpresent}
+  The coend \cref{formulaSigma} is not typically a pointwise colimit, as pointed out in
+  \cref{rmk:SInst_colims}. Hence, unlike $\Pi$ or
+  $\Delta$, given an object $t\in\scol{T}$ there is in general no explicit formula for computing the
+  set $(\Sigma_F(I))(t)$.
+
+  However, obtaining the presentation of $\Sigma(I)$ from a presentation of $I$ is almost trivial:
+  if $\inst{I}$ is presented by a context $\Gamma=(x_1:s_1,...,x_n:s_n)$ and some equations, then
+  $\Sigma_F(\inst{I})$ is presented by the context
+  $F(\Gamma)=(x_1:\mcol{F}(s_1),...,x_n:\mcol{F}(s_n))$ and respective equations by applying
+  $\mcol{F}$ to edges, attributes of the term expressions.
+\end{remark}
+
+\begin{remark}\label{PiDeltapreservetypes}
+  For any schema mapping $\map{F}\colon\schema{S}\to\schema{T}$, one can check using
+  \cref{eqn:same_typeside,Deltadef} that the functors $\Pi_F$ and $\Delta_F$ preserve $\Type$-algebras,
+  in the sense that $\iterms{(\Pi_F I)}\iso\iterms{I}$ and $\iterms{(\Delta_FJ)}\iso\iterms{J}$.
+  This does not generally hold for $\Sigma$; in \cref{prop:sigma_preserves_when} we give a simple
+  criterion for when it does.
+\end{remark}
+
+\begin{example}
+    \label{Sigmaexample}
+  We will give an example of the application of the left pushforward functor
+  $\Sigma_H\colon\sinst{S}\to\sinst{L}$ on $\inst{J}$ from \cref{Sinstance}, for a schema mapping
+  $\map{H}\colon\schema{S}\to\schema{L}$ as follows:
+  \begin{displaymath}
+  \begin{tikzpicture}[schema]
+    \node[entity]                            (Dept) {Dept};
+    \node[entity,above=of Dept]              (Emp)  {Emp};
+    \node[type,right=1 of Emp]               (Int)  {Int};
+    \node[type,below=of Int]                 (Str)  {Str};
+    \node[type,below right=.5 and .3 of Int] (Bool) {Bool};
+    \path (Emp)   edge["wrk"'name=wrk,bend right] (Dept)
+                  edge["mgr"name=mgr,loop above]  (Emp)
+                  edge["sal"]                     (Int)
+                  edge["last",inner sep=2pt]      (Str)
+          (Dept)  edge["name"']                   (Str)
+                  edge["sec"',bend right,
+                       inner sep=3pt,pos=.4]      (Emp);
+    \node[entity,right=2 of Bool]               (Team)  {Team};
+    \node[entity,below right=.5 and .8 of Team] (Dept') {Dept};
+    \node[entity,above=of Dept']                (Emp')  {Emp};
+    \node[type,right=1 of Emp']                 (Int')  {Int};
+    \node[type,below=of Int']                   (Str')  {Str};
+    \node[type,below right=.5 and .3 of Int']   (Bool') {Bool};
+    \path (Emp')  edge["on"',inner sep=2pt]          (Team)
+                  edge["wrk"',bend right,
+                       inner sep=2pt,pos=.4]         (Dept')
+                  edge["mgr"name=mgr',loop above]    (Emp')
+                  edge["sal"]                        (Int')
+                  edge["last",inner sep=2pt]         (Str')
+          (Team)  edge["bel",inner sep=2pt,
+                       pos=.4]                       (Dept')
+                  edge["col"'name=col,bend right=50,
+                       inner sep=2pt]                (Str')
+          (Dept') edge["sec"',bend right,
+                       inner sep=2pt,pos=.4]         (Emp')
+                  edge["name"]                       (Str');
+    \path (col.south -| Str'.east) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs') {
+      $\Mor{mgr.on}=\Mor{on}$ \\
+      $\Mor{on.bel}=\Mor{wrk}$ \\[1ex]
+      plus eqs\\from \cref{Spicture}
+    };
+    \path (Eqs'.south -| Str.east) ++(9pt,0) node[anchor=south west,schema eqs] (Eqs) {
+      plus eqs\\from \cref{Spicture}
+    };
+    \node[fit=(Team) (mgr') (Eqs') (col)] (Lbox) {};
+    \node[schema name,below left=of Lbox.north east] {$\schema{L}$};
+    \node[fit=(Eqs) (wrk) (mgr) (col.south -| Str)] (Sbox) {};
+    \node[schema name,below left=of Sbox.north east] {$\schema{S}$};
+    \draw[->,very thick] (Sbox) to node[above] {$\map{H}$} (Lbox);
+  \end{tikzpicture}
+  \end{displaymath}
+
+  Schema $\schema{S}$ is as in \cref{Sschema}, and schema $\schema{L}$ has a new entity
+  `\EntOb{Team}', thought of as grouping employees into teams, which have a color-name and belong to
+  some department. The two new equations ensure that an employee is on the same team as their
+  manager and that their team belongs to their department.
+
+  The functor $\mcol{H}\colon\scol{S}\to\scol{L}$ is an inclusion, preserving labels
+  ($\mcol{H}(\EntOb{Emp})=\EntOb{Emp}$, etc.). Thus, by \cref{SigmaIpresent}, we find that the
+  presentation of $\Sigma_H(\inst{J})$ is exactly that of $\inst{J}$, shown in
+  \cref{Jcanonicalpresentation}, only now interpreted as a $\schema{L}$-instance presentation. To
+  calculate the $\schema{L}$-instance it presents, one follows the explanation from
+  \cref{instancespresentation} (as we explain briefly below) and finds that $\Sigma_H(\inst{J})$ is
+  given by the tables shown in \cref{fig:Sigmaexample},
+  \begin{figure}
+    \centering
+    \small
+    \begin{tabular}[c]{@{}>{\itshape}c|>{$}c<{$}>{\itshape}c@{}}
+      \toprule
+      \upshape\EntOb{Team} & \Mor{col} & \upshape\Mor{bel} \\
+      \midrule
+      t1 & \mathit{t1}.\Mor{col} & d3 \\
+      t2 & \mathit{t2}.\Mor{col} & d2 \\
+      t3 & \mathit{t3}.\Mor{col} & d1 \\
+      t4 & \mathit{t4}.\Mor{col} & d2 \\
+      \bottomrule
+    \end{tabular}\qquad
+    \begin{tabular}[c]{@{}>{\itshape}c|c>{\itshape}c>{\itshape}cc>{\itshape}c@{}}
+      \toprule
+      \upshape\EntOb{Emp} & \Mor{last} & \upshape\Mor{wrk} & \upshape\Mor{mgr} & \Mor{sal} & \upshape{\Mor{on}} \\
+      \midrule
+      e1 & Gauss    & d3 & e1 & $250$ & t1\\
+      e2 & Noether  & d2 & e4 & $200$ & t2\\
+      e3 & Einstein & d1 & e3 & $300$ & t3\\
+      e4 & Turing   & d2 & e4 & $400$ & t2\\
+      e5 & Newton   & d3 & e1 & $100$ & t1\\
+      e6 & Euclid   & d2 & e7 & $150$ & t4\\
+      e7 & Hypatia  & d2 & e7 & $x$   & t4\\
+      \bottomrule
+    \end{tabular}\qquad
+    \begin{tabular}[c]{@{}>{\itshape}c|c>{\itshape}c@{}}
+      \toprule
+      \upshape\EntOb{Dept} & \Mor{name} & \upshape\Mor{sec} \\
+      \midrule
+      d1 & HR    & e3 \\
+      d2 & Admin & e6 \\
+      d3 & IT    & e5 \\
+      \bottomrule
+    \end{tabular}
+    \caption{The left pushforward instance, $\Sigma_H(\inst{J})\in\sinst{L}$.}
+    \labelold{fig:Sigmaexample}
+  \end{figure}
+  where $\mathit{t1,t2,t3,t4}$ are freely generated terms. The $\Type$-algebra of this instance
+  is larger than that of $\inst{J}$; it includes, for example, new terms
+  $\mathit{t1}\Mor{.col},\ldots,\mathit{t4}\Mor{.col}:\Str$.
+
+  To calculate the set of rows in the \EntOb{Team} table, following \cref{def:instance_presentation}
+  one freely adds a new team for each employee to be on, but quotients by setting each employees
+  team equal to that of his or her manager, due to the equation
+  $(\Mor{mgr.on}=\Mor{on}):\EntOb{Team}$ in schema $\schema{L}$. Notice how we have one team
+  belonging to HR and one team belonging to IT, but two teams belonging to Admin. This basically
+  results from the freeness of the construction and the fact that there are two different managers,
+  Turing and Hypatia, in Admin. The colors assigned to these teams are freely assigned as
+  indeterminate string values (e.g.\ $\mathit{t1}.\Mor{col}$) in those cells.
+\end{example}
+
+\begin{example}
+    \label{Piexample}
+  Recall the schema mapping $\map{G}\colon\schema{S}\to\schema{T}$ from \cref{sch_map_G}, which is
+  given by the inclusion of the $\schema{S}$-presentation (\ref{Spicture}) into the
+  $\schema{T}$-presentation (\ref{Tpicture}). We are going to describe the effect of the induced
+  right pushforward functor $\Pi_G\colon\sinst{S}\to\sinst{T}$ on the $\schema{S}$-instance
+  $\inst{J}$ of \cref{Sinstance}.
+
+  The $\schema{T}$-instance $\Pi_G(J)\colon\scol{T}\to\Set$ is given by an ordinary right Kan
+  extension, as expressed by formula (\ref{formulaPi}). Its $\Type$-algebra coincides with that of
+  $\inst{J}$, namely it is the presented algebra $\FrAlg{x:\Int}/{\sim}$. Because $\map{G}$ is of a
+  particularly simple form, the only thing that remains to compute is $\Pi_G(J)(\EntOb{QR})$, which
+  is the following subset of $J(\EntOb{Emp})\times J(\EntOb{Dept})$:
+  \begin{center}
+    \small
+    \begin{tabular}{@{}>{\itshape}c|>{\itshape}c>{\itshape}c@{}}
+      \toprule
+      \upshape\EntOb{QR} & \upshape\Mor{f} & \upshape\Mor{g} \\
+      \midrule
+      qr1  & e2 & d1 \\
+      qr2  & e6 & d1 \\
+      qr3  & e6 & d2  \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+
+  These three elements of the product are the ones that satisfy the supplementary equations of the
+  presentation of $\schema{T}$ (i.e.\ \Mor{f.sal}$\leq$\Mor{g.sec.sal}=$\top$ and
+  \Mor{f.wrk.name}=$\mathrm{Admin}$).  Its columns $\Pi_G(J)(\Mor{f})$ and $\Pi_G(J)(\Mor{g})$
+  represent the respective projections to $\Pi_G(J)(\EntOb{Emp})=J(\EntOb{Emp})$ and
+  $\Pi_G(J)(\EntOb{Dept})=J(\EntOb{Dept})$. As usual, the names $\mathit{qr1}$, $\mathit{qr2}$, and
+  $\mathit{qr3}$ are not canonical; perhaps more canonical names would be $(\mathit{e2,d1})$,
+  $(\mathit{e6,d1})$, and $(\mathit{e6,d2})$.
+\end{example}
+
+\begin{remark}
+  One may notice that there is an isomorphism between the set $\Pi_G(J)(\EntOb{QR})$ from
+  \cref{Piexample} and the set $\sinst{S}(\inst{I},\inst{J})$ from \cref{frozeninstancetransform}.
+  The reason is that there is in fact an isomorphism of $\inst{S}$-instances
+  $\scol{T}(\EntOb{QR},\mcol{G}-)\cong I$, as is most evident by observing the similarity between
+  the defining equations \cref{eqs_for_S,eqs_for_I}.
+\end{remark}
+
+\begin{example}
+    \label{Deltaexample}
+  Recall the schema mapping $\map{F}\colon\schema{R}\to\schema{T}$ described in \cref{sch_map_F}.
+  Here we will discuss the pullback $\Delta_F(\inst{K})$, where $\inst{K}:=\Pi_G(\inst{J})$ is
+  computed in \cref{Piexample}. Briefly, the table presentation of $\inst{K}$ consists of the tables
+  $\EntOb{Emp},\EntOb{Dept}$ as in \cref{Sinstance} and $\EntOb{QR}$ as in \ref{Piexample}, and its
+  $\Type$-algebra is $\FrAlg{x:\Int}/{\sim}$.
+
+  The $\schema{R}$-instance $\Delta_F(K)\colon\scol{R}\to\Set$ is obtained by pre-composing with
+  $\mcol{F}$, as in \cref{Deltadef}. It has the same $\Type$-algebra (\cref{PiDeltapreservetypes}),
+  and its one entity table is
+  \begin{center}
+    \small
+    \begin{tabular}{@{}>{\itshape}c|c>{}c>{}cr@{}}
+      \toprule
+      \upshape\EntOb{A} & \Mor{emp\_last} & \Mor{dept\_name} & \Mor{diff} \\
+      \midrule
+      qr1 & Noether & HR    & $100$  \\
+      qr2 & Euclid  & HR    & $150$  \\
+      qr3 &  Euclid  & Admin & $0$   \\
+      \bottomrule
+  \end{tabular}
+  \end{center}
+\end{example}
+
+We conclude this section with some special cases for which $\Sigma$ is nicely behaved.
+
+\subsection{A pointwise formula for \texorpdfstring{$\Sigma$}{Sigma}}
+    \label{sec:pointwise_sigma}
+
+  Given an arbitrary mapping $\map{F}\colon\schema{S}\to\schema{T}$ and $\schema{S}$-instance
+  $\inst{I}$, the formula for the functor $\Sigma_F(I)\colon\scol{T}\to\Set$ cannot be given
+  pointwise on objects $t\in\scol{T}$. However, there is a special kind of schema mapping $F$ for
+  which we can write a pointwise formula for $\Sigma_F(\inst{I})$, namely those which induce a
+  \emph{discrete opfibration} on collages $\scol{F}\colon\scol{S}\to\scol{T}$. This occurs if and
+  only if $\scol{F}$ arises via the Grothendieck construction applied to a functor $\partial
+  F\colon\scol{T}\to\Set$, for which the composite $\partial
+  F\circ\inctypes\colon\Type\to\scol{T}\to\Set$ is terminal. Note that in this case, we have a
+  bijection
+  \[
+    \Ob\scol{S}\cong
+      \left\{\,(t,p) \mathrel{}\middle\vert\mathrel{} t\in\scol{T},p\in\partial F(t)\,\right\}\cong
+      \coprod_{t\in\scol{T}}\partial F(t).
+  \]
+  One can show using ends, the adjunction $\Sigma\dashv\Delta$, and the fact that
+  $\sinst{S}\subseteq[\scol{S},\Set]$ is fully faithful, that $\Sigma_F$ is then given by the
+  following pointwise formula:
+  \[
+    \Sigma_F(I)(t) = \smashoperator{\coprod_{p\in\partial F(t)}} I(t,p).
+  \]
+  In particular, $\Sigma_F$ preserves $\Type$-algebras in this case, i.e.\ $\Sigma_F(I)
+  (\tau)=I(\tau)$ for any $\tau\in\Type$.
+
+  It is easy to show that if $\scol{F}$ is a discrete opfibration, then $\matts{F}$ is cartesian, so the preservation of $\Type$-algebras can also be seen as a special case of the
+  following result.
+
+\begin{proposition}
+    \label{prop:sigma_preserves_when}
+  The left pushforward $\Sigma_F$ along a schema mapping $\map{F}=(\mnodes{F},\matts{F})\colon
+  \schema{S}\to\schema{T}$ preserves type-algebras if and only if $\matts{F}$ is cartesian.
+\end{proposition}
+\begin{proof}[sketch]
+  Consider the commutative square in $\Schema$ shown here:
+  \[
+  \begin{tikzcd}[column sep=0pt]
+    &\emptyset\ar[dl,"!_R"']\ar[dr,"!_S"]\\
+    \schema{R}\ar[rr,"\map{F}"']&&\schema{S}
+  \end{tikzcd}
+  \]
+  By \cref{ex:underlying_typealg} it suffices to show that $\matts{F}$ is cartesian if and only if
+  the restriction of the unit map $\Delta_{!_R}\eta\colon \Delta_{!_R} \to
+  \Delta_{!_R}\Delta_F\Sigma_F = \Delta_{!_S}\Sigma_F$ coming from $\Sigma_F\dashv\Delta_F$ is an
+  isomorphism. Both sides preserve colimits, so since $\yoneda$ is dense, $\Delta_{!_R}\eta$ is an
+  isomorphism if and only if the components $\Delta_{!_R}(\eta_{\yoneda(r)})$ are isomorphisms for
+  any $r\in\scol{R}$. For $\tau\in\Type$, $\eta_{\yoneda(\tau)}$ is always an isomorphism. For
+  $r\in\scol{R}$, we have $\Delta_{!_R}\big(\yoneda(r)\big) = \satts{R}(r)$ and $\Delta_{!_S}
+  \Sigma_F\big(\yoneda(r)\big) = \satts{S}\big(\mnodes{F}(r)\big)$ by \cref{eqn:sigma_extension}. It
+  is not difficult to verify that $\Delta_{!_R}(\eta_{\yoneda(r)}) \colon
+  \Delta_{!_R}\big(\yoneda(r)\big) \to \Delta_{!_S} \Sigma_F\big(\yoneda(r)\big)$ and the component
+  $\satts{R}(r) \to \satts{S}\big(\mnodes{F}(r)\big)$ of $\matts{F}$ at $r$ agree, completing the proof.
+\end{proof}
+
+\end{document}
