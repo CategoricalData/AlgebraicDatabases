@@ -6,9 +6,8 @@ name: Blueprint and docs
 # If the API-docs job fails, the blueprint is still deployed (without /docs/).
 # Name check, by hand in a built checkout:  lake env lean --run blueprint/CheckDecls.lean
 
+# Runs only when started by hand (Actions tab -> Run workflow): the hosted build has been unreliable.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

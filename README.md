@@ -128,9 +128,6 @@ lets you link to and import the library without your own code becoming subject t
 Copyright 2026 The AlgDB formalisation contributors.
 
 - **This licence is provisional.** It may be loosened later (for example to a permissive licence).
-- **Mathlib.** Mat Allen may also contribute the following parts to Mathlib under the Apache License
-  2.0, as agreed with Ryan Wisnesky: double categories and equipments; algebraic (Lawvere) theories;
-  collages and lax colimits; discrete opfibrations.
 - **The paper is not covered.** The text of the paper, including the LaTeX source and the PDFs in
   `paper-revision/`, is the work of its authors and is not licensed by this repository.
 - The CQL tool used in `oracle/` has its own licence (see `oracle/README.md`).
