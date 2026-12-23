@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper §2: Profunctors and proarrow equipments</title>
+<link rel="next" href="sect0003.html" title="Paper §3: Algebraic theories" />
+<link rel="prev" href="sect0001.html" title="About this blueprint" />
+<link rel="up" href="index.html" title="Algebraic Databases in Lean" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Algebraic Databases in Lean</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Paper §2: Profunctors and proarrow equipments</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Paper §3: Algebraic theories</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Paper §4: Presentations and syntax</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Paper §5: Algebraic database schemas</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Paper §6: Algebraic database instances</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Paper §7: Data migration</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Paper §8: The double category 𝔻ata</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Paper §9: Queries and uber-queries</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">Paper §10: Implementation</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">Appendix A Componentwise composition and exponentiation in 𝔻ata</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">Appendix B Errata</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Figures and unnumbered items</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000003">1 Paper §2: Profunctors and proarrow equipments</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="S2.1">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.1">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.Prof" class="lean_decl">AlgDB.Paper.Prof</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.profEquiv" class="lean_decl">AlgDB.Paper.profEquiv</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_1" class="lean_decl">AlgDB.Paper.S2_1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Profunctor M : 𝒞 ⇸ 𝒟 := functor 𝒞ᵒᵖ × 𝒟 → Set. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="S2.2">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.2">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000015"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.lambdaProf" class="lean_decl">AlgDB.Paper.lambdaProf</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.lambdaProf'" class="lean_decl">AlgDB.Paper.lambdaProf'</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.lambdaProf_obj_obj_iso_coend" class="lean_decl">AlgDB.Paper.lambdaProf_obj_obj_iso_coend</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.lambdaProf_obj_iso_coend" class="lean_decl">AlgDB.Paper.lambdaProf_obj_iso_coend</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_2_lambda" class="lean_decl">AlgDB.Paper.S2_2_lambda</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_2_lambda'" class="lean_decl">AlgDB.Paper.S2_2_lambda'</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.LanCoyo.coendIso" class="lean_decl">AlgDB.LanCoyo.coendIso</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Profunctors ≃ functors 𝒞ᵒᵖ → Set^𝒟 ≃ colimit-preserving functors Λ_M : Set^𝒞 → Set^𝒟; coend formulas (1), (2). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000015">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="row2.3">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#row2.3">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item 2.3 (remark). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="S2.4">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.4">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#S2.1">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.repFrom" class="lean_decl">AlgDB.Paper.repFrom</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.repTo" class="lean_decl">AlgDB.Paper.repTo</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_4" class="lean_decl">AlgDB.Paper.S2_4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Representable profunctors 𝒟(F, –) and 𝒟(–, F). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="S2.5">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.5">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#S2.1">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensor" class="lean_decl">AlgDB.Paper.tensor</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.homProf" class="lean_decl">AlgDB.Paper.homProf</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_5" class="lean_decl">AlgDB.Paper.S2_5</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensor_iso_lambda_paper" class="lean_decl">AlgDB.Paper.tensor_iso_lambda_paper</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorCoendIso" class="lean_decl">AlgDB.Paper.tensorCoendIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorCoforkIsColimit" class="lean_decl">AlgDB.Paper.tensorCoforkIsColimit</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.coYonedaIso" class="lean_decl">AlgDB.Paper.coYonedaIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.coYonedaIso'" class="lean_decl">AlgDB.Paper.coYonedaIso'</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorHomLeft" class="lean_decl">AlgDB.Paper.tensorHomLeft</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorHomRight" class="lean_decl">AlgDB.Paper.tensorHomRight</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.coYonedaIso_natural" class="lean_decl">AlgDB.Paper.coYonedaIso_natural</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.coYonedaIso'_natural" class="lean_decl">AlgDB.Paper.coYonedaIso'_natural</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorCoendNatIso" class="lean_decl">AlgDB.Paper.tensorCoendNatIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorHomLeftNatIso" class="lean_decl">AlgDB.Paper.tensorHomLeftNatIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorHomRightNatIso" class="lean_decl">AlgDB.Paper.tensorHomRightNatIso</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Tensor M ⊙ N by coend/coequaliser; Hom is the unit (co-Yoneda (6)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="S2.6">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.6">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#S2.5">Definition 5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_6" class="lean_decl">AlgDB.Paper.S2_6</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.tensorCompIso" class="lean_decl">AlgDB.Paper.tensorCompIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.homUnitIso" class="lean_decl">AlgDB.Paper.homUnitIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_6_tensor_natIso" class="lean_decl">AlgDB.Paper.S2_6_tensor_natIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_6_assoc" class="lean_decl">AlgDB.Paper.S2_6_assoc</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_6_leftUnitor" class="lean_decl">AlgDB.Paper.S2_6_leftUnitor</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Paper.S2_6_rightUnitor" class="lean_decl">AlgDB.Paper.S2_6_rightUnitor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Bicategory Prof. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="row2.7">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">7</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#row2.7">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item 2.7 (section). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.8">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.8">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.PseudoDoubleCat" class="lean_decl">AlgDB.Double.PseudoDoubleCat</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  (Pseudo) double category: 𝔻₀, 𝔻₁, frames L, R, unit U, ⊙ with coherent unitors/associator; Vert(𝔻), H(𝔻). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.9">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">9</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.9">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.8">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.RightClosed" class="lean_decl">AlgDB.Double.RightClosed</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.LeftClosed" class="lean_decl">AlgDB.Double.LeftClosed</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.Biclosed" class="lean_decl">AlgDB.Double.Biclosed</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.RightClosed.rhomEquiv" class="lean_decl">AlgDB.Double.RightClosed.rhomEquiv</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.LeftClosed.lhomEquiv" class="lean_decl">AlgDB.Double.LeftClosed.lhomEquiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Right/left closed, biclosed double category. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.10">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">10</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.10">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.8">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.IsCartesian" class="lean_decl">AlgDB.Double.IsCartesian</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.IsEquipment" class="lean_decl">AlgDB.Double.IsEquipment</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.Companion" class="lean_decl">AlgDB.Double.Companion</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.Conjoint" class="lean_decl">AlgDB.Double.Conjoint</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.companion_of_equipment" class="lean_decl">AlgDB.Double.companion_of_equipment</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.conjoint_of_equipment" class="lean_decl">AlgDB.Double.conjoint_of_equipment</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.restriction_iso_companion_conjoint" class="lean_decl">AlgDB.Double.restriction_iso_companion_conjoint</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.equipment_of_companions_conjoints" class="lean_decl">AlgDB.Double.equipment_of_companions_conjoints</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.isEquipment_iff_companions_conjoints" class="lean_decl">AlgDB.Double.isEquipment_iff_companions_conjoints</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Equipment: (L,R) : 𝔻₁ → 𝔻₀ × 𝔻₀ is a fibration; equivalently every vertical arrow has a companion and conjoint. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="S2.11">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">11</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.11">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000016"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.adjUnit" class="lean_decl">AlgDB.Double.adjUnit</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.adjCounit" class="lean_decl">AlgDB.Double.adjCounit</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.companionAdjConjoint" class="lean_decl">AlgDB.Double.companionAdjConjoint</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellEquiv₁" class="lean_decl">AlgDB.Double.cellEquiv₁</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellEquiv₂" class="lean_decl">AlgDB.Double.cellEquiv₂</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellEquiv₃" class="lean_decl">AlgDB.Double.cellEquiv₃</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellEquiv₄" class="lean_decl">AlgDB.Double.cellEquiv₄</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellEquivChain" class="lean_decl">AlgDB.Double.cellEquivChain</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellHat" class="lean_decl">AlgDB.Double.cellHat</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.cellCheck" class="lean_decl">AlgDB.Double.cellCheck</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.equipAdj" class="lean_decl">AlgDB.Double.equipAdj</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.equipCellEquiv" class="lean_decl">AlgDB.Double.equipCellEquiv</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.IsOpcartesian" class="lean_decl">AlgDB.Double.IsOpcartesian</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.opLift" class="lean_decl">AlgDB.Double.opLift</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.opLift_isOpcartesian" class="lean_decl">AlgDB.Double.opLift_isOpcartesian</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.equipment_exists_opcartesian" class="lean_decl">AlgDB.Double.equipment_exists_opcartesian</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.frameFunctor" class="lean_decl">AlgDB.Double.frameFunctor</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.frameFunctor_isOpfibration" class="lean_decl">AlgDB.Double.frameFunctor_isOpfibration</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  f̂ ⊣ f̌ in H(𝔻); the four bijections (8); (L,R) is also an opfibration. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000016">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.12a">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">12</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.12a">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.8">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#S2.6">Definition 6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof is a double category with H(ℙrof) = Prof. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.12b">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">13</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.12b">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#E2.12a">Example 12</a></li>
+          
+          <li><a href="sect0002.html#D2.9">Definition 9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof is biclosed (N ▷ P, P ◁ M by ends). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.12c">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">14</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.12c">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#E2.12a">Example 12</a></li>
+          
+          <li><a href="sect0002.html#D2.10">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof is an equipment: restriction N(F,G), companion 𝒟(F,–), conjoint 𝒟(–,F). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.13">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">15</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.13">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.8">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasLocalColimitsOfShape" class="lean_decl">AlgDB.Double.HasLocalColimitsOfShape</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasLocalColimits" class="lean_decl">AlgDB.Double.HasLocalColimits</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Local colimits of shape ℐ: hom-categories have them and ⊙ preserves them on both sides. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.14">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">16</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.14">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#E2.12a">Example 12</a></li>
+          
+          <li><a href="sect0002.html#D2.13">Definition 15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof has local colimits. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="row2.15">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">17</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#row2.15">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item 2.15 (section). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.16">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">18</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.16">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.10">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.IsCollage" class="lean_decl">AlgDB.Double.IsCollage</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.collage_unique" class="lean_decl">AlgDB.Double.collage_unique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Collage of a proarrow in an equipment: universal cocone (i_A, i_B, μ) under M. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R2.17">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">19</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#R2.17">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.16">Definition 18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   𝔻 has collages ⇔ U : 𝔻₀ → 𝔻₁ has a left adjoint. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.18">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">20</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.18">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.16">Definition 18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasCollages" class="lean_decl">AlgDB.Double.HasCollages</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasNormalCollages" class="lean_decl">AlgDB.Double.HasNormalCollages</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.hasCollages_iff_isRightAdjoint" class="lean_decl">AlgDB.Double.hasCollages_iff_isRightAdjoint</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.hasNormalCollages_iff" class="lean_decl">AlgDB.Double.hasNormalCollages_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Has collages; normal collages (μ cartesian). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.19a">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">21</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.19a">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#E2.12c">Example 14</a></li>
+          
+          <li><a href="sect0002.html#D2.18">Definition 20</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Collage M̃ of a profunctor (objects 𝒞 ⊔ 𝒟, homs (12)); universal property (11); μ cartesian. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.19b">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">22</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.19b">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#E2.19a">Example 21</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof₁ ≃ Cat/2 via collage. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="row2.20">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">23</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#row2.20">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item 2.20 (section). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.21">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">24</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.21">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.8">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#D2.13">Definition 15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.Simplex" class="lean_decl">AlgDB.Double.Simplex</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.SimplexHom" class="lean_decl">AlgDB.Double.SimplexHom</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.SimplexHom.comp" class="lean_decl">AlgDB.Double.SimplexHom.comp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   (M,N)-simplex: four proarrows X_{jk} and four 2-cells with one equation; category M Simp N; unit simplex 1_M (14). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="S2.22">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">25</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#S2.22">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.21">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#D2.16">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#S2.11">Proposition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.ChosenCollage" class="lean_decl">AlgDB.Double.ChosenCollage</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.resSimplex" class="lean_decl">AlgDB.Double.resSimplex</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.simplexRes" class="lean_decl">AlgDB.Double.simplexRes</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Functor M Res N : H(𝔻)(M̃, Ñ) → M Simp N by restriction along collage inclusions. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P2.23">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">26</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#P2.23">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000017"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.E2_23_tfae" class="lean_decl">AlgDB.Double.E2_23_tfae</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.unitSimplex" class="lean_decl">AlgDB.Double.unitSimplex</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.E2_23_u" class="lean_decl">AlgDB.Double.E2_23_u</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasLocalInitial" class="lean_decl">AlgDB.Double.HasLocalInitial</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  For 𝔻 with local initial objects and collages, TFAE: u_M iso; four squares (15) cartesian; four induced 2-cells iso. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000017">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.24">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">27</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.24">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#P2.23">Proposition 26</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasExtensiveCollages" class="lean_decl">AlgDB.Double.HasExtensiveCollages</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Extensive collages: collages + local initial objects + P2.23 condition + M Res N an equivalence. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P2.25">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">28</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#P2.25">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000018"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.E2_25" class="lean_decl">AlgDB.Double.E2_25</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.Cond3'" class="lean_decl">AlgDB.Double.Cond3'</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.HasLocalFiniteColimits" class="lean_decl">AlgDB.Double.HasLocalFiniteColimits</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  With local finite colimits, condition 3 ⇔ 3′: the square (17) is a pushout in H(𝔻)(M̃, M̃). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000018">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R2.26">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">29</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#R2.26">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#D2.24">Definition 27</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   Sketch: extensive collages as an adjunction of double categories 𝔻 ⇄ 𝕊imp(𝔻). </p>
+<p>Set aside: a speculative remark, not part of the verified development. </p>
+<p>Partly formalised or not yet verified; see the Lean declarations. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E2.27">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">30</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#E2.27">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#P2.25">Proposition 28</a></li>
+          
+          <li><a href="sect0002.html#E2.14">Example 16</a></li>
+          
+          <li><a href="sect0002.html#E2.19a">Example 21</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   ℙrof has extensive collages (verify 3′ pointwise). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="row2.28">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">31</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#row2.28">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item 2.28 (section). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D2.29">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">32</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#D2.29">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.LaxCocone" class="lean_decl">AlgDB.LaxCocone</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.IsLaxColimit" class="lean_decl">AlgDB.IsLaxColimit</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.LaxCone" class="lean_decl">AlgDB.LaxCone</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.IsLaxLimit" class="lean_decl">AlgDB.IsLaxLimit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Lax cocones from a 1-cell F to X in a bicategory; lax colimit / lax limit of an arrow. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P2.30">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">33</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#P2.30">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.P2_30_of_ob_surj" class="lean_decl">AlgDB.Double.P2_30_of_ob_surj</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.P2_30_cocone" class="lean_decl">AlgDB.Double.P2_30_cocone</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Double.P2_30_cone" class="lean_decl">AlgDB.Double.P2_30_cone</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  With extensive collages and local finite colimits, M̃ is both a lax colimit and a lax limit of M in H(𝔻). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000019">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R2.31">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">34</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#R2.31">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#P2.30">Proposition 33</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   Converse of P2.30. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R2.32">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">35</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#R2.32">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#P2.30">Proposition 33</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   Unpacked universal property: (P_A, P_B, π) ↦ P : X ⇸ M̃ with cartesian restrictions; 2-dimensional part. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0001.html" title="About this blueprint"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Algebraic Databases in Lean"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0003.html" title="Paper §3: Algebraic theories"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

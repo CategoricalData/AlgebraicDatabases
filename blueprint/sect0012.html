@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Appendix B Errata</title>
+<link rel="next" href="sect0013.html" title="Figures and unnumbered items" />
+<link rel="prev" href="sect0011.html" title="Appendix A Componentwise composition and exponentiation in 𝔻ata" />
+<link rel="up" href="index.html" title="Algebraic Databases in Lean" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Algebraic Databases in Lean</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Paper §2: Profunctors and proarrow equipments</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Paper §3: Algebraic theories</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Paper §4: Presentations and syntax</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Paper §5: Algebraic database schemas</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Paper §6: Algebraic database instances</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Paper §7: Data migration</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Paper §8: The double category 𝔻ata</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Paper §9: Queries and uber-queries</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">Paper §10: Implementation</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">Appendix A Componentwise composition and exponentiation in 𝔻ata</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">Appendix B Errata</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Figures and unnumbered items</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000013">11 Appendix B Errata</h1>
+<div class="remark_thmwrapper theorem-style-remark" id="SB.1">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">219</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#SB.1">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#D4.20">Definition 75</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   R4.21 and R4.34 are false: Cxt : APr → ATh is not faithful; algebra presentations are not equivalent to 𝒯-Alg. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="XB.1">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">220</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#XB.1">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.RB_3_strict_equivalence" class="lean_decl">AlgDB.Syntax.RB_3_strict_equivalence</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.RB_3_strict_equiv_nonempty" class="lean_decl">AlgDB.Syntax.RB_3_strict_equiv_nonempty</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.APrQ.cxtStrict" class="lean_decl">AlgDB.Syntax.APrQ.cxtStrict</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.cxtFunctorAThStrict" class="lean_decl">AlgDB.Syntax.cxtFunctorAThStrict</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.cxtFunctorATh_map_strict" class="lean_decl">AlgDB.Syntax.cxtFunctorATh_map_strict</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.APr.provEq_congruence" class="lean_decl">AlgDB.Syntax.APr.provEq_congruence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Fix proposed in B.1: "provable equality" ≈ of APr-morphisms is a congruence and APr/≈ ≃ ATh (or: quotient the morphisms). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="EB.2">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">221</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#EB.2">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#D4.20">Definition 75</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Presentations P (f : p → p) and Q (g : q → q, g(x) = x); F ≠ G : P → Q with Cxt(F) = Cxt(G). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="EB.3">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">222</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#EB.3">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#D4.32">Definition 88</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Algebra presentations (x:p; ∅) and (y:p; f(y) = y) with F = [x ≔ y] ≠ G = [x ≔ f(y)] having equal images in 𝒯-Alg. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="SB.4">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">223</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#SB.4">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#D8.13">Definition 175</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>  Strict bimodules are not closed under D8.13’s composition: (Λ_N ∘ M)(τ) ≅ y(τ) only up to isomorphism. </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="DB.5">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">224</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#DB.5">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#D6.2">Definition 123</a></li>
+          
+          <li><a href="sect0006.html#R6.11a">Remark 133</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule" class="lean_decl">AlgDB.Bimodule</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.Hom" class="lean_decl">AlgDB.Bimodule.Hom</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.category" class="lean_decl">AlgDB.Bimodule.category</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Weak bimodule: M : R̃ᵒᵖ → S-Inst with a natural iso α_M : M ∘ i_T ≅ y ∘ i_T as data; morphisms commute with α. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="LB.6">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">225</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#LB.6">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.bimodule_equiv_triple" class="lean_decl">AlgDB.bimodule_equiv_triple</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.BimTriple" class="lean_decl">AlgDB.BimTriple</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.BimTriple.Hom" class="lean_decl">AlgDB.BimTriple.Hom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Weak bimodule ≃ (M_o : R_eᵒᵖ → S-Inst, M_t : Typeᵒᵖ → S-Inst with M_t ≅ y, M_r : R_o ⇒ S-Inst(M_t, M_o)); reduces to P8.24 when strict. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="DB.7">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">226</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#DB.7">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0012.html#LB.6">Lemma 225</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.strictification" class="lean_decl">AlgDB.Bimodule.strictification</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.BimTriple.strictify" class="lean_decl">AlgDB.BimTriple.strictify</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Strictification of a weak bimodule (replace M_t by y, transport M_r along α). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="LB.8">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">227</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#LB.8">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.strictification_lemma" class="lean_decl">AlgDB.strictification_lemma</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.strictification_isStrict" class="lean_decl">AlgDB.Bimodule.strictification_isStrict</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.strictIso" class="lean_decl">AlgDB.Bimodule.strictIso</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Bimodule.strictFunctor" class="lean_decl">AlgDB.Bimodule.strictFunctor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  M ≅ strictification(M) naturally; strictification is quasi-inverse to the inclusion; strict and weak bimodule categories are equivalent. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="SB.9">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">228</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#SB.9">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#PA.4">Proposition 218</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   P8.16’s formula N ▷ P := Γ_N ∘ P is incorrect; PA.4’s is correct and not equivalent. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="rowB.10">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">229</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#rowB.10">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> Paper item B.10 (section). </p>
+<p>No formal content: prose or notation only, nothing to formalise. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="LB.11">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">230</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#LB.11">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.LB_11.LB_11" class="lean_decl">AlgDB.Syntax.LB_11.LB_11</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.LB_11.LB11_FiniteSchemaPres" class="lean_decl">AlgDB.Syntax.LB_11.LB11_FiniteSchemaPres</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Syntax.LB_11.LB11_FiniteBimodPres" class="lean_decl">AlgDB.Syntax.LB_11.LB11_FiniteBimodPres</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  There are finite bimodule presentations whose composite has no finite presentation (empty typeside; from "Presenting profunctors" Prop. 3.9). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0011.html" title="Appendix A Componentwise composition and exponentiation in 𝔻ata"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Algebraic Databases in Lean"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0013.html" title="Figures and unnumbered items"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

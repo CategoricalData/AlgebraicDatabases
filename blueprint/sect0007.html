@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper §7: Data migration</title>
+<link rel="next" href="sect0008.html" title="Paper §8: The double category 𝔻ata" />
+<link rel="prev" href="sect0006.html" title="Paper §6: Algebraic database instances" />
+<link rel="up" href="index.html" title="Algebraic Databases in Lean" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Algebraic Databases in Lean</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Paper §2: Profunctors and proarrow equipments</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Paper §3: Algebraic theories</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Paper §4: Presentations and syntax</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Paper §5: Algebraic database schemas</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Paper §6: Algebraic database instances</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Paper §7: Data migration</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Paper §8: The double category 𝔻ata</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Paper §9: Queries and uber-queries</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">Paper §10: Implementation</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">Appendix A Componentwise composition and exponentiation in 𝔻ata</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">Appendix B Errata</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Figures and unnumbered items</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000008">6 Paper §7: Data migration</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="X7.a">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">145</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#X7.a">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.pi_formula" class="lean_decl">AlgDB.pi_formula</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Π_F(I)(x) ≅ [S̃, Set](T̃(x, F̃ –), I), naturally (formula (29)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="D7.1">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">146</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#D7.1">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#D6.2">Definition 123</a></li>
+          
+          <li><a href="sect0005.html#R5.12a">Remark 117</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.delta" class="lean_decl">AlgDB.delta</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Pullback functor Δ_F : T-Inst → S-Inst, I ↦ I ∘ F̃. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E7.2">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">147</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#E7.2">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#D7.1">Definition 146</a></li>
+          
+          <li><a href="sect0006.html#E6.10b">Example 132</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Δ along ! : ∅ → S is "underlying Type-algebra": Δ_!(I) ≅ I_t under ∅-Inst ≅ Type-Alg. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P7.3">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">148</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#P7.3">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.prop_7_3_ran" class="lean_decl">AlgDB.prop_7_3_ran</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.P7_3.ran_isInstance" class="lean_decl">AlgDB.P7_3.ran_isInstance</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.P7_3.adjPi" class="lean_decl">AlgDB.P7_3.adjPi</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.P7_3.piF" class="lean_decl">AlgDB.P7_3.piF</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.prop_7_3" class="lean_decl">AlgDB.prop_7_3</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Pi" class="lean_decl">AlgDB.Pi</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.adjPi" class="lean_decl">AlgDB.adjPi</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.pi_formula" class="lean_decl">AlgDB.pi_formula</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.pi_restrict_iso" class="lean_decl">AlgDB.pi_restrict_iso</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Ran along F̃ sends S-instances to T-instances, giving Δ_F ⊣ Π_F; moreover (Ran I)∘i_T ≅ I∘i_T. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P7.4">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">149</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#P7.4">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.prop_7_4" class="lean_decl">AlgDB.prop_7_4</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.delta_isRightAdjoint" class="lean_decl">AlgDB.delta_isRightAdjoint</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigmaAdj" class="lean_decl">AlgDB.sigmaAdj</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.Sigma" class="lean_decl">AlgDB.Sigma</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigma_isPointwiseLeftKanExtension" class="lean_decl">AlgDB.sigma_isPointwiseLeftKanExtension</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigma_yInst" class="lean_decl">AlgDB.sigma_yInst</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Δ_F has a left adjoint Σ_F; Σ_F = Lan_y(y ∘ F̃ᵒᵖ), Σ_F(I) ≅ ∫^s I(s)·y(F̃s); the square Σ_F ∘ y ≅ y ∘ F̃ᵒᵖ commutes. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000039">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P7.4b">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">150</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#P7.4b">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigma_isPointwiseLeftKanExtension" class="lean_decl">AlgDB.sigma_isPointwiseLeftKanExtension</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Σ_F ∘ y_S ≅ y_T ∘ F̃ᵒᵖ (square (32) commutes). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P7.4c">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">151</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#P7.4c">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigma_yInst" class="lean_decl">AlgDB.sigma_yInst</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Σ_F is the pointwise left Kan extension of y ∘ F̃ᵒᵖ along y (coend formula (31)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000041">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R7.5">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">152</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#R7.5">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#P7.4">Proposition 149</a></li>
+          
+          <li><a href="sect0006.html#D6.13">Definition 137</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   Σ_F of a presented instance is presented by F applied to the presentation. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R7.6">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">153</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#R7.6">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#P7.3">Proposition 148</a></li>
+          
+          <li><a href="sect0007.html#D7.1">Definition 146</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   (Π_F I)_t ≅ I_t and (Δ_F J)_t ≅ J_t. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E7.7">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">154</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#E7.7">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#P7.4">Proposition 149</a></li>
+          
+          <li><a href="sect0006.html#E6.3">Example 124</a></li>
+          
+          <li><a href="sect0007.html#R7.5">Remark 152</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Σ_H(J) for H : S ↪ L (new entity Team), Fig. 6: 4 teams, new terms t_i.col. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E7.8">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">155</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#E7.8">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#P7.3">Proposition 148</a></li>
+          
+          <li><a href="sect0006.html#E6.3">Example 124</a></li>
+          
+          <li><a href="sect0005.html#E5.13">Example 119</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Π_G(J)(QR) = {(e2,d1), (e6,d1), (e6,d2)}. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="R7.9">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">156</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#R7.9">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#E7.8">Example 155</a></li>
+          
+          <li><a href="sect0006.html#E6.17">Example 141</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   T̃(QR, G̃ –) ≅ I as S-instances; hence Π_G(J)(QR) ≅ S-Inst(I, J). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-remark" id="E7.10">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">157</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#E7.10">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#E7.8">Example 155</a></li>
+          
+          <li><a href="sect0005.html#E5.14">Example 120</a></li>
+          
+          <li><a href="sect0007.html#D7.1">Definition 146</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   Δ_F(Π_G(J)) for F : R → T: table A with 3 rows (Noether/HR/100, Euclid/HR/150, Euclid/Admin/0). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="S7.11">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">158</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#S7.11">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_dopf_iff_grothendieck" class="lean_decl">AlgDB.S7_11.S7_11_dopf_iff_grothendieck</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_ob_bijection" class="lean_decl">AlgDB.S7_11.S7_11_ob_bijection</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_pointwise_formula_paper" class="lean_decl">AlgDB.S7_11.S7_11_pointwise_formula_paper</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_pointwise_formula" class="lean_decl">AlgDB.S7_11.S7_11_pointwise_formula</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_preserves_type_algebras" class="lean_decl">AlgDB.S7_11.S7_11_preserves_type_algebras</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_preserves_type_algebras_paper" class="lean_decl">AlgDB.S7_11.S7_11_preserves_type_algebras_paper</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.S7_11.S7_11_dopf_cartesian" class="lean_decl">AlgDB.S7_11.S7_11_dopf_cartesian</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  If F̃ is a discrete opfibration (= Grothendieck construction of ∂F : T̃ → Set with ∂F∘i_T terminal), then Σ_F(I)(t) = ∐_{p∈∂F(t)} I(t,p); in particular Σ_F preserves type algebras. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="P7.12">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">159</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#P7.12">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.sigma_preserves_typeAlgebras_iff" class="lean_decl">AlgDB.sigma_preserves_typeAlgebras_iff</a></li>
+          
+          <li><a href="https://categoricaldata.github.io/AlgebraicDatabases/docs/find/#doc/AlgDB.unitT" class="lean_decl">AlgDB.unitT</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  Σ_F preserves type-algebras iff F_o is cartesian. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Formalised in Lean (see the declarations above). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0006.html" title="Paper §6: Algebraic database instances"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Algebraic Databases in Lean"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0008.html" title="Paper §8: The double category 𝔻ata"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
